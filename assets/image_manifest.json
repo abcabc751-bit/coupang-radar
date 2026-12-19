@@ -1,0 +1,551 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-20T08:30:00+09:00",
+ "note": "실제 쿠팡 상품 대표 이미지. source_url은 쿠팡 CDN(thumbnail.coupangcdn.com) 원본이며, 각 상품 페이지의 대표 이미지에서 추출. AI 생성 이미지 아님.",
+ "images": {
+  "6641056251": {
+   "file": "prod_6641056251.jpg",
+   "name": "AHC 바이탈 골든 콜라겐 유스 토탈 케어 5종 세트, 1세트",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/44694679345788-54680a62-260b-4f17-bf4c-263f6ed3ef6f.jpg",
+   "alt_on_source": "AHC 바이탈 골든 콜라겐 유스 토탈 케어 5종 세트, 1세트",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7300164820": {
+   "file": "prod_7300164820.jpg",
+   "name": "모도리 깔끔 한식 주방가위, 아이보리, 1개",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/1417321420668974-ea827667-231d-4c1d-904e-95b35a02e233.jpg",
+   "alt_on_source": "모도리 깔끔 한식 주방가위, 아이보리, 1개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9474639907": {
+   "file": "prod_9474639907.jpg",
+   "name": "온메이드 남성용 프리미엄 무지 중목 양말 10켤레",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/b64b/b792246d464000b2dcd7d1d4e71cba404e6cc495e5acc6698b7287b151ce.png",
+   "alt_on_source": "온메이드 남성용 프리미엄 무지 중목 양말 10켤레",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8261253598": {
+   "file": "prod_8261253598.jpg",
+   "name": "HanilMedical 탄소열선 고급전기요 비숑 HL-203D(22), 그레이, L(135 x 180 cm)",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/101765074982346-df8b7835-ec77-43c8-9b45-01764a81abdf.png",
+   "alt_on_source": "HanilMedical 탄소열선 고급전기요 비숑 HL-203D(22), 그레이, L(135 x 180 cm)",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7492618248": {
+   "file": "prod_7492618248.jpg",
+   "name": "필립스 핸드믹서 3000 시리즈 + 반죽기 + 휘핑기, HR3705/00",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/1743894331036213-7f52aeb7-e48b-452e-80ce-6fd06b4c7555.jpg",
+   "alt_on_source": "필립스 핸드믹서 3000 시리즈 + 반죽기 + 휘핑기, HR3705/00",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8803833740": {
+   "file": "prod_8803833740.jpg",
+   "name": "ELLEPARIS ELLE PARIS EXO 하이드라 수딩크림 [수분장벽 개선 임상], 1개, 100ml",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/67476399426519-b29349e7-8186-4905-aeb2-450cb703441c.jpg",
+   "alt_on_source": "ELLEPARIS ELLE PARIS EXO 하이드라 수딩크림 [수분장벽 개선 임상], 1개, 100ml",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9019293809": {
+   "file": "prod_9019293809.jpg",
+   "name": "대웅제약 [아르기닌 + 타우린] 대웅제약 에너씨슬 집중샷 샤인머스캣맛, 2개, 10회분",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/9ec7/7096cc5cb651ea1ba344b71bc58408fbb49866ca92143062a388b17892d4.jpg",
+   "alt_on_source": "대웅제약 [아르기닌 + 타우린] 대웅제약 에너씨슬 집중샷 샤인머스캣맛, 2개, 10회분",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9411369136": {
+   "file": "prod_9411369136.jpg",
+   "name": "보쉬 충전 전동 드릴 드라이버 1B GSR 120-LI, 1개",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2026/03/04/11/5/2be48622-ff40-48f1-90de-3e6b16d0446c.jpg",
+   "alt_on_source": "보쉬 충전 전동 드릴 드라이버 1B GSR 120-LI, 1개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7148947280": {
+   "file": "prod_7148947280.jpg",
+   "name": "토니모리 그린티 수분 클렌징 티슈 세트 200p, 100매입, 456g, 2개",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/933261728162179-9251b5b9-8447-4bb2-ba7f-c6e2f30d256f.jpeg",
+   "alt_on_source": "토니모리 그린티 수분 클렌징 티슈 세트 200p, 100매입, 456g, 2개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8691189421": {
+   "file": "prod_8691189421.jpg",
+   "name": "코멧 국내생산 심플한 팬트리 정리함, 화이트, 6개",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/135525399352255-d14dfe2a-f266-43b8-b359-82274d998365.jpg",
+   "alt_on_source": "코멧 국내생산 심플한 팬트리 정리함, 화이트, 6개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7136860724": {
+   "file": "prod_7136860724.jpg",
+   "name": "달팽이리빙 퀴진드마망 자동 오픈 계란 한판 보관함 3단 30구",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://image2.coupangcdn.com/image/rs_quotation_api/khygejy8/0d40d071322c461cb7ad349a393a33a9.jpg",
+   "alt_on_source": "달팽이리빙 퀴진드마망 자동 오픈 계란 한판… 마지막 확인 가격 8,400원(9월 14일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9489736746": {
+   "file": "prod_9489736746.jpg",
+   "name": "대한명도 4세대 3단 두께조절 채칼 슬라이서 만능 국민템, 1개, 바이오화이트",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://image11.coupangcdn.com/image/vendor_inventory/a4c8/d8c0e079b3df72c8eea4445b1d831234d8ad604e5bcab516ffcfc1051d1d.jpg",
+   "alt_on_source": "대한명도 4세대 3단 두께조절 채칼 슬라이서… 마지막 확인 가격 13,900원(12월 15일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9181009078": {
+   "file": "prod_9181009078.jpg",
+   "name": "hillo 이지 넘어지지 않는 양념통 회전 트레이, 1개, 단일색상",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2025/11/19/17/5/7df5e881-5e3f-4c00-b4a6-2bf7163fb7ac.jpg",
+   "alt_on_source": "hillo 이지 넘어지지 않는 양념통 회전 트레이",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8777239360": {
+   "file": "prod_8777239360.jpg",
+   "name": "퓨어르 국산 전자레인지 파스타 쿠커 BPA Free, 1개, 화이트",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://static.coupangcdn.com/image/vendor_inventory/8fd1/3692593336b67d9724fca54b07d71eda29d07bdcb3367a2495fd64001b11.png",
+   "alt_on_source": "퓨어르 국산 전자레인지 파스타 쿠커 BPA Free",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8266336555": {
+   "file": "prod_8266336555.jpg",
+   "name": "바이탈플랜트 인덕션 뉴오리지널 롤팬 그레이, 25cm, 1개",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image7.coupangcdn.com/image/retail/images/311842535806587-16613cc6-7376-4fb9-82cf-0791a12f08b1.jpg",
+   "alt_on_source": "바이탈플랜트 인덕션 롤팬 뉴오리지널 그레이",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "1541104559": {
+   "file": "prod_1541104559.jpg",
+   "name": "홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image2.coupangcdn.com/image/retail/images/18729388757488-1b49d1fe-0678-4996-83e9-e9724f137255.jpg",
+   "alt_on_source": "홈플래닛 스테인레스 디지털 백라이팅 주방저울 1kg",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "6542739738": {
+   "file": "prod_6542739738.jpg",
+   "name": "달팽이리빙 퀴진드마망 실리콘 씽크대 물막이",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image8.coupangcdn.com/image/vendor_inventory/db6d/e5681a3ff5ee44567a6b8eea9534ca09ee567ab4dfef62c38c70b63aaf25.jpg",
+   "alt_on_source": "달팽이리빙 퀴진드마망 실리콘 씽크대 물막이",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "1689763922": {
+   "file": "prod_1689763922.jpg",
+   "name": "코멧 키친 접시 정리대, 2개, 실버",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/146625974587835-b87e301d-ee7e-4955-8557-6f3bbb33acc7.jpg",
+   "alt_on_source": "코멧 키친 접시 정리대",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "5197128979": {
+   "file": "prod_5197128979.jpg",
+   "name": "코멧 초강력 냉장고 자석 선반 2개입",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/1025_amir_coupang_oct_80k/14b5/d028f3c3ec5f91dda7d871fba22ce46fc33cd5ff4d34146cd74f4195b5e7.jpg",
+   "alt_on_source": "코멧 초강력 냉장고 자석 선반 2개입",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8561386520": {
+   "file": "prod_8561386520.jpg",
+   "name": "홈플래닛 LED 모니터 조명 터치식 스크린바",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/162502830181035-1a21fc21-ba28-4766-b014-23ffdb407a20.jpg",
+   "alt_on_source": "홈플래닛 LED 모니터 조명 터치식 스크린바",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7722892239": {
+   "file": "prod_7722892239.jpg",
+   "name": "엘레센스 2in1 모니터 조명 백라이트바 스크린바 보조등, 1개, E1132",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/8236/51993ef9d0c91849e245333addc6be9650073f9e0fb600fd645451b2fb8b.jpg",
+   "alt_on_source": "엘레센스 2in1 모니터 조명 백라이트바 스크린바 보조등",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7136986069": {
+   "file": "prod_7136986069.jpg",
+   "name": "홈플래닛 3단 높이조절 모니터 받침대",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/5984200562950508-40bb86c9-a040-4fec-af2a-1d5fc940b289.jpg",
+   "alt_on_source": "홈플래닛 3단 높이조절 모니터 받침대",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "5876622770": {
+   "file": "prod_5876622770.jpg",
+   "name": "감성공장 알루미늄 접이식 15단 노트북 거치대",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/1025_amir_coupang_oct_80k/cb76/9434eb8a317d4d262a62fb40bebfb8fe5c8dcea599e7f77a9e4d602de64c.jpg",
+   "alt_on_source": "감성공장 2단 접이식 노트북 거치대",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7600154384": {
+   "file": "prod_7600154384.jpg",
+   "name": "홈플래닛 충전식 LED 스탠드 무드등 + 리모컨 세트",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/1025_amir_coupang_oct_80k/82fb/633850ff2cd3424c0a6ae43f067713e6567286a0d55709ff0d2d7d8a4174.jpg",
+   "alt_on_source": "홈플래닛 충전식 LED 스탠드 무드등 + 리모컨 세트",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8229139141": {
+   "file": "prod_8229139141.jpg",
+   "name": "루카스 선셋 LED 인테리어 석양 노을 무드등, 1개, 화이트",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/image_audit/stage/manual/19cafa3ec80f7c59e9ac51e06efd47815b818a02cc26fcc001aeb85b101f_1757478103291.jpeg",
+   "alt_on_source": "루카스 선셋 LED인테리어 석양 노을 무드등",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7811782348": {
+   "file": "prod_7811782348.jpg",
+   "name": "4k 오로라무드등 블랙홀 프로젝터 우주 은하수 별 집들이선물",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/68f7/be0332a60aabf042609adead752e510c4f7cb4350baf7e192255788b1c14.jpg",
+   "alt_on_source": "4k 오로라무드등 블랙홀 프로젝터 우주 은하수 별 집들이선물",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "6011227725": {
+   "file": "prod_6011227725.jpg",
+   "name": "로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://img1a.coupangcdn.com/image/vendor_inventory/7da3/e94584078d66e031dba9868da058edaaeb177e613a102fc41e2069540135.jpg",
+   "alt_on_source": "로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8906922724": {
+   "file": "prod_8906922724.jpg",
+   "name": "필립스 Ringo 레트로 40mm 센추리 블루투스 헤드폰, 블랙, TAH2000",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2025/08/04/17/8/fa992617-becb-4cd7-bb5c-08ac32d46f04.jpg",
+   "alt_on_source": "필립스 Ringo 레트로 40mm 센추리 블루투스 헤드폰, 블랙, TAH2000",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8915242678": {
+   "file": "prod_8915242678.jpg",
+   "name": "셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2025/07/14/10/7/63437f7b-a703-4907-8ea9-c11f0c581f54.jpg",
+   "alt_on_source": "셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm, SEL-AT1717M, 블랙 + 레드, 1개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7178787283": {
+   "file": "prod_7178787283.jpg",
+   "name": "코멧 홈 파워수압 필터 샤워기 본품 + 필터 2개입",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://image14.coupangcdn.com/image/retail/images/2503748766576084-08b80611-aea6-447f-8691-13170a564fa7.jpg",
+   "alt_on_source": "코멧 홈 파워수압 필터 샤워기 본품 + 필터… 6,290원 추적 최저가 · 쿠팡 가격추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "6726839965": {
+   "file": "prod_6726839965.jpg",
+   "name": "코멧 홈 3단 수압조절 절수 샤워기 헤드, 실버",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img4c.coupangcdn.com/image/1025_amir_coupang_oct_80k/498e/52eaf6277996bcddba00aa3532cb27510355918cbfc1fc01ef047f5549a0.jpg",
+   "alt_on_source": "코멧 홈 3단 수압조절 절수 샤워기 헤드 실버 5,980원 평균가 대비 7%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "6267699231": {
+   "file": "prod_6267699231.jpg",
+   "name": "글랑앤 미끄럼방지 욕실화 실내화 남성용",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img3a.coupangcdn.com/image/retail/images/1733878429059784-15f90ef3-d388-4723-90e4-747256b66421.jpg",
+   "alt_on_source": "글랑앤 미끄럼방지 욕실화 실내화 남성용 5,790원 정가 대비 51%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8250291287": {
+   "file": "prod_8250291287.jpg",
+   "name": "뉴앤리 푹신한 EVA 물빠짐 미끄럼방지 욕실화, 핑크, 2개",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2067f1fe-ba11-4f97-ad16-120ef1d0a7ee2352475791569316311.png",
+   "alt_on_source": "뉴앤리 푹신한 EVA 물빠짐 미끄럼방지 욕실화, 핑크, 2개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9789613822": {
+   "file": "prod_9789613822.jpg",
+   "name": "키루에 수납 정리함 수납함 고정형 서랍식 멀티박스, 투명",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/1293/981972a7875773612ba0520e4a0ab47be26436f817f9b02cc052f6426f96.jpg",
+   "alt_on_source": "키루에 수납 정리함 수납함 고정형 서랍식… 마지막 확인 가격 24,500원(12월 14일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9624537921": {
+   "file": "prod_9624537921.jpg",
+   "name": "싱크대하부장정리함 풀아웃 2단 수납 선반 L자형 슬라이드 선반 (블랙)",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/1f39/474d73d816d483ce0e6d9b888b2509060ef3ed54879fd4c4495c71447ed0.jpg",
+   "alt_on_source": "싱크대하부장정리함 풀아웃 2단 수납 선반… 마지막 확인 가격 16,300원(10월 8일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "220911908": {
+   "file": "prod_220911908.jpg",
+   "name": "이지드롭 변기크리너 뉴 레몬향",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img4c.coupangcdn.com/image/retail/images/1075481482850377-cfe2a98b-e07f-40bf-8397-4bb8fb6748ed.jpg",
+   "alt_on_source": "이지드롭 변기크리너 뉴 레몬향 마지막 확인 가격 8,900원(10월 27일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "4947594003": {
+   "file": "prod_4947594003.jpg",
+   "name": "필립스 보풀제거기",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image5.coupangcdn.com/image/retail/images/590703716526441-30a6e6a6-012c-485f-ac94-65ca652f640e.jpg",
+   "alt_on_source": "필립스 보풀제거기",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7828230571": {
+   "file": "prod_7828230571.jpg",
+   "name": "코멧 사선컷팅 일반형 테이프 클리너 리필, 16cm x 12m",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://img1c.coupangcdn.com/image/retail/images/34151739335745-d2947c52-74e5-479f-9a81-14bb801b5379.png",
+   "alt_on_source": "코멧 사선컷팅 일반형 테이프 클리너 리필, 16cm x 12m",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8987595223": {
+   "file": "prod_8987595223.jpg",
+   "name": "스위코 맥세이프 차량용 무한흡착 핸드폰 거치대",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image1.coupangcdn.com/image/vendor_inventory/image_audit/advertiser/1755753356283/4d746a41-e603-4cec-acd2-c650a43ea3d8.jpg",
+   "alt_on_source": "스위코 맥세이프 차량용 무한흡착 핸드폰 거치대",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9219144715": {
+   "file": "prod_9219144715.jpg",
+   "name": "벤딕트 차량용 맥세이프 무선 충전 거치대 Qi2.2 25W 루나 파이온 클립패키지 VDT-QI3",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://image15.coupangcdn.com/image/retail/images/1791042913229724-ba603e3a-a6ab-49eb-8edc-0d3294be534a.jpg",
+   "alt_on_source": "벤딕트 차량용 맥세이프 무선 충전 거치대… 마지막 확인 가격 36,900원(10월 24일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9682357268": {
+   "file": "prod_9682357268.jpg",
+   "name": "[공식몰] 피에브 차량용 방향제 탈취제 고체 차안 냄새 악취 제거",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image9.coupangcdn.com/image/vendor_inventory/23ed/e4a7e6450e56e5965ad15b0961c5a6b932376d9375aac9be245ba501976c.png",
+   "alt_on_source": "[공식몰] 피에브 차량용 방향제 탈취제 고체 차안 냄새 악취 제거",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "5749856293": {
+   "file": "prod_5749856293.jpg",
+   "name": "불스원 Rain OK 에탄올 3in1 발수코팅 워셔액",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image13.coupangcdn.com/image/retail/images/112206867450646-199940ae-7107-4b91-8a4f-74d1d1d61cc6.jpg",
+   "alt_on_source": "불스원 Rain OK 에탄올 3in1 발수코팅 워셔액",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "71267108": {
+   "file": "prod_71267108.jpg",
+   "name": "엑스핏 눈길에 강한 리빙 스프레이 체인",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image1.coupangcdn.com/image/retail/images/1773925142722421-23c1a6df-0063-492a-a02b-825445cf5e7f.png",
+   "alt_on_source": "엑스핏 눈길에 강한 리빙 스프레이 체인",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8239467000": {
+   "file": "prod_8239467000.jpg",
+   "name": "파인랩 레인폴드 하이브리드 와이퍼 세트, 기아 카니발 4세대 KA4 (20년~현재)",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/57280723593491-9a93a441-f5ba-4bca-ade4-ddb3297b99e4.jpg",
+   "alt_on_source": "파인랩 레인폴드 하이브리드 와이퍼 세트, 기아 카니발 4세대 KA4 (20년~현재)",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9003954481": {
+   "file": "prod_9003954481.jpg",
+   "name": "아우리넥스 휴대용 셀프 타이어 공기압 주입기",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img3a.coupangcdn.com/image/vendor_inventory/6cda/0686727879dbe76db5ec6a7a9ff22d505599f01a5a9a12d24b022e085c62.jpg",
+   "alt_on_source": "아우리넥스 휴대용 셀프 타이어 공기압 주입기 21,900원 쿠팡 최저가·가격추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9167951522": {
+   "file": "prod_9167951522.jpg",
+   "name": "탐사X맥스부탄 휴대용 가스버너 + 케이스 포함",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://image14.coupangcdn.com/image/retail/images/1784179332450663-eafc44fe-840d-43ef-8c40-21aca5bb45b3.jpg",
+   "alt_on_source": "탐사X맥스부탄 휴대용 가스버너 + 케이스 포함",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8255331367": {
+   "file": "prod_8255331367.jpg",
+   "name": "코멧 아웃도어 휴대용 높이조절 캠핑스툴",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://image4.coupangcdn.com/image/retail/images/572805023345669-02969c97-f06c-41c8-a6bb-ef1d99876007.jpg",
+   "alt_on_source": "코멧 아웃도어 휴대용 높이조절 캠핑스툴 5,990원 추적 최저가 · 쿠팡 가격추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7295797798": {
+   "file": "prod_7295797798.jpg",
+   "name": "안젖소 신발 방수 스프레이",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://img2a.coupangcdn.com/image/retail/images/2025/10/15/15/7/766d829d-f498-4ba5-af22-423fd4582553.png",
+   "alt_on_source": "안젖소 신발 방수 스프레이",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9150828084": {
+   "file": "prod_9150828084.jpg",
+   "name": "한일의료기 탄소열선 고급 전기요 HL-D205(25)",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/213106184456189-3078eb08-02fd-42a5-b9d2-5d00d03628c8.jpg",
+   "alt_on_source": "HanilMedical 탄소열선 고급 전기요… 27,900원 정가 대비 66%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "6107820903": {
+   "file": "prod_6107820903.jpg",
+   "name": "시프이컴 PTC 미니 온풍기, CIF-FH04W, 우드",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/1758787278836000-4445bf98-b156-461b-a3a6-4ff7fb42cfb1.jpg",
+   "alt_on_source": "시프이컴 PTC 미니 온풍기, CIF-FH04W, 우드",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7716804179": {
+   "file": "prod_7716804179.jpg",
+   "name": "따수미 시그니처 난방텐트 1-2인용",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/41a4/f2c039e53058fa2e2106eb79b61e85da6de6b3b06ff19261c4f3496ff5ba.jpg",
+   "alt_on_source": "따수미 시그니처 난방텐트 1-2인용",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "6773488903": {
+   "file": "prod_6773488903.jpg",
+   "name": "포첸 2단 쿼츠 히터, LM-FH700, 화이트",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img2c.coupangcdn.com/image/retail/images/83881685317969-f3aa9953-00e9-4ab7-a67b-b82235373412.jpg",
+   "alt_on_source": "포첸 2단 쿼츠 히터 10,900원 평균가 대비 19%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8481268931": {
+   "file": "prod_8481268931.jpg",
+   "name": "케어팟 저온 가열식 가습기, X50V, 혼합색상",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg",
+   "alt_on_source": "케어팟 저온 가열식 가습기, X50V, 혼합색상",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "324788226": {
+   "file": "prod_324788226.jpg",
+   "name": "홈플래닛 초음파 가습기 4L",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/323618008542155-4fc1aca1-01d2-410e-a476-9abb9c4030b6.jpg",
+   "alt_on_source": "홈플래닛 초음파 가습기 4L 23,690원 정가 대비 52%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9734456513": {
+   "file": "prod_9734456513.jpg",
+   "name": "한경희생활과학 5초세척 316스텐 무드등 초음파 가습기, HA-HD1500, 화이트",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/240564799926165-7e1923e1-6ae2-4d9d-a1a5-d90db30e241a.jpg",
+   "alt_on_source": "한경희생활과학 5초세척 316스텐 무드등… 마지막 확인 가격 99,900원(12월 12일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7994368348": {
+   "file": "prod_7994368348.jpg",
+   "name": "BRAUN NEW 시리즈5+ 스킨쉴드 전기면도기, 53-N50000s, 블랙",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2026/03/06/9/5/21bb8958-514a-4fc6-aa6f-e8402653d199.png",
+   "alt_on_source": "BRAUN NEW 시리즈5+ 스킨쉴드 전기면도기, 53-N50000s, 블랙",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "9485118205": {
+   "file": "prod_9485118205.jpg",
+   "name": "듀얼소닉 글림빛 마름모 뷰티 디바이스",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2026/04/09/14/8/93faf06b-ef66-430d-af36-60b068cdde8f.png",
+   "alt_on_source": "듀얼소닉 글림빛 마름모 뷰티디바이스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8394671274": {
+   "file": "prod_8394671274.jpg",
+   "name": "한일의료기 온열 찜질기 블랙 레귤러 HP-3560B, 레귤러(60 x 35 cm)",
+   "source": "rankingbox.kr cache",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/2024/06/05/9/2/c0a66b6d-2e84-49f0-bfbe-3f011a43e031.jpg",
+   "alt_on_source": "Hanil 온열 찜질기 블랙 라지 HP-4085B, 라지(85 x 40 cm)",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "8260884754": {
+   "file": "prod_8260884754.jpg",
+   "name": "일회용 페리오 치약칫솔 세트 캐피탈 50개, 50세트",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/7170/ef4c8bc2db4a9734117ec680e4d80a73bbf3ac9639cc6b65e5d8784a6aad.jpg",
+   "alt_on_source": "칫솔치약세트 지퍼백형 휴대용 여행용, 1개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7670491291": {
+   "file": "prod_7670491291.jpg",
+   "name": "레드루트 세탁세제 바닐라코튼향 플러스 유아세제, 1L, 2개",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/97971819006572-2cec2050-7e24-48e7-81e7-b26d448f450f.jpg",
+   "alt_on_source": "레드루트 세탁세제 바닐라코튼향 플러스 유아세제, 1L, 1개",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "5773488759": {
+   "file": "prod_5773488759.jpg",
+   "name": "베이비클로 자기주도 이유식 턱받이 긴팔 지퍼형",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img2c.coupangcdn.com/image/retail/images/2024/09/23/17/7/4fb45655-f96b-421a-b6c6-59739cf1624b.jpg",
+   "alt_on_source": "베이비클로 자기주도 이유식 턱받이 긴팔 지퍼형 26,900원 추적 최저가 · 쿠팡 가격추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "4926540404": {
+   "file": "prod_4926540404.jpg",
+   "name": "두루마리휴지 순수 3겹 물에녹는휴지 먼지없는 두루말이 착한화장지",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/image_audit/prod/28a37d62-ee96-4626-8cda-279f0a408026_composition_base_0.png",
+   "alt_on_source": "두루마리휴지 순수 3겹 물에녹는휴지 먼지없는 두루말이 착한화장지, 1개, 30롤",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "323587276": {
+   "file": "prod_323587276.jpg",
+   "name": "탐사 베이킹소다 주방세제 레몬향",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img5a.coupangcdn.com/image/1025_amir_coupang_oct_80k/9e82/6e7a8820fa59482369d14f1798734398d2453799ff289dcdffb222c413d1.jpg",
+   "alt_on_source": "탐사 베이킹소다 주방세제 레몬향 마지막 확인 가격 10,690원(11월 9일) · 가격 추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7929138005": {
+   "file": "prod_7929138005.jpg",
+   "name": "자니웨이 가볍게한끼 식사대용 프로틴 단백질쉐이크 초코우유맛, 5개, 1kg",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/vendor_inventory/a9fb/dded7c1306fd98612325f84c180483609bb6cdbb2cdeecd25c73c52e27b4.png",
+   "alt_on_source": "가볍게한끼 락토프리 당제로 아이솔레이트 프로틴 단백질쉐이크 식사대용 초코파우더, 1개, 1kg",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "4888844473": {
+   "file": "prod_4888844473.jpg",
+   "name": "코멧 스포츠 NBR 요가매트 20mm",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img3c.coupangcdn.com/image/retail/images/86198146121132-6367148d-a66d-4353-ad3a-316d726766d8.jpg",
+   "alt_on_source": "코멧 스포츠 NBR 요가매트 20mm 15,090원 쿠팡 최저가·가격추이 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "7680053629": {
+   "file": "prod_7680053629.jpg",
+   "name": "이고웰 파워풀 케틀벨 무게 조절 덤벨 바벨 2kg x 4p, 1.5kg x 4p, 1.25kg x 4p, 20kg, 1개",
+   "source": "coupang.com product page (signed-in browser)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/45503413772378-ecbffc3e-767b-4ab9-839a-88801b8e91ff.jpg",
+   "alt_on_source": "이고웰 파워풀 케틀벨 무게 조절 덤벨 바벨 2kg x 4p 1.5kg x 4p 1.25kg x 4p",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "5849009032": {
+   "file": "prod_5849009032.jpg",
+   "name": "코멧 스포츠 육각 덤벨 아령 블랙",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://img1c.coupangcdn.com/image/retail/images/4645573499012-a6756461-9e33-427e-ad8e-22eef878fc6d.jpg",
+   "alt_on_source": "코멧 스포츠 육각 덤벨 아령 블랙 11,170원 평균가 대비 7%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  },
+  "326158145": {
+   "file": "prod_326158145.jpg",
+   "name": "엘빈즈 클래식 냉장 이유식 완료기(만 13개월이상) E세트, (대게살한우아기밥 + 닭가슴살단호박카레아기밥 + 곤드레닭가슴살아기밥 + 고구마단호박아기밥 + 퀴노아한우버섯아기밥 + 돼지고기부추아기밥) x 160g, 1세트",
+   "source": "rankingbox.kr product page og:image",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/114908528685347-aa7163c5-2098-468a-a5c4-6bfd9eaf97d5.jpg",
+   "alt_on_source": "엘빈즈 클래식 냉장 이유식 완료기(만… 20,560원 정가 대비 14%↓ 쿠팡 최저가 | 랭킹박스",
+   "downloaded_at": "2026-12-20T08:25:00+09:00"
+  }
+ }
+}
