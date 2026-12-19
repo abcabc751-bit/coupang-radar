@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>최저가당 — 오늘 진짜 최저가만 골라왔습니다 | 쿠팡 골드박스·생필품 급락 알림</title>
 <meta name="description" content="12월 19일(토) 쿠팡 골드박스 195개 특가 중 기록 최저가 44개만 골랐습니다. 오늘의 특가 TOP 10, 생필품 -20% 급락 알림 2건, 테마별 핫딜과 인기템 50종을 한 화면에. 매일 업데이트되는 쿠팡 최저가 비교.">
 <meta name="keywords" content="쿠팡 최저가, 골드박스, 오늘의 특가, 핫딜, 생필품 할인, 최저가 비교, 쿠팡 특가, 가격 비교">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0064FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="최저가당">
 <meta property="og:locale" content="ko_KR">
@@ -28,7 +32,8 @@
 
 <style>
   :root {
-    color-scheme: light;
+    color-scheme: only light;
+    forced-color-adjust: none;
     --bg: #F5F7FA;
     --card: #FFFFFF;
     --ink: #111827;
@@ -63,8 +68,10 @@
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { color-scheme: only light; forced-color-adjust: none; background: #F5F7FA; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
+    color-scheme: only light;
+    forced-color-adjust: none;
     margin: 0;
     background: var(--bg);
     color: var(--ink);
