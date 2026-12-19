@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abcabc751-bit.github.io/coupang-radar/sitemap.xml
