@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>최저가당 — 오늘 진짜 최저가만 골라왔습니다 | 쿠팡 골드박스·생필품 급락 알림</title>
 <meta name="description" content="12월 19일(토) 쿠팡 골드박스 195개 특가 중 기록 최저가 44개만 골랐습니다. 오늘의 특가 TOP 10, 생필품 -20% 급락 알림 2건, 테마별 핫딜과 인기템 50종을 한 화면에. 매일 업데이트되는 쿠팡 최저가 비교.">
 <meta name="keywords" content="쿠팡 최저가, 골드박스, 오늘의 특가, 핫딜, 생필품 할인, 최저가 비교, 쿠팡 특가, 가격 비교">
@@ -61,46 +61,9 @@
     --shadow: 0 8px 30px rgba(0, 0, 0, .06);
     --shadow-lg: 0 24px 70px rgba(17, 24, 39, .18);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #0B1220;
-      --card: #121A2B;
-      --ink: #F3F6FB;
-      --ink-2: #D6DCE8;
-      --sub: #9AA4B5;
-      --faint: #8A94A6;
-      --buy: #2563EB;
-      --buy-dark: #1D4ED8;
-      --line: #22304A;
-      --line-2: #1A263C;
-      --blue: #4D8DFF;
-      --blue-dark: #2F74F5;
-      --blue-soft: #13284D;
-      --blue-ring: rgba(77, 141, 255, .3);
-      --red: #FF5C6A;
-      --red-dark: #F04452;
-      --red-soft: #3A1820;
-      --star: #FFC93C;
-      --star-off: #33405A;
-      --green: #34D399;
-      --green-soft: #123229;
-      --navy: #0E1626;
-      --gold-ink: #FFD166;
-      --gold-bg: rgba(255, 201, 60, .14);
-      --blue-ink: #8FB6FF;
-      --blue-chip: #13284D;
-      --red-ink: #FF9AA4;
-      --red-chip: #3A1820;
-      --head-bg: rgba(18, 26, 43, .9);
-      --shadow: 0 8px 30px rgba(0, 0, 0, .35);
-      --shadow-lg: 0 24px 70px rgba(0, 0, 0, .6);
-    }
-  }
-
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
@@ -279,10 +242,6 @@
   .q-purple { background: rgba(103, 65, 217, .11); color: #5F3DC4; }
   .q-sky { background: rgba(28, 126, 214, .11); color: #1864AB; }
   .q-amber { background: rgba(184, 134, 11, .13); color: #8A6400; }
-  @media (prefers-color-scheme: dark) {
-    .q-mint { color: #5EEAD4; } .q-pink { color: #F9A8D4; } .q-orange { color: #FDBA74; }
-    .q-purple { color: #C4B5FD; } .q-sky { color: #7DD3FC; } .q-amber { color: #FCD34D; }
-  }
   @media (max-width: 980px) { .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
   @media (max-width: 420px) {
     .q-tile { padding: 14px 4px 12px; border-radius: 16px; gap: 8px; }
@@ -325,7 +284,6 @@
   .p-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(17, 24, 39, .12); border-color: #CFE0FF; }
   .p-card:active { transform: translateY(-1px) scale(.995); }
   .p-thumb { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(155deg, #F3F6FB, #E8EEF7); }
-  @media (prefers-color-scheme: dark) { .p-thumb { background: #1A2438; } }
   .p-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
   .p-card:hover .p-thumb img { transform: scale(1.045); }
   .p-disc {
@@ -477,7 +435,6 @@
   .f-chip:hover { border-color: var(--blue); }
   .f-chip.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
   .f-chip.is-on span { color: rgba(255, 255, 255, .72); }
-  @media (prefers-color-scheme: dark) { .f-chip.is-on { background: var(--buy); border-color: var(--buy); } }
   .sort-wrap { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--sub); }
   .sort-wrap select {
     appearance: none; -webkit-appearance: none; min-height: 44px; border-radius: 12px;
@@ -507,7 +464,6 @@
 
   /* ── Footer ────────────────────────────────────────────── */
   .site-foot { margin-top: 72px; background: var(--navy); color: #C9D2E3; padding: 48px 0 calc(26px + env(safe-area-inset-bottom)); }
-  @media (prefers-color-scheme: dark) { .site-foot { background: #070D1A; border-top: 1px solid var(--line); } }
   .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.25fr; gap: 32px; }
   .foot-brand .logo { gap: 9px; }
   .foot-brand .logo-mark { width: 36px; height: 36px; }
@@ -554,7 +510,6 @@
   @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
   @keyframes sheetUp { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
   .modal-media { position: relative; min-height: 100%; background: linear-gradient(155deg, #F3F6FB, #E6EDF8); }
-  @media (prefers-color-scheme: dark) { .modal-media { background: #1A2438; } }
   .modal-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .modal-media .p-disc { left: 16px; top: 16px; font-size: 18px; padding: 9px 11px; border-radius: 12px; }
   .modal-close {
