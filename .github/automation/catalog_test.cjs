@@ -1,0 +1,53 @@
+// Exercise the real storefront with in-memory API responses. No external requests.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const row = {
+  id: 'TEST-1', title: 'Fixture', source_platform: 'toss',
+  image_url: 'https://shopping.toss.im/live/temp/fixture.jpg',
+  affiliate_url: 'https://toss.shopping/_m/fixture', price_krw: 123,
+  updated_at: '2026-12-20T17:00:00+09:00', is_hot_deal: true, is_record_low: true,
+  deal_ends_at: '2026-12-21T00:00:00+09:00'
+};
+let now = Date.parse(row.deal_ends_at) - 1000;
+const primary = {items: [{product_id:'BASE',name:'Base',price_now:10}]};
+const supplement = {schema:1, backup:[row], offers:[]};
+let offline = false;
+const browser = {
+  window:{}, location:{hostname:'cheojeogadang.kr'}, URL, AbortController, setTimeout, clearTimeout,
+  Date: class extends Date { static now() { return now; } },
+  fetch: async (url, options) => {
+    if (url.startsWith('./data.json?')) return {ok:true, json:async()=>primary};
+    if (offline) throw Error('offline');
+    return {ok:true, json:async()=>supplement};
+  }
+};
+vm.runInNewContext(fs.readFileSync('assets/catalog.js','utf8'), browser);
+async function check() {
+  const load = browser.window.loadCatalog;
+  const lookup = (catalog) => catalog.items.find(p=>p.id===row.id);
+  assert.equal(lookup(await load()).price,123);
+  primary.toss = [];
+  assert.equal(lookup(await load()),undefined);
+  supplement.backup = [];
+  supplement.offers = [row];
+  assert.equal(lookup(await load()).url,row.affiliate_url);
+  primary.toss = [{...row, price_krw:321, updated_at:'2026-12-20T17:30:00+09:00'}];
+  assert.equal(lookup(await load()).price,321);
+  supplement.offers = [{...row, updated_at:'2026-12-20T18:00:00+09:00'}];
+  let result = await load();
+  assert.equal(result.items.filter(p=>p.id===row.id).length,1);
+  assert.equal(lookup(result).price,123);
+  assert.equal(lookup(result).recordLow,false);
+  assert(result.flashIds.includes(row.id));
+  now += 1000;
+  result = await load({cached:true});
+  assert.equal(lookup(result).price,null);
+  assert(!result.flashIds.includes(row.id));
+  offline=true;
+  assert((await load()).items.some(p=>p.id==='BASE'));
+  console.log('Catalog merge, backup, expiration, and offline checks passed.');
+}
+check().catch(error=>{console.error(error);process.exitCode=1;});

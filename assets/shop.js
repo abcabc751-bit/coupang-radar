@@ -603,6 +603,9 @@
         const delay = Math.min(...ends) - Date.now();
         expiryTimer = setTimeout(() => refresh(true), Math.max(0, Math.min(delay, 2147483647)));
       }
+      const delayed = Date.now() - Date.parse(updatedAt) > 30 * 60000;
+      $('.update').classList.toggle('delayed', delayed);
+      $('#delay-note').hidden = !delayed;
       if (revision === updated) return;
       const first = !all.length;
       index = new Map();

@@ -88,6 +88,8 @@ h1{font-size:clamp(38px,4vw,55px);line-height:1.18;font-weight:815;letter-spacin
 .section-head{margin-bottom:23px;gap:18px}
 h2{font-size:32px;font-weight:790;line-height:1.24;letter-spacing:-.048em}
 .update{display:flex;align-items:center;gap:4px;color:#707986;font-size:14px;letter-spacing:-.015em}
+.update.delayed::before{background:#d99525;box-shadow:0 0 0 4px #fff4dc}
+#delay-note{margin:-6px 0 19px;color:#735524;letter-spacing:-.02em;font-size:14px;line-height:1.55}
 .update::before{content:"";width:7px;height:7px;background:var(--primary);border-radius:50%;margin-right:5px;box-shadow:0 0 0 4px #e9f2ff}
 .more-link,.rail-buttons,.sort{margin-left:auto}
 .more-link{font-weight:610;font-size:15px;gap:4px;color:#535e6e}

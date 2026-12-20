@@ -253,6 +253,7 @@
       description: fallback?.description || describe({name, unit_text: row.unit_text}, id),
       shipping: row.shipping || '', unit: row.unit_text || '',
       priceNote,
+      observedAt: row.updated_at || row.collected_at || row.checked_at || row.verified_at || null,
       checkedAt: (estimate && row.price_as_of) || row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
     };
     item.hotDeal = row.is_hot_deal === true && Boolean(canFeature(item));
@@ -284,11 +285,50 @@
   }
 
   // Re-evaluate time-limited offers even when the next feed request is offline.
-  let cachedFeed;
+  let cachedFeed, supplement;
+  const supplementalURL = 'https://raw.githubusercontent.com/abcabc751-bit/coupang-radar/catalog-feed/partner-feed.json';
+  async function syncPartners() {
+    if (!['cheojeogadang.kr','www.cheojeogadang.kr','abcabc751-bit.github.io'].includes(location.hostname)) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    try {
+      const url = supplementalURL + '?v=' + Math.floor(Date.now() / 300000);
+      const response = await fetch(url, {signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!response.ok) return;
+      const next = await response.json();
+      if (next?.schema === 1 && Array.isArray(next.offers) && Array.isArray(next.backup)) supplement = next;
+    } catch {
+      // Main catalog works independently if GitHub's raw-content host is unavailable.
+    } finally { clearTimeout(timeout); }
+  }
+
+  function mergePartners(products, feed, now) {
+    if (!supplement) return;
+    const add = (row, backup) => {
+      const platform = row?.source_platform;
+      const id = productId(row);
+      if (!id || !Object.hasOwn(hosts, platform)) return;
+      const field = platform === 'coupang' ? 'items' : platform;
+      if (backup && Object.hasOwn(feed, field)) return;
+      const existing = products.get(id);
+      if (existing) {
+        if (backup || existing.platform !== platform || existing.url !== row.affiliate_url) return;
+        if (!(Date.parse(row.updated_at) > Date.parse(existing.observedAt))) return;
+      }
+      const item = product(row, platform, id, now);
+      if (item?.name && item.url && item.image && (item.price || item.expired)) products.set(id, item);
+    };
+    for (const row of supplement.backup) add(row, true);
+    for (const row of supplement.offers) add(row, false);
+  }
+
   window.loadCatalog = async function loadCatalog({cached = false} = {}) {
     let feed = cachedFeed;
     if (!cached || !feed) {
-      const response = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+      const [response] = await Promise.all([
+        fetch('./data.json?t=' + Date.now(), {cache:'no-store'}),
+        syncPartners()
+      ]);
       if (!response.ok) throw new Error('상품 목록을 불러오지 못했습니다.');
       feed = await response.json();
     }
@@ -321,6 +361,7 @@
     }
     if (!hasFeed) throw new Error('상품 목록이 비어 있습니다.');
     cachedFeed = feed;
+    mergePartners(products, feed, now);
     return {
       updatedAt: feed.updated_at,
       items: [...products.values()],

@@ -1,0 +1,64 @@
+name: 최저가당 상품 자동 반영 및 배포 점검
+run-name: "상품 동기화 · ${{ github.event_name }} · ${{ github.run_number }}"
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, closed, reopened, deleted, transferred]
+  issue_comment:
+    types: [created, edited, deleted]
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  catalog:
+    if: >-
+      github.repository == 'abcabc751-bit/coupang-radar' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'push' ||
+      (github.event.sender.id == 257247341 && !github.event.issue.pull_request))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: catalog-feed-writer
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 상품 파서 및 병합 규칙 검증
+        run: python3 -B -m unittest discover -s .github/automation
+      - name: 브라우저 상품 표시와 특가 종료 검증
+        run: node .github/automation/catalog_test.cjs
+      - name: 소유자 상품 목록 검증 및 별도 브랜치 동기화
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/automation/sync.py --publish
+
+  live:
+    if: >-
+      github.repository == 'abcabc751-bit/coupang-radar' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'push' ||
+       github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+    concurrency:
+      group: catalog-site-check
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 운영 파일과 가격 갱신 상태 확인
+        run: python3 -B .github/automation/check_live.py --revision --wait 210
