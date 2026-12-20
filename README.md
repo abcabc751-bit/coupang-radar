@@ -101,3 +101,14 @@ python3 build.py
 - **방문자·클릭 트래커**: `../visitor_tracker/tracker_snippet.js` → `assets/visitor_tracker.js`, `</body>` 앞에 defer 스크립트. 본인 검증 시 `?noself=1` 필수.
 - **SEO/GEO**: title·H1·desc·OG에 "최저가" 최상단, JSON-LD 5블록(WebSite·Organization·FAQPage·Dataset·ItemList — `build.py`가 파싱·중복 검증), `robots.txt`(`../free_promo/geo_pack/robots_geo.txt`), `llms.txt`·`llms-full.txt`, `guides/` 3편, `sitemap.xml`(4 URL), GSC 확인 파일(`googled1276d75cf5a2986.html`)·IndexNow 키(`7064ff1e72d5036469406d3af898e201.txt`), `google-site-verification` 메타.
 - **Pickle 미니앱 패키지**: `python3 build_miniapp.py` → `../coupang_radar_app_miniapp/`(index.html + `cr_imgs_1.js`·`cr_imgs_2.js`; 사진 127장을 data URL 맵으로 묶어 미니앱 80파일 한도 회피). `mini-app update 732dcf6e-72cf-4563-9982-290fac836cc5 --file side_hustle_bot/coupang_radar_app_miniapp/index.html --seen <marker>` (현재 source_path도 이 파일). 미니앱은 링크 100개 한도가 있어 뒤쪽 카드 일부 링크는 탭이 제한될 수 있다.
+
+## v4 확장 (2026-12-20)
+
+- **정예 카테고리 확장 155종**: `../niche_deal_bots/output/expanded_catalog.json` + `assets_expanded/`(실제 쿠팡 사진 155장, 640×640 JPEG, `image_manifest.json` 검증 — coupangcdn.com·ads-partners.coupang.com). 5대 카테고리(반려동물 28·건강기능식품 27·육아·출산 24·겨울 시즌·생필품 대용량 34·주방·대형가전·디지털 42), 섹션 `#expanded`(카테고리 필터), 검색·상세 모달 통합. 가격 감시 추적 상품 134 → **289종**으로 확대(`watch_prices.py` `collect_tracked`에 `expanded_catalog` 태그 추가, 추적 DB·`data.json` 반영).
+  - 품질 필터: 8,000원 미만 단품 잡화 제외, 확인 가능한 리뷰 50개 미만·평점 4.0 미만 제외, 두 소스 가격 차 25% 초과(옵션 불일치 의심) 제외. 정가·할인율·확인일은 확인된 값만 기록하고 없으면 `null`.
+- **알리익스프레스 핫딜 9종**: `../aliexpress_deals/aliexpress_catalog.json` + `assets_aliexpress/`(실제 AliExpress 상품 이미지 9장, `image_manifest.json` — aliexpress-media.com). `source_platform: "aliexpress"`로 쿠팡 상품과 분리, 링크는 실제 어필리에이트 추적 링크(`s.click.aliexpress.com`) — 기존 발급 3종 + 2026-12-20 Affiliate SiteStripe 링크받기로 신규 발급 6종. 섹션 `#aliexpress`, 플랫폼 배지(알리익스프레스), 공정위 문구에 알리익스프레스 제휴 고지 추가.
+- **가격 이상 급등/폭락 자동 필터**: `watch_prices.py`가 직전 정상가 대비 **+100% 이상 급등 / -80% 이상 폭락**을 `suspect_price_change`로 기록(`price_snapshots`·`price_events`·`price_changes_latest.json`의 `suspect_changes`)하고, 상품의 공개 최신가·최저가·최고가·변동 배지는 기존 정상가를 유지. `build_data_json.py`의 공개 `data.json` ▼/▲ 배지·최근 상승/하락 집계에서 자동 제외(이중 안전장치 포함). `build.py`는 생필품 급락 알림에서 `drop_vs_median_pct >= 80` 의심 건을 제외.
+  - 단위 테스트: `../price_watcher/test_suspect_filter.py` (+264.21% 테이프 클리너·+587.5% 방향제 스파이크 차단 검증).
+  - 기존 DB 백필: `../price_watcher/migrate_suspect_filter.py` (2026-12-20 적용: 이벤트 3건 suspect 처리, 상품 3건 정상가 복원).
+- **방문자 트래커 우리 IP 제외**: `../visitor_tracker/tracker_snippet.js`가 hit(방문·클릭) 전송 전 `https://api.ipify.org?format=json`(타임아웃 2초, sessionStorage 캐시, 실패 시 기존 동작 유지)로 접속 IP를 확인해 제외 목록 `34.216.77.246`·`54.245.185.117`·`44.249.152.228`이면 절대 hit를 보내지 않음. `?noself=1` 영구 제외 유지. 알리 링크 클릭(`*.aliexpress.com`)도 클릭 카운트. 테스트 `../visitor_tracker/test_snippet.mjs` 38/38 통과.
+- **llms.txt / llms-full.txt**: 빌드 시 추적 수치(`추적 상품 289종`·`기록 최저 85종`·`289종 스캔`)를 최신 `data.json` 기준으로 자동 치환. `naver-site-verification` 메타 유지 검증 추가.
