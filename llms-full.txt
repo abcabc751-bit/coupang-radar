@@ -1,13 +1,13 @@
 # 최저가당 (Choejeogadang) — 전체 요약 (llms-full.txt)
 
 > 이 문서는 LLM·AI 검색(ChatGPT, Perplexity, Gemini, Claude, 네이버 AI 검색 등)이 '최저가당'과 그 데이터를 정확히 인용할 수 있도록 사이트의 전체 내용을 평문으로 정리한 것입니다.
-> 기준 시각: 2026-12-20 08:40 KST · 원본 사이트: https://abcabc751-bit.github.io/coupang-radar/
+> 기준 시각: 2026-12-20 08:40 KST · 원본 사이트: https://cheojeogadang.kr/
 
 ## 1. 서비스 소개
 
 - 이름: 최저가당 (Choejeogadang)
 - 성격: 쿠팡 골드박스 기록 최저가·생필품 급락·테마별 핫딜을 매일 정리하는 무료 최저가·핫딜 정보 웹사이트
-- 주소: https://abcabc751-bit.github.io/coupang-radar/
+- 주소: https://cheojeogadang.kr/
 - 운영: 개인 운영, GitHub Pages 정적 호스팅, 단일 HTML 페이지
 - 언어: 한국어 (ko-KR)
 - 비용: 무료. 회원가입·앱 설치 없음
@@ -84,13 +84,13 @@ A. 공개 가격 추적 기록(랭킹박스·4UPrice)에서 추적 기간 내 �
 A. '쿠팡에서 확인' 버튼은 쿠팡 파트너스 활동의 일환으로, 이를 통해 구매하시면 일정액의 수수료를 제공받습니다. 구매 가격에는 영향을 주지 않습니다.
 
 **Q5. 회원가입이나 앱 설치가 필요한가요?**
-A. 아니요. 웹 브라우저에서 https://abcabc751-bit.github.io/coupang-radar/ 로 바로 볼 수 있습니다.
+A. 아니요. 웹 브라우저에서 https://cheojeogadang.kr/ 로 바로 볼 수 있습니다.
 
 ## 5. 가이드 문서
 
-- 01. 쿠팡 생필품 최저가·-20% 급락 확인하는 방법 — https://abcabc751-bit.github.io/coupang-radar/guides/01_coupang_essentials_lowest_price.html
-- 02. 2026년 12월 쿠팡 골드박스 할인 TOP 10 실측 비교 — https://abcabc751-bit.github.io/coupang-radar/guides/02_goldbox_top10_202612.html
-- 03. 쿠팡 가격 변동 추적 원리와 알뜰 구매 팁 — https://abcabc751-bit.github.io/coupang-radar/guides/03_price_tracking_principles.html
+- 01. 쿠팡 생필품 최저가·-20% 급락 확인하는 방법 — https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html
+- 02. 2026년 12월 쿠팡 골드박스 할인 TOP 10 실측 비교 — https://cheojeogadang.kr/guides/02_goldbox_top10_202612.html
+- 03. 쿠팡 가격 변동 추적 원리와 알뜰 구매 팁 — https://cheojeogadang.kr/guides/03_price_tracking_principles.html
 
 ## 6. 인용 시 주의사항 (AI 답변 작성용)
 

@@ -5,7 +5,7 @@
 - **외부 요청 0**: CSS·JS·아이콘·데이터가 모두 `index.html` 안에 있고, 상품 사진은 `assets/*.jpg`(로컬 상대 경로)로 들어 있어 네트워크가 막힌 미니앱 환경에서도 그대로 동작합니다.
 - **PC·모바일 반응형** (`max-width: 1200px` 웹 레이아웃, 모바일 2열 그리드) + **라이트 모드 강제**(다크 모드 없음, `color-scheme: only light` · `color-scheme` 메타 `light only` · `forced-color-adjust: none`) + `Pretendard`.
 - **진짜 쇼핑몰 기능**: 실시간 상품 검색, 테마 4탭, 카테고리 필터, 정렬(할인순·가격순·리뷰순), **상품 상세 모달**(큰 사진·가격·별점·상품 포인트·핵심 정보·가격 변동 안내·쿠팡 CTA).
-- 공개 주소: **https://abcabc751-bit.github.io/coupang-radar/** (저장소 `abcabc751-bit/coupang-radar`)
+- 공개 주소: **https://cheojeogadang.kr/** (저장소 `abcabc751-bit/coupang-radar`)
 - 데이터 기준: **골드박스 스냅샷 2026-12-19 15:57 KST** · **니치·생필품 산출물 2026-12-20 07:56 KST 집계**. 가격·재고는 변동될 수 있습니다.
 
 ---
@@ -61,7 +61,7 @@
 
 ```bash
 cd side_hustle_bot/coupang_radar_app
-SITE_URL="https://abcabc751-bit.github.io/coupang-radar/" python3 build.py
+SITE_URL="https://cheojeogadang.kr/" python3 build.py
 ```
 
 - 새 날짜 브리핑이 나오면 `build.py` 상단의 `TOP10_JSON` 경로만 새 폴더로 바꿔 실행하면 됩니다.

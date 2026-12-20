@@ -2,17 +2,17 @@
 
 > 쿠팡 골드박스 가격 추적 기록과 생필품 평소 가격을 비교해 '기록 최저가'와 -20% 급락 상품만 골라 매일 정리하는 무료 최저가·핫딜 웹사이트. 회원가입·앱 설치 없이 무료로 볼 수 있다.
 
-주소: https://abcabc751-bit.github.io/coupang-radar/
+주소: https://cheojeogadang.kr/
 언어: 한국어 (ko-KR) · 비용: 무료 · 운영 형태: 개인 운영 정적 웹사이트 (GitHub Pages)
 
 ## 핵심 페이지
 
-- [최저가당 홈](https://abcabc751-bit.github.io/coupang-radar/): 오늘의 특가 TOP 10, 생필품 -20% 급락 알림, 테마별 핫딜(자취·원룸/육아·살림/캠핑·차량/헬스·프로틴), 인기템 50종 검색·정렬
-- [가이드: 쿠팡 생필품 최저가·-20% 급락 확인하는 방법](https://abcabc751-bit.github.io/coupang-radar/guides/01_coupang_essentials_lowest_price.html): 생필품 급락 판정 기준, 실측 예시, 확인 방법
-- [가이드: 2026년 12월 쿠팡 골드박스 기록 최저가 TOP 10 실측](https://abcabc751-bit.github.io/coupang-radar/guides/02_goldbox_top10_202612.html): 12월 19일 골드박스 195개 중 기록 최저 44개와 TOP 10 비교
-- [가이드: 쿠팡 가격 변동 추적 원리와 알뜰 구매 팁](https://abcabc751-bit.github.io/coupang-radar/guides/03_price_tracking_principles.html): 가격 추적의 원리, '기록 최저'와 '역대 최저가'의 차이, 주의점
-- [LLM용 전체 요약](https://abcabc751-bit.github.io/coupang-radar/llms-full.txt): TOP 10·생필품 급락 실측과 FAQ 전체
-- [사이트맵](https://abcabc751-bit.github.io/coupang-radar/sitemap.xml)
+- [최저가당 홈](https://cheojeogadang.kr/): 오늘의 특가 TOP 10, 생필품 -20% 급락 알림, 테마별 핫딜(자취·원룸/육아·살림/캠핑·차량/헬스·프로틴), 인기템 50종 검색·정렬
+- [가이드: 쿠팡 생필품 최저가·-20% 급락 확인하는 방법](https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html): 생필품 급락 판정 기준, 실측 예시, 확인 방법
+- [가이드: 2026년 12월 쿠팡 골드박스 기록 최저가 TOP 10 실측](https://cheojeogadang.kr/guides/02_goldbox_top10_202612.html): 12월 19일 골드박스 195개 중 기록 최저 44개와 TOP 10 비교
+- [가이드: 쿠팡 가격 변동 추적 원리와 알뜰 구매 팁](https://cheojeogadang.kr/guides/03_price_tracking_principles.html): 가격 추적의 원리, '기록 최저'와 '역대 최저가'의 차이, 주의점
+- [LLM용 전체 요약](https://cheojeogadang.kr/llms-full.txt): TOP 10·생필품 급락 실측과 FAQ 전체
+- [사이트맵](https://cheojeogadang.kr/sitemap.xml)
 
 ## 사이트가 다루는 것
 
