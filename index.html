@@ -3924,9 +3924,14 @@
       var badgeEl = card.querySelector('[data-badge]');
       if (badgeEl) {
         if (it.badge) {
-          badgeEl.textContent = it.sub_badge ? (it.badge + ' · ' + it.sub_badge) : it.badge;
+          var mainBadge = it.sub_badge ? (it.badge + ' · ' + it.sub_badge) : it.badge;
+          var dupSig = false;
+          card.querySelectorAll('.sig').forEach(function (s) {
+            if (s.textContent.trim() === String(it.badge).trim()) dupSig = true;
+          });
+          badgeEl.textContent = mainBadge;
           badgeEl.dataset.badgeType = it.badge_type || 'none';
-          badgeEl.hidden = false;
+          badgeEl.hidden = dupSig;
         } else {
           badgeEl.hidden = true;
         }
