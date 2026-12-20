@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFFFFF">
 <title>쿠팡 가격 변동 추적 원리와 알뜰 구매 팁 (가전·생필품) | 최저가당</title>
 <meta name="description" content="쿠팡 가격 변동 추적은 어떻게 이뤄지는지, '기록 최저'와 '역대 최저가'가 어떻게 다른지, 할인율 대신 가격 이력을 봐야 하는 이유와 가전·생필품 알뜰 구매 팁을 정리했습니다.">
 <meta name="keywords" content="쿠팡 가격 추적, 쿠팡 가격 변동, 쿠팡 최저가 확인 방법, 쿠팡 알뜰 구매, 가격 이력, 평소 중앙값, 쿠팡 가전 할인">
@@ -45,8 +48,20 @@
   ul,ol{padding-left:22px}
   code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/secondary.css">
+<script src="/assets/secondary-motion.js" defer></script>
 </head>
-<body>
+<body class="guide">
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="https://cheojeogadang.kr/">최저가당</a>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a href="https://cheojeogadang.kr/">오늘의 최저가</a>
+    <a href="https://cheojeogadang.kr/deals/">테마별 최저가</a>
+    <a href="https://cheojeogadang.kr/deals/naver-deals-47/">네이버 특가</a>
+    <a href="https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html" aria-current="location">가이드</a>
+  </nav>
+</div></header>
 <main>
 <article>
 <p class="meta"><a href="https://cheojeogadang.kr/">최저가당</a> · 가이드 ③ · 작성 2026-12-20</p>
@@ -63,7 +78,7 @@
 <p>최저가당은 공개 소스의 가격 기록을 사용하며, 쿠팡 상품 페이지를 직접 대량으로 수집하지 않습니다. 그래서 사이트에 표시되는 모든 가격에는 수집 시점이 함께 적혀 있습니다.</p>
 
 <h2>2. 용어 구분: 할인율 · 기록 최저 · 역대 최저가 · 평소 중앙값</h2>
-<table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="가격 비교표"><table>
   <thead><tr><th>용어</th><th>뜻</th><th>주의할 점</th></tr></thead>
   <tbody>
     <tr><td>할인율</td><td>판매자가 표기한 정가 대비 현재가 할인 비율</td><td>정가 자체가 수시로 바뀔 수 있어 '진짜 싼지'를 보장하지 않음</td></tr>
@@ -71,7 +86,7 @@
     <tr><td>기록 최저</td><td>추적 기간 안에서 가장 낮았던 가격(또는 같은 수준)</td><td>추적 기간 밖의 더 싼 날은 반영되지 않음</td></tr>
     <tr><td>역대 최저가</td><td>서비스가 기록해 온 전체 기간의 최저가</td><td>서비스마다 기록 시작 시점이 달라 값이 다를 수 있음</td></tr>
   </tbody>
-</table>
+</table></div>
 
 <h2>3. 가격 변동이 심한 이유</h2>
 <ul>
@@ -121,5 +136,6 @@
 <p><a class="back" href="https://cheojeogadang.kr/">← 최저가당에서 오늘의 전체 목록 보기</a></p>
 </article>
 </main>
+<script src="../assets/visitor_tracker.js" defer></script>
 </body>
 </html>
