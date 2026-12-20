@@ -1,0 +1,39 @@
+name: 최저가당 이슈 감시
+run-name: "${{ github.event_name == 'issue_comment' && '댓글' || '이슈' }} #${{ github.event.issue.number }} · ${{ github.event.action }} · ${{ github.actor }}"
+on:
+  issues:
+  issue_comment:
+    types: [created, edited, deleted]
+
+# Only inspect event metadata. Never check out or run repository or issue content.
+permissions: {}
+jobs:
+  activity:
+    if: ${{ !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 이슈 변경 기록
+        shell: python
+        run: |
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          number = int(event["issue"]["number"])
+          comment = event.get("comment")
+          action = event["action"]
+          labels = {"opened": "등록", "created": "등록", "reopened": "다시 열림",
+                    "edited": "수정", "closed": "종료", "deleted": "삭제",
+                    "labeled": "라벨 추가", "unlabeled": "라벨 제거",
+                    "assigned": "담당자 지정", "unassigned": "담당자 해제"}
+          title = f"이슈 #{number}" + (" 댓글" if comment else "") + " " + labels.get(action, action)
+          url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/issues/{number}"
+          if comment and action != "deleted":
+              url += f"#issuecomment-{int(comment['id'])}"
+          stamp = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M:%S KST")
+          actor = os.environ["GITHUB_ACTOR"]
+          print(f"::notice title={title}::{actor} · {stamp} · {url}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              print(f"### [{title}]({url})\n\n{actor} · {stamp}", file=out)
