@@ -38,11 +38,11 @@
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets_high_ticket/prod_7776776856.jpg" as="image">
-<link rel="stylesheet" href="assets/shop.css">
-<script defer src="assets/catalog.js"></script>
+<link rel="stylesheet" href="assets/shop.css?v=6">
+<script defer src="assets/catalog.js?v=6"></script>
 <link rel="stylesheet" href="assets/motion.css">
 <script defer src="assets/motion.js"></script>
-<script defer src="assets/shop.js"></script>
+<script defer src="assets/shop.js?v=6"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -260,6 +260,16 @@
   </div>
 </header>
 <main class="wrap">
+  <section id="flash-deals" aria-labelledby="flash-title" hidden>
+    <div class="flash-header">
+      <h2 id="flash-title"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg>실시간 특가</h2>
+      <div class="rail-buttons">
+        <button id="flash-prev" class="icon-btn" aria-label="이전 실시간 특가"><svg class="icon"><use href="#left"/></svg></button>
+        <button id="flash-next" class="icon-btn" aria-label="다음 실시간 특가"><svg class="icon"><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <div id="flash-list" tabindex="0" role="group" aria-label="특가 상품"></div>
+  </section>
   <section class="feature" aria-label="오늘의 특가" aria-roledescription="슬라이드 쇼" tabindex="0">
     <div class="atmosphere" aria-hidden="true">
       <div class="aurora"></div>
@@ -357,9 +367,12 @@
       <nav aria-label="하단 메뉴"><a href="/deals/">테마별 최저가</a><a href="#naver">네이버 특가</a><a href="#guide">쇼핑 가이드</a><a href="rss.xml">RSS</a></nav>
     </div>
     <div class="disclosure">
-      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
-      <p>알리익스프레스 어필리에이트 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>
+      <p data-notice="coupang">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p data-notice="naver">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+      <p data-notice="ali">알리익스프레스 어필리에이트 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>
+      <p data-notice="toss">토스 쉐어링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>
+      <p data-notice="ohou">오늘의집 큐레이터 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>
+      <p data-notice="klook">클룩 제휴 링크를 통해 예약하시면 일정액의 수수료를 제공받습니다.</p>
     </div>
     <p>최저가당은 독립적인 가격 비교 서비스입니다. 가격과 재고는 바뀔 수 있으니 결제 전 판매처에서 확인해 주세요.</p>
     <div class="foot-bottom"><span>© 2026 최저가당</span><span>가격 갱신 <time data-updated-at>—</time> KST</span><span>누적 방문 <b data-cr-count="visit">—</b>명</span><span>상품 클릭 <b data-cr-count="click">—</b>회</span></div>

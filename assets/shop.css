@@ -410,3 +410,32 @@ dialog #toast{position:absolute;bottom:105px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Published partner offers. Collapse completely when the feed is empty. */
+#flash-deals{display:flex;align-items:center;gap:26px;padding-block:18px;border-bottom:1px solid var(--line)}
+.flash-header{flex:none;display:flex;align-items:center;gap:16px}
+#flash-title{font-size:18px;color:var(--primary);display:flex;align-items:center;gap:4px}
+#flash-title svg{width:18px}
+.flash-header .rail-buttons{gap:5px}
+.flash-header button{width:30px;height:30px}
+#flash-list{display:flex;gap:18px;flex:1;min-width:0;overflow:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#flash-list::-webkit-scrollbar{display:none}
+#flash-list button{flex:0 0 calc((100% - 36px)/3);text-align:left;justify-content:flex-start;gap:13px;scroll-snap-align:start;padding:2px;border-radius:12px}
+#flash-list button:focus-visible{outline-offset:-2px}
+#flash-list .thumb{flex:none;width:60px;aspect-ratio:1;border-radius:12px}
+#flash-list .missing{font-size:10px;gap:0}
+#flash-list .missing svg{width:22px;height:22px}
+.offer-copy{min-width:0}
+.offer-title{font-size:14px;color:#4a5568;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+#flash-list .cost{font-size:18px;gap:6px}
+#flash-list button:hover .offer-title{color:var(--primary)}
+#flash-list button:hover img{transform:scale(1.08)}
+@media(max-width:1130px){#flash-list button{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:820px){
+  #flash-deals{display:block;padding:15px 0 8px}
+  #flash-list{margin-top:7px}
+  #flash-list button{flex-basis:min(285px,85%)}
+  #flash-title{font-size:17px}
+  #flash-list .thumb{width:53px}
+  #flash-list .cost{font-size:17px}
+}

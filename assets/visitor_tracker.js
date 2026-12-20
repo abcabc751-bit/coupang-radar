@@ -15,7 +15,7 @@
  *     제외 IP가 아닐 때만 keepalive fetch로 전송한다. EXCLUDED_IPS(캐시 포함)면 절대 전송 안 함.
  *   - 봇/크롤러(navigator.webdriver, 대표 봇 UA, HeadlessChrome)와 ?noself=1(저장됨)은 방문·클릭·보조 모두 제외.
  *   - 메인 카운터(방문·클릭)는 기존 키를 그대로 사용하고, 아래 보조 카운터를 함께 hit한다.
- *       플랫폼별 클릭: coupang-radar-click-coupang / -naver / -ali
+ *       플랫폼별 클릭: coupang-radar-click-coupang / -naver / -ali / -toss / -ohou / -klook
  *       유입경로별 방문(방문 30분 쿨다운 시 1회): coupang-radar-src-youtube / -naver / -google / -daum / -direct / -other
  *       쇼츠 직결 진입: coupang-radar-item-landing  (?item= 또는 #item-{id}, 30분 쿨다운)
  *   - 같은 브라우저 방문은 30분 쿨다운(방문 1회·유입경로 1회). 클릭은 800ms 디바운스.
@@ -34,7 +34,10 @@
     CLICK_KEYS: {
       coupang: 'coupang-radar-click-coupang',
       naver: 'coupang-radar-click-naver',
-      ali: 'coupang-radar-click-ali'
+      ali: 'coupang-radar-click-ali',
+      toss: 'coupang-radar-click-toss',
+      ohou: 'coupang-radar-click-ohou',
+      klook: 'coupang-radar-click-klook'
     },
     SRC_KEYS: {
       youtube: 'coupang-radar-src-youtube',
@@ -346,7 +349,7 @@
   /* ---------- 상품(제휴 링크) 클릭 카운트 ---------- */
   var lastClickTs = 0;
   function normalizePlatform(p) {
-    return (p === 'naver' || p === 'ali' || p === 'coupang') ? p : 'coupang';
+    return typeof p === 'string' && Object.prototype.hasOwnProperty.call(CFG.CLICK_KEYS, p) ? p : 'coupang';
   }
   function sendClick(platform) {
     fire('hit', CFG.CLICK_KEY);                 /* 기존 메인 클릭 카운터 유지 */
@@ -379,29 +382,18 @@
       return String(u.hostname || '').toLowerCase();
     } catch (e) { return ''; }
   }
-  function isCoupangLink(a) {
-    var h = hostOf(a);
-    return h === 'coupang.com' || /\.coupang\.com$/.test(h);
-  }
-  function isAffiliateLink(a) {
-    var h = hostOf(a);
-    if (h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h)) return true;
-    /* 네이버 쇼핑 커넥트 제휴 링크(naver.me 단축 · naver.com 상품) */
-    return h === 'naver.me' || /\.naver\.me$/.test(h) || h === 'naver.com' || /\.naver\.com$/.test(h);
-  }
   function platformOf(a) {
     try {
-      if (isCoupangLink(a)) return 'coupang';
-      if (isAffiliateLink(a)) {
-        var h = hostOf(a);
-        if (h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h)) return 'ali';
-        return 'naver';
-      }
-      if (a.hasAttribute && a.hasAttribute('data-cr-click')) {
-        var p = a.getAttribute && a.getAttribute('data-cr-platform');
-        if (p === 'naver' || p === 'ali' || p === 'coupang') return p;
-        return 'coupang';
-      }
+      var h = hostOf(a);
+      if (/(^|\.)coupang\.com$/.test(h)) return 'coupang';
+      if (/(^|\.)aliexpress\.com$/.test(h)) return 'ali';
+      if (/(^|\.)naver\.(me|com)$/.test(h)) return 'naver';
+      if (/(^|\.)toss\.im$/.test(h)) return 'toss';
+      if (/(^|\.)(ohou\.se|ozip\.me)$/.test(h)) return 'ohou';
+      if (/(^|\.)klook\.com$/.test(h)) return 'klook';
+      var p = a.getAttribute && a.getAttribute('data-cr-platform');
+      if (p === 'toss' || p === 'ohou' || p === 'klook') return p;
+      if (a.hasAttribute && a.hasAttribute('data-cr-click')) return normalizePlatform(p);
     } catch (e) {}
     return null;
   }

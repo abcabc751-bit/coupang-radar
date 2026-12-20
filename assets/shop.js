@@ -9,7 +9,7 @@
   const number = n => n.toLocaleString('ko-KR');
   const won = n => n ? number(n) + '원' : '판매처에서 확인';
   const pad = n => String(n).padStart(2, '0');
-  const storeName = { coupang: '쿠팡', naver: '네이버', ali: '알리익스프레스' };
+  const storeName = { coupang: '쿠팡', naver: '네이버', ali: '알리익스프레스', toss: '토스', ohou: '오늘의집', klook: '클룩' };
   const drawer = $('#drawer'), detail = $('#detail'), input = $('#query');
   const savedKey = 'cheojeogadang_wishlist_v1';
   const pageSize = 24;
@@ -50,7 +50,10 @@
     '육아·반려': p => /육아|출산|반려|기저귀|유아|강아지|고양이/.test(p.category + p.subcategory),
     '네이버 특가': p => p.platform === 'naver',
     '쿠팡': p => p.platform === 'coupang',
-    '해외직구': p => p.platform === 'ali'
+    '해외직구': p => p.platform === 'ali',
+    '토스': p => p.platform === 'toss',
+    '오늘의집': p => p.platform === 'ohou',
+    '클룩': p => p.platform === 'klook'
   };
   const sorts = {
     price: (a, b) => (a.price || Infinity) - (b.price || Infinity),
@@ -90,8 +93,15 @@
     const reviews = p.reviews ? `<span>(${number(p.reviews)}${p.reviewsCapped ? '+' : ''})</span>` : '';
     return `<span class="rating" aria-label="평점 ${p.rating}점">${icon('star')}${Number.isInteger(p.rating) ? p.rating.toFixed(1) : p.rating} ${reviews}</span>`;
   }
+  // External partner photos can expire independently of the price feed.
+  document.addEventListener('error', event => {
+    const img = event.target;
+    if (img instanceof HTMLImageElement && img.closest('.thumb, .detail-art')) {
+      img.outerHTML = '<span class="missing">' + icon('box') + '사진 미제공</span>';
+    }
+  }, true);
   function image(p, eager = false) {
-    return p.image ? `<img src="${esc(p.image)}" alt="${esc(title(p))}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`
+    return p.image ? `<img src="${esc(p.image)}" alt="${esc(title(p))}" referrerpolicy="no-referrer" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`
       : `<span class="missing">${icon('box')}사진 미제공</span>`;
   }
   function heart(p) {
@@ -155,22 +165,42 @@
     touch = null;
   }, {passive:true});
 
-  const rail = $('#short-list');
-  function updateRail() {
-    $('#rail-prev').disabled = rail.scrollLeft <= 2;
-    $('#rail-next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  function connectRail(list, prefix) {
+    const prev = $('#' + prefix + '-prev'), next = $('#' + prefix + '-next');
+    const update = () => {
+      prev.disabled = list.scrollLeft <= 2;
+      next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+      prev.parentElement.hidden = list.scrollWidth <= list.clientWidth + 2;
+    };
+    const step = dir => {
+      const [first, second] = list.children;
+      if (second) list.scrollBy({left:(second.offsetLeft - first.offsetLeft) * dir, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    prev.onclick = () => step(-1);
+    next.onclick = () => step(1);
+    list.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    return update;
   }
-  const stepRail = dir => {
-    const [first, second] = rail.children;
-    if (second) rail.scrollBy({left: (second.offsetLeft - first.offsetLeft) * dir, behavior:'smooth'});
-  };
-  $('#rail-prev').onclick = () => stepRail(-1);
-  $('#rail-next').onclick = () => stepRail(1);
-  rail.addEventListener('scroll', updateRail, {passive:true});
-  window.addEventListener('resize', updateRail);
-  $('#categories').innerHTML = Object.keys(groups).map(name => `<button data-filter="${name}">${name}</button>`).join('');
+  const rail = $('#short-list'), flashList = $('#flash-list');
+  const updateRail = connectRail(rail,'rail');
+  const updateFlash = connectRail(flashList,'flash');
+  function renderFlash(ids) {
+    const offers = ids.map(resolve).filter(p => safe(p) && p.url);
+    $('#flash-deals').hidden = !offers.length;
+    flashList.innerHTML = offers.map((p,i) => `<button data-item="${esc(p.id)}" aria-haspopup="dialog">
+      <span class="thumb">${image(p, i < 3)}</span>
+      <span class="offer-copy"><span class="offer-title">${storeName[p.platform]} · ${esc(title(p))}</span>
+        ${cost(p,false)}${condition(p)}
+      </span></button>`).join('');
+    updateFlash();
+    motion?.observeCards(flashList);
+  }
   const shortcuts = ['all','tag','drop','digital','kitchen','daily','beauty','paw','shop'];
   function renderAisles() {
+    const visible = Object.keys(groups).filter(name => !['토스','오늘의집','클룩'].includes(name) || all.some(groups[name]));
+    if (!visible.includes(group)) group = '전체';
+    $('#categories').innerHTML = visible.map(name => `<button data-filter="${name}">${name}</button>`).join('');
     $('#inventory').textContent = number(all.length);
     $('#aisles').innerHTML = Object.keys(groups).slice(0, shortcuts.length).map((name, i) => {
       const count = all.filter(groups[name]).length;
@@ -367,7 +397,7 @@
       ['기록 최저가', p.lowest && !p.stale ? won(p.lowest) : ''],
       ['단위 가격', p.unit], ['배송', p.shipping], ['가격 확인', date]
     ].filter(([, value]) => value);
-    const notice = $$('.disclosure p')[['coupang','naver','ali'].indexOf(p.platform)].textContent;
+    const notice = $('.disclosure [data-notice="' + p.platform + '"]').textContent;
     const warning = p.suspect ? '가격 변동이 커서 판매처에서 최종 가격을 확인해야 합니다.' : p.priceNote;
     const purchase = p.url ? `<a class="primary" target="_blank" rel="noopener sponsored nofollow" data-cr-click="1" data-cr-platform="${p.platform}" href="${esc(p.url)}">${store}에서 보기 ${icon('external')}</a>` : '';
     document.body.append($('#toast'));
@@ -381,7 +411,7 @@
           ${warning ? '<p class="warning">' + esc(warning) + '</p>' : ''}
           <p class="description">${esc(p.description)}</p>
           <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          <p class="notice">${notice}</p>
+          <p class="notice">${esc(notice)}</p>
         </div>
       </div>
       <div class="actions">${heart(p)}<button id="share" aria-label="상품 링크 복사" data-link="${esc(p.id)}">${icon('link')}</button>${purchase}</div>`;
@@ -489,8 +519,10 @@
     if (fetching) return;
     fetching = true;
     try {
-      const {updatedAt, items} = await window.loadCatalog();
-      if (updated && updated === updatedAt) return;
+      const {updatedAt, items, flashIds = []} = await window.loadCatalog();
+      const revision = JSON.stringify([updatedAt, items, flashIds]);
+      $('#loading-error').hidden = true;
+      if (revision === updated) return;
       const first = !all.length;
       index = new Map();
       for (const p of items) {
@@ -501,11 +533,10 @@
         const order = p => p.platform === 'ali' ? 3 : !eligible(p) ? 2 : 0;
         return order(a) - order(b);
       });
-      updated = updatedAt;
-      $('#loading-error').hidden = true;
-      $$('[data-updated-at]').forEach(t => { t.dateTime = updated; t.textContent = time(updated); });
+      $$('[data-updated-at]').forEach(t => { t.dateTime = updatedAt; t.textContent = time(updatedAt); });
       $('.update').hidden = false;
       renderAisles();
+      renderFlash(flashIds);
       renderHero(slide);
       const featured = sorted(picks, all).filter(eligible).slice(0,3);
       $('#top3').innerHTML = featured.map((p,i) => card(p,'pick',i)).join('');
@@ -526,6 +557,7 @@
         if (detail.open) followLink();
       }
       highlight();
+      updated = revision;
     } catch (err) {
       $('#loading-error').hidden = false;
       console.warn(err);

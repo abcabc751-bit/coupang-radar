@@ -80,7 +80,7 @@
   ];
 
   function describe(row, id) {
-    if (notes[id]) return notes[id];
+    if (Object.hasOwn(notes, id)) return notes[id];
     if (row.unit_text) return '같은 용량으로 비교하면 ' + row.unit_text + '입니다.';
     const tip = tips.find(([pattern]) => pattern.test(row.name));
     return tip ? tip[1] : '';
@@ -164,52 +164,131 @@
       ? published : positive(Math.round(calculated * 10) / 10);
   }
 
-  function product(row, platform, i) {
-    const id = String(row.product_id);
+  const hosts = {
+    coupang: ['coupang.com'],
+    naver: ['naver.me', 'naver.com'],
+    ali: ['aliexpress.com'],
+    toss: ['toss.im'],
+    ohou: ['ozip.me', 'ohou.se'],
+    klook: ['klook.com']
+  };
+
+  function secureLink(value, platform) {
+    if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return null;
+    try {
+      const { hostname, username, password, port } = new URL(value);
+      if (!hostname || username || password || port) return null;
+      if (platform && !hosts[platform].some(host => hostname === host || hostname.endsWith('.' + host))) return null;
+      return value;
+    } catch { return null; }
+  }
+
+  function photo(value) {
+    if (typeof value !== 'string') return null;
+    return /^(?:\.\/|\/)?(?:[\w-]+\/)*[\w.-]+\.(?:jpe?g|png|webp|avif|gif)$/i.test(value)
+      ? value : secureLink(value);
+  }
+
+  function productId(value) {
+    const id = value?.id ?? value?.product_id ?? value;
+    return typeof id === 'string' || Number.isSafeInteger(id) ? String(id).trim() : '';
+  }
+
+  const stalePrice = row => row.source_as_of === 'stale' || !!(row.stale || row.is_stale);
+  const suspectPrice = row => !!(row.suspect_price_change || row.suspect);
+  const canFeature = p => p && !p.suspect && !p.stale && p.price && p.url;
+
+  // An Ali feed entry replaces the old snapshot by ID. A new price must
+  // never inherit the snapshot's old reference price or confirmation date.
+  const snapshots = new Map(ali.map((row, i) => [row.product_id, {
+    ...row, alias: 'ali' + (i + 1), updated_at: '2026-12-20',
+    image: 'assets_aliexpress/prod_' + row.product_id + '.jpg'
+  }]));
+
+  function product(row, platform, id) {
     const cp = platform === 'coupang';
     const nv = platform === 'naver';
-    const suspect = !!(row.suspect_price_change || row.suspect);
-    const stale = row.source_as_of === 'stale';
-    const price = positive(cp ? row.price_now : row.price);
-    const reference = suspect ? null : positive(cp ? row.price_ref : row.list_price);
-    const count = cp ? row.review_count : row.reviews;
+    const fallback = platform === 'ali' ? snapshots.get(id) : null;
+    const name = row.title || row.name || fallback?.name;
+    if (typeof name !== 'string' || !name.trim()) return null;
+    const suspect = suspectPrice(row);
+    const stale = stalePrice(row);
+    const price = positive(row.price_krw ?? (cp ? row.price_now : row.price));
+    const reference = suspect ? null : positive(row.original_price_krw ?? (cp ? row.price_ref : row.list_price));
+    const count = row.review_count ?? row.reviews;
     const reviews = Number.isInteger(count) && count >= 0 ? count : null;
-    const url = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url : row.url;
-    const image = platform === 'ali' ? 'assets_aliexpress/prod_' + id + '.jpg' : row.image;
-    const [category, ...parts] = (row.category || '').split('>');
-    const subcategory = nv ? parts.join(' · ') : row.subcategory;
-    return {
-      id, platform, name: row.name,
-      alias: nv ? 'nv' + row.no : cp ? '' : 'ali' + (i + 1),
-      image: /^assets(?:_[a-z_]+)?\/[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(image) ? image : null,
-      url: /^https:\/\/(?:(?:www|link)\.coupang\.com|naver\.me|s\.click\.aliexpress\.com)\//.test(url) ? url : null,
+    const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url : row.url;
+    const url = secureLink(row.affiliate_url, platform) || secureLink(oldLink, platform) || fallback?.url || null;
+    const image = photo(row.image) || photo(row.image_url) || fallback?.image || null;
+    const [category, ...parts] = String(row.category || fallback?.category || '').split('>');
+    const subcategory = row.subcategory || parts.join(' · ') || fallback?.subcategory || '';
+    const lowest = suspect ? null : positive(row.lowest_price_krw);
+    const item = {
+      id, platform, name, image, url,
+      alias: nv && row.no ? 'nv' + row.no : fallback?.alias || '',
       price, reference, previous: suspect ? null : positive(row.price_prev),
       discount: discountRate(price, reference, row.discount_pct),
-      lowest: suspect ? null : positive(row.lowest_price_krw),
-      recordLow: !suspect && !!row.is_record_low && price !== null && price === row.lowest_price_krw,
+      lowest,
+      recordLow: !suspect && row.is_record_low === true && price !== null && (!lowest || price === lowest),
       drop: !suspect && !stale && row.badge_type === 'drop' && row.last_change?.delta_krw < 0 ? -row.last_change.delta_krw : null,
       suspect, stale, rating: positive(row.rating), reviews,
       reviewsCapped: cp && reviews === 9999,
-      category: category || '', subcategory: subcategory || '', brand: row.brand || '',
-      description: platform === 'ali' ? row.description : describe(row, id),
+      category, subcategory, brand: row.brand || '',
+      description: fallback?.description || describe({name, unit_text: row.unit_text}, id),
       shipping: row.shipping || '', unit: row.unit_text || '',
-      priceNote: row.priceNote || (stale ? '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.' : ''),
-      checkedAt: cp ? row.checked_at : nv ? row.verified_at : '2026-12-20'
+      priceNote: row.priceNote || row.price_note || (stale ? '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.' : fallback?.priceNote || ''),
+      checkedAt: row.updated_at || row.checked_at || row.verified_at || null
     };
+    item.hotDeal = row.is_hot_deal === true && Boolean(canFeature(item));
+    return item;
+  }
+
+  function featuredIds(entries, products) {
+    const ids = new Set();
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      const p = products.get(productId(entry));
+      if (!canFeature(p) || suspectPrice(entry) || stalePrice(entry)) continue;
+      const platform = entry.source_platform || entry.platform;
+      if (!platform || platform === p.platform) ids.add(p.id);
+    }
+    for (const p of products.values()) if (p.hotDeal) ids.add(p.id);
+    return [...ids];
   }
 
   window.loadCatalog = async function loadCatalog() {
     const response = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
     if (!response.ok) throw new Error('상품 목록을 불러오지 못했습니다.');
     const feed = await response.json();
-    if (!Array.isArray(feed.items) || !feed.items.length) throw new Error('상품 목록이 비어 있습니다.');
+    const products = new Map();
+    let hasFeed = false;
+    for (const section of Object.keys(hosts)) {
+      const rows = section === 'coupang' ? feed.items : feed[section];
+      for (const row of Array.isArray(rows) ? rows : []) {
+        if (!row || typeof row !== 'object') continue;
+        const id = productId(row);
+        const platform = row.source_platform || row.platform || section;
+        if (!id || typeof platform !== 'string' || !Object.hasOwn(hosts, platform)) continue;
+        // Preserve the existing ?item= identity across platform collisions.
+        const owner = snapshots.has(id) ? 'ali' : Object.hasOwn(shortsLinks, id) ? 'coupang'
+          : id === '10408470157' ? 'naver' : products.get(id)?.platform;
+        if (owner && owner !== platform) continue;
+        const item = product(row, platform, id);
+        if (item) {
+          products.set(id, item);
+          hasFeed = true;
+        }
+      }
+      if (section === 'ali') {
+        for (const [id, row] of snapshots) {
+          if (!products.has(id)) products.set(id, product(row, section, id));
+        }
+      }
+    }
+    if (!hasFeed) throw new Error('상품 목록이 비어 있습니다.');
     return {
       updatedAt: feed.updated_at,
-      items: [
-        ...feed.items.map(row => product(row, 'coupang')),
-        ...(feed.naver || []).map(row => product(row, 'naver')),
-        ...ali.map((row, i) => product(row, 'ali', i))
-      ]
+      items: [...products.values()],
+      flashIds: featuredIds(feed.flash_deals, products)
     };
   };
 })();
