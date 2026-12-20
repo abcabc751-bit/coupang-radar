@@ -258,7 +258,9 @@
       if (!raw) return false;
       var u = new window.URL(raw, window.location.href);
       var h = String(u.hostname || '').toLowerCase();
-      return h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h);
+      if (h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h)) return true;
+      // 네이버 쇼핑 커넥트 제휴 링크(naver.me 단축 · naver.com 상품)도 동일하게 클릭 집계
+      return h === 'naver.me' || /\.naver\.me$/.test(h) || h === 'naver.com' || /\.naver\.com$/.test(h);
     } catch (e) { return false; }
   }
   function onDocClick(ev) {
