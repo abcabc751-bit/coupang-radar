@@ -350,25 +350,62 @@
   $$('a[href="#catalog"]').forEach(link => link.addEventListener('click', () => filter('전체')));
 
   const products = $('#products'), more = $('#load-more');
+  const priceFilter = $('#price-filter');
+  const catalog = $('#catalog');
+  const automaticLimit = pageSize * 2;
+  function startOfResults() {
+    // A pinned filter can be used many screens down the previous results.
+    catalog.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  function resetResults() {
+    limit = pageSize;
+    renderProducts();
+    revealCategory();
+    startOfResults();
+  }
   let results = [];
-  function appendProducts() {
+  function appendProducts(manual = false) {
     const start = products.childElementCount;
     if (start >= results.length) return;
     limit = start + pageSize;
     products.insertAdjacentHTML('beforeend', results.slice(start, limit).map((p,i) => card(p,'',i + start)).join(''));
     updateMore();
     motion?.observeCards(products, start);
+    if (manual) {
+      const first = products.children[start];
+      first.querySelector('.product').focus({preventScroll:true});
+      const top = first.getBoundingClientRect().top;
+      if (top > innerHeight * .65 || top < $('#catalog-tools').getBoundingClientRect().bottom) {
+        first.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
   }
   function updateMore() {
-    more.hidden = limit >= results.length;
-    if (!more.hidden) more.innerHTML = `상품 더 보기 <span>${number(limit)} / ${number(results.length)}</span>${icon('down')}`;
+    const total = results.length, shown = Math.min(total,limit);
+    const next = Math.min(pageSize, total - shown);
+    $('#catalog-progress').hidden = total <= pageSize;
+    $('#shown').innerHTML = `전체 ${number(total)}개 중 <strong>${number(shown)}개</strong> 표시`;
+    $('#browse-progress').max = total || 1;
+    $('#browse-progress').value = shown;
+    more.hidden = !next;
+    if (next) more.innerHTML = `상품 ${next}개 더 보기 ${icon('down')}`;
   }
-  // Only extend the list as the visitor approaches its end from above.
-  // Jumping directly to the guides/footer should leave those sections in place.
+  // The first approach adds one batch. Further batches require a deliberate click.
+  // Never extend the grid while navigating directly to a section below it.
+  let navigatingPastList = ['#guide','#faq'].includes(location.hash);
+  // IntersectionObserver may fire *after* scrollend on an anchor jump.
+  // Resume on the next user gesture instead of treating that jump as browsing.
+  for (const link of $$('a[href^="#"]')) {
+    link.addEventListener('click', () => { navigatingPastList = true; });
+  }
+  for (const type of ['pointerdown','touchstart','wheel','keydown']) {
+    window.addEventListener(type, () => { navigatingPastList = false; }, {passive:true,capture:true});
+  }
   if ('IntersectionObserver' in window) {
     const end = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.boundingClientRect.top > 0 && !more.hidden &&
-          $('#catalog').getBoundingClientRect().top < 0 && !document.querySelector('dialog[open]')) appendProducts();
+      if (limit < automaticLimit && entry.isIntersecting && entry.boundingClientRect.top > 0 &&
+          !more.hidden && catalog.getBoundingClientRect().top < 0 &&
+          !navigatingPastList && !document.querySelector('dialog[open]')) appendProducts();
     }, {rootMargin:'0px 0px 550px 0px'});
     end.observe(more);
   }
@@ -403,8 +440,7 @@
     const btn = e.target.closest('button');
     if (!btn) return;
     aliGroup = btn.textContent;
-    limit = pageSize;
-    renderProducts();
+    resetResults();
   };
   const foodFilters = $('#food-filters');
   const foodSections = [
@@ -432,29 +468,49 @@
     const btn = e.target.closest('button');
     if (!btn) return;
     foodSection = btn.textContent;
-    limit = pageSize;
-    renderProducts();
+    resetResults();
   };
   function renderProducts() {
-    const list = foodList(filterAli(all.filter(groups[group])));
+    let list = foodList(filterAli(all.filter(groups[group])));
+    const range = priceFilter.selectedOptions[0];
+    const limited = !!range.value;
+    $('#price-label').textContent = limited ? range.textContent : '가격대';
+    priceFilter.parentElement.classList.toggle('active',limited);
+    if (limited) {
+      const min = Number(range.value), max = Number(range.dataset.upper || Infinity);
+      list = list.filter(p => safe(p) && p.price >= min && p.price < max);
+    }
     const sort = sorts[$('#sort-by').value];
     if (sort) list.sort(sort);
     results = list;
     $('#catalog-title').textContent = group === '전체' ? '전체 상품' : group;
     $('#count').textContent = number(list.length);
-    $('#products').innerHTML = list.slice(0, limit).map((p,i) => card(p,'',i)).join('') || '<p class="empty">현재 이 분류에 해당하는 상품이 없습니다.</p>';
+    products.innerHTML = list.slice(0, limit).map((p,i) => card(p,'',i)).join('') ||
+      (limited ? '<div class="empty"><strong>이 가격대에 해당하는 상품이 없어요</strong><button class="primary" data-reset-price>가격 필터 해제</button></div>'
+        : '<p class="empty">현재 이 분류에 해당하는 상품이 없습니다.</p>');
     updateMore();
     motion?.observeCards(products);
     $$('[data-filter]').forEach(el => el.setAttribute('aria-pressed', el.dataset.filter === group));
   }
-  more.onclick = appendProducts;
-  $('#sort-by').onchange = () => { limit = pageSize; renderProducts(); };
-  function filter(name) {
+  more.onclick = () => appendProducts(true);
+  $('#sort-by').onchange = priceFilter.onchange = resetResults;
+  products.addEventListener('click', e => {
+    if (e.target.closest('[data-reset-price]')) {
+      priceFilter.value = '';
+      resetResults();
+      priceFilter.focus({preventScroll:true});
+    }
+  });
+  function filter(name, keepPrice = false) {
+    if (!keepPrice) priceFilter.value = '';
     group = name;
     aliGroup = '전체';
     foodSection = '전체';
     limit = pageSize;
     renderProducts();
+    revealCategory();
+  }
+  function revealCategory() {
     const el = $('#categories [aria-pressed=true]');
     if (el && (el.offsetLeft < el.parentElement.scrollLeft ||
         el.offsetLeft + el.offsetWidth > el.parentElement.scrollLeft + el.parentElement.clientWidth)) {
@@ -464,7 +520,8 @@
   $('#categories').onclick = e => {
     const btn = e.target.closest('[data-filter]');
     if (btn) {
-      filter(btn.dataset.filter);
+      filter(btn.dataset.filter, true);
+      startOfResults();
       const route = routes[group];
       if (route || Object.values(routes).includes(location.hash.slice(1))) {
         history.replaceState(history.state, '', '#' + (route || 'catalog'));
@@ -536,8 +593,41 @@
       </button>${heart(p)}${watch ? targetForm(p) : ''}
     </article>`;
   }
+  // Recent products stay on this browser. Resolve only IDs against the current feed.
+  const recentKey = 'cheojeogadang_recent_v1';
+  const recentLimit = 20;
+  function readRecent() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(recentKey) || '[]');
+      return [...new Set(ids.filter(id => typeof id === 'string'))].slice(0,recentLimit);
+    } catch { return []; }
+  }
+  let recentIds = readRecent();
+  function updateRecent() {
+    $('#recent').classList.toggle('has-items',recentIds.some(resolve));
+    if (drawer.open && drawerMode === 'recent') renderDrawer();
+  }
+  function saveRecent(ids) {
+    recentIds = ids.slice(0,recentLimit);
+    try {
+      if (recentIds.length) localStorage.setItem(recentKey, JSON.stringify(recentIds));
+      else localStorage.removeItem(recentKey);
+    } catch { /* Memory-only when local storage is unavailable. */ }
+    updateRecent();
+  }
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === recentKey) { recentIds = readRecent(); updateRecent(); }
+  });
   const clean = text => text.toLowerCase().normalize('NFC').replace(/[\s·-]/g, '');
   function renderDrawer() {
+    if (drawerMode === 'recent') {
+      const rows = recentIds.map(resolve).filter(Boolean);
+      $('.drawer-body').innerHTML = rows.length
+        ? `<div class="recent-head"><span>이 브라우저에 최근 20개까지 저장</span><button data-clear-recent>전체 삭제</button></div>` +
+          rows.map(p => result(p,false)).join('')
+        : `<div class="empty">${icon('history')}<strong>최근 본 상품이 없어요</strong>상품 상세 정보를 열면 여기에 표시됩니다.<br><button class="primary" data-browse>상품 둘러보기</button></div>`;
+      return;
+    }
     const watch = drawerMode === 'saved';
     const query = input.value.trim();
     let rows;
@@ -563,16 +653,17 @@
     drawerMode = mode;
     searchLimit = 12;
     const watch = mode === 'saved';
-    $('#drawer-title').textContent = watch ? '내 찜 목록' : '상품 검색';
-    $('#search-form').hidden = watch;
+    $('#drawer-title').textContent = watch ? '내 찜 목록' : mode === 'recent' ? '최근 본 상품' : '상품 검색';
+    $('#search-form').hidden = mode !== 'search';
     input.value = q;
     renderDrawer();
     drawer.showModal();
     $('.drawer-body').scrollTop = 0;
-    if (!watch) input.focus();
+    if (mode === 'search') input.focus();
   }
   $('#find').onclick = () => openDrawer('search');
   $('#wishlist').onclick = () => openDrawer('saved');
+  $('#recent').onclick = () => openDrawer('recent');
   input.oninput = () => { searchLimit = 12; renderDrawer(); $('.drawer-body').scrollTop = 0; };
   $('#search-form').onsubmit = e => { e.preventDefault(); input.blur(); renderDrawer(); };
   drawer.addEventListener('submit', e => {
@@ -623,6 +714,7 @@
       </div>
       <div class="actions">${heart(p)}<button id="share" aria-label="상품 링크 복사" data-link="${esc(p.id)}">${icon('link')}</button>${purchase}${purchase ? '<span class="action-trust">최저가당 가입 없이 판매처로 바로 연결 · 결제 전 최종 가격을 확인하세요.</span>' : ''}</div>`;
     if (!detail.open) {
+      if (recentIds[0] !== p.id) saveRecent([p.id,...recentIds.filter(id => id !== p.id)]);
       detail.showModal();
       motion?.details(detail);
     }
@@ -640,7 +732,40 @@
     history.replaceState(null, '', url);
     detail.close();
   }
-  function showProduct(p) {
+  function rememberList(trigger) {
+    const card = trigger.closest('#products .shop-card');
+    const target = card?.querySelector('.product');
+    const back = {url: location.href, y: scrollY, id: target?.dataset.item,
+      top: card?.getBoundingClientRect().top, limit, group, foodSection, aliGroup,
+      sort: $('#sort-by').value, price: priceFilter.value, tabs: $('#category-tabs').scrollLeft};
+    history.replaceState({...history.state, shopReturn:back}, '');
+  }
+  function restoreList(back) {
+    // On a fresh #catalog entry the browser may apply the fragment after popstate.
+    // Restore the card's viewport offset after that and dialog focus restoration.
+    if (back.id && (group !== back.group || limit !== back.limit ||
+        foodSection !== back.foodSection || aliGroup !== back.aliGroup ||
+        priceFilter.value !== back.price || $('#sort-by').value !== back.sort)) {
+      group = Object.hasOwn(groups,back.group) ? back.group : '전체';
+      limit = back.limit;
+      foodSection = back.foodSection;
+      aliGroup = back.aliGroup;
+      $('#sort-by').value = back.sort;
+      priceFilter.value = back.price;
+      renderProducts();
+    }
+    const place = () => {
+      if (location.href !== back.url || detail.open) return;
+      $('#category-tabs').scrollLeft = back.tabs;
+      const item = back.id && Array.from(products.querySelectorAll('.product')).find(el => el.dataset.item === back.id);
+      const top = item ? scrollY + item.closest('.shop-card').getBoundingClientRect().top - back.top : back.y;
+      window.scrollTo({top,behavior:'instant'});
+    };
+    requestAnimationFrame(() => { place(); requestAnimationFrame(place); });
+  }
+  function showProduct(p, trigger) {
+    if (!p) return;
+    rememberList(trigger);
     const url = new URL(location.href);
     url.searchParams.set('item', p.id);
     history.pushState({product:true}, '', url);
@@ -653,7 +778,11 @@
     else if (id) toast('지금은 이 상품의 정보를 확인할 수 없습니다.');
   }
   detail.oncancel = e => { e.preventDefault(); closeDetail(); };
-  window.addEventListener('popstate', followLink);
+  window.addEventListener('popstate', e => {
+    const back = detail.open && !currentItem() && e.state?.shopReturn;
+    followLink();
+    if (back && back.url === location.href) restoreList(back);
+  });
   for (const dialog of [detail, drawer]) {
     dialog.addEventListener('click', e => {
       if (e.target !== dialog) return;
@@ -678,9 +807,14 @@
     }
     if (btn.hasAttribute('data-close')) {
       if (btn.closest('dialog') === detail) closeDetail(); else drawer.close();
+    } else if (btn.hasAttribute('data-clear-recent')) {
+      saveRecent([]);
+      $('#drawer [data-close]').focus({preventScroll:true});
     } else if (btn.hasAttribute('data-browse')) {
       drawer.close();
-      location.hash = 'catalog';
+      filter('전체');
+      if (location.hash === '#catalog') startOfResults();
+      else location.hash = 'catalog';
     } else if (btn.hasAttribute('data-results')) {
       searchLimit += pageSize;
       renderDrawer();
@@ -688,7 +822,7 @@
       motion?.favorite(btn, !saved.has(btn.dataset.save));
       toggle(resolve(btn.dataset.save));
     }
-    else if (btn.dataset.item) showProduct(resolve(btn.dataset.item));
+    else if (btn.dataset.item) showProduct(resolve(btn.dataset.item),btn);
     else if (btn.dataset.link) {
       const url = 'https://cheojeogadang.kr/?item=' + encodeURIComponent(btn.dataset.link);
       try { await navigator.clipboard.writeText(url); toast('상품 링크를 복사했습니다.'); }
@@ -775,6 +909,7 @@
       updateRail();
       renderProducts();
       syncSaved();
+      updateRecent();
       if (first) {
         followLink();
         const q = new URL(location.href).searchParams.get('q');

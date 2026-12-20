@@ -38,11 +38,11 @@
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets_high_ticket/prod_7776776856.jpg" as="image">
-<link rel="stylesheet" href="assets/shop.css?v=12">
+<link rel="stylesheet" href="assets/shop.css?v=13">
 <script defer src="assets/catalog.js?v=12"></script>
 <link rel="stylesheet" href="assets/motion.css">
 <script defer src="assets/motion.js"></script>
-<script defer src="assets/shop.js?v=12"></script>
+<script defer src="assets/shop.js?v=13"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -240,6 +240,7 @@
     <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M7.5 10l-3 3a4.6 4.6 0 0 0 6.5 6.5l3-3M10 7.5l3-3a4.6 4.6 0 0 1 6.5 6.5l-3 3"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="bolt" viewBox="0 0 24 24"><path d="M12 2h7l-5.5 8H21L7 23l3-10H3z" fill="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.4 7M3 4v6h6M12 7v5l3.5 2"/></symbol>
     <symbol id="sort" viewBox="0 0 24 24"><path d="M6 20V4m-4 4 4-4 4 4m8-4v16m-4-4 4 4 4-4"/></symbol>
   </defs>
 </svg>
@@ -255,7 +256,10 @@
     </nav>
     <div class="tools">
       <button id="find" aria-label="상품 검색" aria-haspopup="dialog"><svg class="icon"><use href="#search"/></svg><span>어떤 상품을 찾으세요?</span><kbd>/</kbd></button>
-      <button id="wishlist" class="icon-btn" aria-label="찜한 상품" aria-haspopup="dialog"><svg class="icon"><use href="#heart"/></svg><b hidden id="saved-count"></b></button>
+      <button id="recent" title="최근 본 상품" aria-label="최근 본 상품" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true"><use href="#history"/></svg><span>최근 본</span>
+    </button>
+    <button id="wishlist" class="icon-btn" aria-label="찜한 상품" aria-haspopup="dialog"><svg class="icon"><use href="#heart"/></svg><b hidden id="saved-count"></b></button>
     </div>
   </div>
 </header>
@@ -363,13 +367,32 @@
       </label>
     </div>
     <div id="categories">
-      <div class="tabs" id="category-tabs" role="group" aria-label="상품 분류"></div>
+      <div id="catalog-tools">
+        <div class="tabs" id="category-tabs" role="group" aria-label="상품 분류"></div>
+        <label class="price-select">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+          <span id="price-label">가격대</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+          <select id="price-filter" aria-label="가격대 선택">
+            <option value="">전체 가격</option>
+            <option value="0" data-upper="10000">1만원 미만</option>
+            <option value="10000" data-upper="30000">1만~3만원 미만</option>
+            <option value="30000" data-upper="50000">3만~5만원 미만</option>
+            <option value="50000" data-upper="100000">5만~10만원 미만</option>
+            <option value="100000" data-upper="300000">10만~30만원 미만</option>
+            <option value="300000">30만원 이상</option>
+          </select>
+        </label>
+      </div>
       <div id="shop-tabs" role="group" aria-label="판매처별 상품"></div>
     </div>
     <div id="food-filters" role="group" aria-label="식품 세부 분류" hidden></div>
     <div id="ali-filters" role="group" aria-label="해외직구 상품 분류" hidden></div>
     <div class="product-grid" id="products"></div>
-    <button class="more" id="load-more" hidden>상품 더 보기 <svg class="icon"><use href="#down"/></svg></button>
+    <div id="catalog-progress" hidden>
+      <span id="shown" role="status" aria-atomic="true"></span>
+      <progress id="browse-progress" aria-label="목록에 표시한 상품 비율" value="0" max="1"></progress>
+      <button class="more" id="load-more" aria-controls="products" hidden>상품 더 보기 <svg class="icon"><use href="#down"/></svg></button>
+    </div>
   </section>
 
   <section class="area guide" id="guide">
