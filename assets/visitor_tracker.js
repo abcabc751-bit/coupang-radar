@@ -1,25 +1,27 @@
 /*!
- * 최저가당(https://abcabc751-bit.github.io/coupang-radar/) 방문자·상품클릭 카운터
+ * 최저가당(https://cheojeogadang.kr/) 방문자·상품클릭 카운터 v2
  * 백엔드: Abacus (https://abacus.jasoncameron.dev) — 무료, 가입 불필요, CORS 허용, HTTPS
- *   - 방문(세션) 누적:  GET /hit/<namespace>/<visit_key>   (증가 + 값 반환)
- *   - 상품 클릭 누적:  GET /hit/<namespace>/<click_key>   (증가 + 값 반환)
- *   - 값 읽기(증가 X): GET /get/<namespace>/<key>          (check.sh가 5분마다 조회)
+ *   - 방문(세션) 누적:  GET /hit/<namespace>/<visit_key>        (증가 + 값 반환)
+ *   - 상품 클릭 누적:  GET /hit/<namespace>/<click_key>         (증가 + 값 반환)  ← 기존 메인 카운터 유지
+ *   - 보조: 플랫폼별 클릭 · 유입경로별 방문 · 쇼츠 직결(상품 랜딩) 카운터
+ *   - 값 읽기(증가 X): GET /get/<namespace>/<key>               (5분 방문자 알림 check.sh가 조회)
  *
- * 삽입 방법: _template.html 의 </body> 바로 앞(기존 인라인 <script> 뒤)에
- *   <script src="assets/visitor_tracker.js" defer></script>
- * 또는 파일을 인라인으로 <script> ... </script> 에 붙여 넣는다.
+ * 삽입: _template.html 의 </body> 앞 <script src="assets/visitor_tracker.js" defer></script>
  *
- * 동작 규칙
- *   - 렌더링을 막지 않도록 window 'load' + requestIdleCallback 뒤에 비동기로 1회 전송. 모든 오류는 조용히 무시.
- *   - 같은 브라우저는 30분 쿨다운(방문 1회만 카운트). localStorage 불가 시 sessionStorage → 메모리 순 폴백.
- *   - 봇/크롤러(navigator.webdriver, 대표 봇 UA, HeadlessChrome)는 카운트하지 않음.
- *   - 본인 테스트 제외: 주소에 ?noself=1 → 이 브라우저에서 방문·클릭 모두 카운트 중지(저장됨). ?noself=0 으로 해제.
- *   - 우리 IP 제외: hit(방문·클릭) 전송 전 https://api.ipify.org?format=json 로 접속 IP를 확인(타임아웃 2초).
- *     EXCLUDED_IPS 목록이면 절대 hit를 보내지 않음. 확인 결과는 sessionStorage에 캐시. 확인 실패 시 기존 동작 유지(카운트).
- *   - 쿠팡/알리 상품 링크(호스트가 coupang.com·*.coupang.com·*.aliexpress.com, 또는 data-cr-click 속성) 클릭을 위임 감지해 클릭 카운트.
- *   - 페이지에 [data-cr-count="visit"] / [data-cr-count="click"] 요소가 있으면 누적값을 채워 넣음(없으면 조회 안 함).
- *   - 콘솔/디버그: 누적값이 갱신될 때마다 window에 'cr:counter' CustomEvent 발생.
- *     수동 호출: window.CRVisitorTracker.trackVisit() / .trackClick() / .getCounts(cb)
+ * v2 동작 규칙
+ *   - 스크립트 실행 즉시 클릭 위임 리스너를 붙인다(window.load·IP 확인을 기다리지 않음).
+ *     → 로딩 직후 상단 상품을 바로 눌러도 클릭이 누락되지 않는다.
+ *   - 클릭 시점에 IP 확인이 아직 끝나지 않았으면 클릭을 큐에 넣고, getClientIp 콜백에서
+ *     제외 IP가 아닐 때만 keepalive fetch로 전송한다. EXCLUDED_IPS(캐시 포함)면 절대 전송 안 함.
+ *   - 봇/크롤러(navigator.webdriver, 대표 봇 UA, HeadlessChrome)와 ?noself=1(저장됨)은 방문·클릭·보조 모두 제외.
+ *   - 메인 카운터(방문·클릭)는 기존 키를 그대로 사용하고, 아래 보조 카운터를 함께 hit한다.
+ *       플랫폼별 클릭: coupang-radar-click-coupang / -naver / -ali
+ *       유입경로별 방문(방문 30분 쿨다운 시 1회): coupang-radar-src-youtube / -naver / -google / -daum / -direct / -other
+ *       쇼츠 직결 진입: coupang-radar-item-landing  (?item= 또는 #item-{id}, 30분 쿨다운)
+ *   - 같은 브라우저 방문은 30분 쿨다운(방문 1회·유입경로 1회). 클릭은 800ms 디바운스.
+ *   - 전송 실패·네트워크 오류는 모두 조용히 무시한다. UI·네비게이션을 절대 막지 않는다.
+ *   - 콘솔/디버그: window 'cr:counter' CustomEvent.
+ *     수동 호출: window.CRVisitorTracker.trackVisit() / .trackClick(platform) / .getCounts(cb)
  */
 (function () {
   'use strict';
@@ -29,10 +31,26 @@
     NAMESPACE: 'abcabc751-bit.github.io',
     VISIT_KEY: 'coupang-radar-visit',
     CLICK_KEY: 'coupang-radar-click',
+    CLICK_KEYS: {
+      coupang: 'coupang-radar-click-coupang',
+      naver: 'coupang-radar-click-naver',
+      ali: 'coupang-radar-click-ali'
+    },
+    SRC_KEYS: {
+      youtube: 'coupang-radar-src-youtube',
+      naver: 'coupang-radar-src-naver',
+      google: 'coupang-radar-src-google',
+      daum: 'coupang-radar-src-daum',
+      direct: 'coupang-radar-src-direct',
+      other: 'coupang-radar-src-other'
+    },
+    ITEM_LANDING_KEY: 'coupang-radar-item-landing',
+    ITEM_LANDING_COOLDOWN_MS: 30 * 60 * 1000,
     VISIT_COOLDOWN_MS: 30 * 60 * 1000, /* 같은 브라우저 30분 내 재방문은 방문수에 넣지 않음 */
     CLICK_DEBOUNCE_MS: 800,            /* 같은 클릭이 연달아 두 번 들어오는 것만 방지 */
     NOSELF_KEY: 'cr_no_self',
     VISIT_TS_KEY: 'cr_last_visit_ts',
+    ITEM_LANDING_TS_PREFIX: 'cr_last_item_land_',
     IP_CHECK_URL: 'https://api.ipify.org?format=json',
     IP_TIMEOUT_MS: 2000,
     IP_CACHE_KEY: 'cr_client_ip',
@@ -92,7 +110,9 @@
   function isNoSelf() { return storageGet(CFG.NOSELF_KEY) === '1'; }
 
   /* ---------- 우리 IP 제외 (api.ipify.org, 2초 타임아웃, sessionStorage 캐시) ---------- */
-  var ipState = { checked: false, ip: null, excluded: false };
+  var ipState = { checked: false, ip: null, excluded: false, pending: false };
+  var ipWaiters = [];
+  var pendingClicks = [];
   function isExcludedIp(ip) {
     try {
       if (!ip) return false;
@@ -116,40 +136,54 @@
   function writeIpCache(obj) {
     try { window.sessionStorage.setItem(CFG.IP_CACHE_KEY, JSON.stringify(obj)); } catch (e) {}
   }
+  function flushPendingClicks() {
+    if (ipState.excluded) { pendingClicks.length = 0; return; }
+    var q = pendingClicks.splice(0);
+    for (var i = 0; i < q.length; i++) sendClick(q[i]);
+  }
+  function finishIp(ip, persist) {
+    if (ipState.checked) return;
+    ipState.pending = false;
+    ipState.checked = true;
+    ipState.ip = ip && typeof ip === 'string' ? ip.trim() : null;
+    ipState.excluded = isExcludedIp(ipState.ip);
+    if (persist) {
+      if (ipState.ip) writeIpCache({ ip: ipState.ip, ts: Date.now() });
+      else writeIpCache({ failed: true, ts: Date.now() });
+    }
+    var waiters = ipWaiters.splice(0);
+    for (var i = 0; i < waiters.length; i++) { try { waiters[i](ipState.ip); } catch (e) {} }
+    flushPendingClicks();
+  }
+  /* IP 확인을 시작하고, 끝나면 cb(ip) 호출. 이미 확인됐으면 즉시 cb 호출. */
   function getClientIp(cb) {
     if (ipState.checked) { if (cb) cb(ipState.ip); return; }
+    if (cb) ipWaiters.push(cb);
+    if (ipState.pending) return;
     var cached = readIpCache();
     if (cached) {
-      ipState.checked = true;
-      ipState.ip = cached.ip || null;
-      ipState.excluded = isExcludedIp(ipState.ip);
-      if (cb) cb(ipState.ip);
+      finishIp(cached.failed ? null : cached.ip, false);
       return;
     }
     if (typeof window.fetch !== 'function') {
-      ipState.checked = true;
-      if (cb) cb(null);
+      finishIp(null, false);
       return;
     }
+    ipState.pending = true;
     var done = false;
     var timer = null;
     var ctrl = null;
-    function finish(ip) {
+    function once(ip, persist) {
       if (done) return;
       done = true;
       if (timer) { try { window.clearTimeout(timer); } catch (e) {} }
-      ipState.checked = true;
-      ipState.ip = ip && typeof ip === 'string' ? ip.trim() : null;
-      ipState.excluded = isExcludedIp(ipState.ip);
-      if (ipState.ip) writeIpCache({ ip: ipState.ip, ts: Date.now() });
-      else writeIpCache({ failed: true, ts: Date.now() });
-      if (cb) cb(ipState.ip);
+      finishIp(ip, persist);
     }
     try {
       if (typeof window.AbortController === 'function') ctrl = new window.AbortController();
       timer = window.setTimeout(function () {
         try { if (ctrl) ctrl.abort(); } catch (e) {}
-        finish(null); /* 타임아웃 → 기존 동작 유지(제외 안 함) */
+        once(null, true); /* 타임아웃 → 기존 동작 유지(제외 안 함) + 실패 캐시 */
       }, CFG.IP_TIMEOUT_MS);
       var opts = { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' };
       if (ctrl) opts.signal = ctrl.signal;
@@ -157,9 +191,9 @@
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (data) {
           var ip = data && typeof data.ip === 'string' ? data.ip : null;
-          finish(ip);
-        })['catch'](function () { finish(null); });
-    } catch (e) { finish(null); }
+          once(ip, true);
+        })['catch'](function () { once(null, true); });
+    } catch (e) { once(null, true); }
   }
 
   /* ---------- HTTP ---------- */
@@ -211,7 +245,40 @@
     } catch (e) {}
   }
 
-  /* ---------- 방문(세션) 카운트: 30분 쿨다운 ---------- */
+  /* ---------- 유입 경로 판정 (?ref= 우선 → document.referrer) ---------- */
+  function normalizeSource(raw) {
+    var s = String(raw == null ? '' : raw).trim().toLowerCase();
+    if (!s) return '';
+    if (s === 'yt' || s === 'youtube' || s === 'shorts' || s === 'youtu.be' || s.indexOf('youtube') !== -1) return 'youtube';
+    if (s === 'naver' || s === 'nv' || s.indexOf('naver') !== -1 || s.indexOf('blog.') === 0) return 'naver';
+    if (s.indexOf('google') !== -1) return 'google';
+    if (s.indexOf('daum') !== -1 || s.indexOf('kakao') !== -1) return 'daum';
+    if (s === 'direct' || s === 'none' || s === 'self' || s === 'internal') return 'direct';
+    return 'other';
+  }
+  function detectSource() {
+    try {
+      if (window.URLSearchParams && window.location) {
+        var q = new window.URLSearchParams(window.location.search || '');
+        var ref = q.get('ref');
+        if (ref !== null && String(ref).trim() !== '') return normalizeSource(ref) || 'other';
+      }
+      var r = (window.document && window.document.referrer) || '';
+      if (!r) return 'direct';
+      var u = new window.URL(r, (window.location && window.location.href) || undefined);
+      var h = String(u.hostname || '').toLowerCase();
+      var here = String((window.location && window.location.hostname) || '').toLowerCase();
+      if (!h || h === here) return 'direct';
+      if (h === 'youtu.be' || h === 'youtube.com' || /\.youtube\.com$/.test(h) || /\.youtu\.be$/.test(h)) return 'youtube';
+      if (h === 'naver.me' || /\.naver\.me$/.test(h) || h === 'naver.com' || /\.naver\.com$/.test(h)) return 'naver';
+      if (/(^|\.)google\.[a-z.]+$/.test(h)) return 'google';
+      if (h === 'daum.net' || /\.daum\.net$/.test(h) || h === 'kakao.com' || /\.kakao\.com$/.test(h)) return 'daum';
+      return 'other';
+    } catch (e) { return 'direct'; }
+  }
+  function srcKey(source) { return CFG.SRC_KEYS[source] || CFG.SRC_KEYS.other; }
+
+  /* ---------- 방문(세션) 카운트 + 유입경로 보조 카운트: 30분 쿨다운 ---------- */
   function shouldCountVisit() {
     var now = Date.now();
     var last = parseInt(storageGet(CFG.VISIT_TS_KEY) || '0', 10);
@@ -222,53 +289,132 @@
   }
   function trackVisit(done) {
     try {
-      if (ipState.excluded) { if (done) done(null); return false; }
+      if (isBot() || isNoSelf()) { if (done) done(null); return false; }
+      if (ipState.checked && ipState.excluded) { if (done) done(null); return false; }
       if (!shouldCountVisit()) { if (done) done(null); return false; }
       /* 전송 실패 시에도 쿨다운 유지: API 장애 중 새로고침 연타로 요청이 몰리지 않게 */
       storageSet(CFG.VISIT_TS_KEY, String(Date.now()));
-      fire('hit', CFG.VISIT_KEY, done);
+      var source = detectSource();
+      getClientIp(function () {
+        if (ipState.excluded) { if (done) done(null); return; }
+        fire('hit', CFG.VISIT_KEY, done);
+        fire('hit', srcKey(source));
+      });
       return true;
     } catch (e) { if (done) done(null); return false; }
   }
 
-  /* ---------- 상품(쿠팡 CTA) 클릭 카운트 ---------- */
-  var lastClickTs = 0;
-  function trackClick() {
+  /* ---------- 쇼츠 직결 진입(상품 랜딩) 카운트: 상품별 30분 쿨다운 ---------- */
+  function readItemParam() {
     try {
-      if (ipState.excluded) return false;
+      if (window.URLSearchParams && window.location) {
+        var q = new window.URLSearchParams(window.location.search || '');
+        var v = q.get('item');
+        if (v && String(v).trim()) return String(v).trim();
+      }
+      var h = String((window.location && window.location.hash) || '');
+      if (h.indexOf('#item-') === 0) {
+        var raw = h.slice(6);
+        try { raw = decodeURIComponent(raw); } catch (e) {}
+        if (raw && raw.trim()) return raw.trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+  function trackItemLanding(itemId, done) {
+    try {
+      if (isBot() || isNoSelf()) { if (done) done(null); return false; }
+      if (ipState.checked && ipState.excluded) { if (done) done(null); return false; }
+      var pid = String(itemId == null ? readItemParam() : itemId).trim();
+      if (!pid) { if (done) done(null); return false; }
+      var k = CFG.ITEM_LANDING_TS_PREFIX + pid;
+      var last = parseInt(storageGet(k) || '0', 10);
+      var now = Date.now();
+      if (isFinite(last) && last > 0 && now >= last && now - last < CFG.ITEM_LANDING_COOLDOWN_MS) {
+        if (done) done(null);
+        return false;
+      }
+      storageSet(k, String(now));
+      getClientIp(function () {
+        if (ipState.excluded) { if (done) done(null); return; }
+        fire('hit', CFG.ITEM_LANDING_KEY, done);
+      });
+      return true;
+    } catch (e) { if (done) done(null); return false; }
+  }
+
+  /* ---------- 상품(제휴 링크) 클릭 카운트 ---------- */
+  var lastClickTs = 0;
+  function normalizePlatform(p) {
+    return (p === 'naver' || p === 'ali' || p === 'coupang') ? p : 'coupang';
+  }
+  function sendClick(platform) {
+    fire('hit', CFG.CLICK_KEY);                 /* 기존 메인 클릭 카운터 유지 */
+    var aux = CFG.CLICK_KEYS[platform];
+    if (aux) fire('hit', aux);
+  }
+  function trackClick(platform) {
+    try {
+      if (isBot() || isNoSelf()) return false;
+      platform = normalizePlatform(platform);
+      if (ipState.checked && ipState.excluded) return false;
       var now = Date.now();
       if (now - lastClickTs < CFG.CLICK_DEBOUNCE_MS) return false;
       lastClickTs = now;
-      fire('hit', CFG.CLICK_KEY);
+      if (ipState.checked) {
+        sendClick(platform);
+      } else {
+        /* IP 확인이 아직 끝나지 않음 → 콜백에서 제외 IP가 아닐 때만 전송 */
+        pendingClicks.push(platform);
+        getClientIp();
+      }
       return true;
     } catch (e) { return false; }
   }
-  function isCoupangLink(a) {
+  function hostOf(a) {
     try {
       var raw = a.getAttribute('href') || '';
-      if (!raw) return false;
-      var u = new window.URL(raw, window.location.href);
-      var h = String(u.hostname || '').toLowerCase();
-      return h === 'coupang.com' || /\.coupang\.com$/.test(h);
-    } catch (e) { return false; }
+      if (!raw) return '';
+      var u = new window.URL(raw, (window.location && window.location.href) || undefined);
+      return String(u.hostname || '').toLowerCase();
+    } catch (e) { return ''; }
+  }
+  function isCoupangLink(a) {
+    var h = hostOf(a);
+    return h === 'coupang.com' || /\.coupang\.com$/.test(h);
   }
   function isAffiliateLink(a) {
+    var h = hostOf(a);
+    if (h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h)) return true;
+    /* 네이버 쇼핑 커넥트 제휴 링크(naver.me 단축 · naver.com 상품) */
+    return h === 'naver.me' || /\.naver\.me$/.test(h) || h === 'naver.com' || /\.naver\.com$/.test(h);
+  }
+  function platformOf(a) {
     try {
-      var raw = a.getAttribute('href') || '';
-      if (!raw) return false;
-      var u = new window.URL(raw, window.location.href);
-      var h = String(u.hostname || '').toLowerCase();
-      if (h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h)) return true;
-      // 네이버 쇼핑 커넥트 제휴 링크(naver.me 단축 · naver.com 상품)도 동일하게 클릭 집계
-      return h === 'naver.me' || /\.naver\.me$/.test(h) || h === 'naver.com' || /\.naver\.com$/.test(h);
-    } catch (e) { return false; }
+      if (isCoupangLink(a)) return 'coupang';
+      if (isAffiliateLink(a)) {
+        var h = hostOf(a);
+        if (h === 'aliexpress.com' || /\.aliexpress\.com$/.test(h)) return 'ali';
+        return 'naver';
+      }
+      if (a.hasAttribute && a.hasAttribute('data-cr-click')) {
+        var p = a.getAttribute && a.getAttribute('data-cr-platform');
+        if (p === 'naver' || p === 'ali' || p === 'coupang') return p;
+        return 'coupang';
+      }
+    } catch (e) {}
+    return null;
   }
   function onDocClick(ev) {
     try {
+      if (isBot() || isNoSelf()) return;
       var el = ev && ev.target;
+      if (el && el.nodeType === 3) el = el.parentNode;
       var a = el && el.closest ? el.closest('a[href]') : null;
       if (!a) return;
-      if (a.hasAttribute('data-cr-click') || isCoupangLink(a) || isAffiliateLink(a)) trackClick();
+      var plat = platformOf(a);
+      if (!plat) return;
+      trackClick(plat);
     } catch (e) {}
   }
 
@@ -301,25 +447,30 @@
       }
     } catch (e) { try { fn(); } catch (e2) {} }
   }
+  function scheduleVisit() {
+    try {
+      whenIdle(function () {
+        /* 방문 hit 응답(최신 누적값)이 온 뒤에 표시 요소를 채워, 방금 방문이 빠진 값을 보여주지 않게 */
+        trackVisit(function () { renderCounters(); });
+        /* 쇼츠 직결(?item= / #item-{id})로 들어온 경우 상품 랜딩 보조 카운터 */
+        var item = readItemParam();
+        if (item) trackItemLanding(item);
+      });
+    } catch (e) {}
+  }
   function boot() {
     try {
-      if (isBot()) return;
+      /* 즉시 실행: 봇/본인 제외 판정 → 클릭 리스너 선(先)부착 → IP 확인은 비동기로 병행 */
       applyNoselfParam();
-      if (isNoSelf()) return;
-      /* 접속 IP 확인(최대 2초) → 우리 IP면 절대 hit를 보내지 않는다 */
-      getClientIp(function (ip) {
-        try {
-          if (isExcludedIp(ip)) { ipState.excluded = true; return; }
-          /* 클릭 위임은 즉시 등록(비용 없음). 네트워크 요청은 idle 뒤 */
-          if (window.document && window.document.addEventListener) {
-            window.document.addEventListener('click', onDocClick, true);
-          }
-          whenIdle(function () {
-            /* 방문 hit 응답(최신 누적값)이 온 뒤에 표시 요소를 채워, 방금 방문이 빠진 값을 보여주지 않게 */
-            trackVisit(function () { renderCounters(); });
-          });
-        } catch (e) {}
-      });
+      if (isBot() || isNoSelf()) return;
+      getClientIp(); /* IP 확인 시작(캐시가 있으면 즉시 완료) */
+      if (ipState.checked && ipState.excluded) return; /* 캐시된 제외 IP면 절대 전송·리스너 부착 안 함 */
+      if (window.document && window.document.addEventListener) {
+        window.document.addEventListener('click', onDocClick, true);
+      }
+      if (window.document && window.document.readyState === 'complete') scheduleVisit();
+      else if (window.addEventListener) window.addEventListener('load', scheduleVisit, { once: true });
+      else scheduleVisit();
     } catch (e) {}
   }
 
@@ -327,6 +478,9 @@
     config: CFG,
     trackVisit: trackVisit,
     trackClick: trackClick,
+    trackItemLanding: trackItemLanding,
+    detectSource: detectSource,
+    readItemParam: readItemParam,
     isBot: isBot,
     isNoSelf: isNoSelf,
     isExcludedIp: isExcludedIp,
@@ -339,9 +493,5 @@
     }
   };
 
-  try {
-    if (window.document && window.document.readyState === 'complete') boot();
-    else if (window.addEventListener) window.addEventListener('load', boot, { once: true });
-    else boot();
-  } catch (e) {}
+  try { boot(); } catch (e) {}
 })();
