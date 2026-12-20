@@ -91,3 +91,13 @@ python3 build.py
 - 검색·상세 모달·정렬·가격 비교 바가 모두 이 JSON에서 파생됩니다.
 - 추후 `app.py` 백엔드나 공식 쿠팡 파트너스 API를 붙일 때는 이 블록을 `fetch('api/radar')` 결과로 바꾸면 됩니다(필드 구조 유지).
 - 제휴 단축 링크는 최종 승인 전이므로 화면의 "쿠팡에서 확인" 링크는 모두 `https://www.coupang.com/vp/products/{상품ID}`로 연결됩니다. 승인 후 deeplink API로 일괄 교체합니다.
+
+---
+
+## v3 통합 (2026-12-20)
+
+- **고단가 프리미엄 59종**: `../niche_deal_bots/output/high_ticket_catalog.json` + `assets_high_ticket/`(실제 쿠팡 사진 59장, `image_manifest.json` 검증 — `coupangcdn.com`·`ads-partners.coupang.com` 허용). 섹션 `#high-ticket`, 퀵 카테고리, 검색, 상세 모달에 통합. `prod_img()`가 `assets_high_ticket/`을 우선 조회한다.
+- **실시간 가격 레이어**: `../price_watcher/output/data.json`(134종)을 내부 운영 문구를 제거한 소비자용 사본으로 `data.json`에 저장·배포. 모든 상품 카드에 `data-product-id`·`data-price`·`data-badge`, 로드 후 `fetch('./data.json?t=...')`로 가격·`▼/▲` 배지·`역대 최저` 서브배지·`[data-updated-at]`을 덮어쓴다(실패 시 빌드 스냅샷 유지).
+- **방문자·클릭 트래커**: `../visitor_tracker/tracker_snippet.js` → `assets/visitor_tracker.js`, `</body>` 앞에 defer 스크립트. 본인 검증 시 `?noself=1` 필수.
+- **SEO/GEO**: title·H1·desc·OG에 "최저가" 최상단, JSON-LD 5블록(WebSite·Organization·FAQPage·Dataset·ItemList — `build.py`가 파싱·중복 검증), `robots.txt`(`../free_promo/geo_pack/robots_geo.txt`), `llms.txt`·`llms-full.txt`, `guides/` 3편, `sitemap.xml`(4 URL), GSC 확인 파일(`googled1276d75cf5a2986.html`)·IndexNow 키(`7064ff1e72d5036469406d3af898e201.txt`), `google-site-verification` 메타.
+- **Pickle 미니앱 패키지**: `python3 build_miniapp.py` → `../coupang_radar_app_miniapp/`(index.html + `cr_imgs_1.js`·`cr_imgs_2.js`; 사진 127장을 data URL 맵으로 묶어 미니앱 80파일 한도 회피). `mini-app update 732dcf6e-72cf-4563-9982-290fac836cc5 --file side_hustle_bot/coupang_radar_app_miniapp/index.html --seen <marker>` (현재 source_path도 이 파일). 미니앱은 링크 100개 한도가 있어 뒤쪽 카드 일부 링크는 탭이 제한될 수 있다.
