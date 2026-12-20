@@ -30,6 +30,19 @@ vm.runInNewContext(fs.readFileSync('assets/catalog.js','utf8'), browser);
 async function check() {
   const load = browser.window.loadCatalog;
   const lookup = (catalog) => catalog.items.find(p=>p.id===row.id);
+  const sample = {name:'Price', price_now:1500, price_ref:2000, price_ref_type:'평균가',
+    discount_pct:25, is_record_low:true, lowest_price_krw:1500, highest_price_krw:2000};
+  for (const [id, fields] of Object.entries({
+    MATCH:{}, MISMATCH:{discount_pct:72}, GUESSED:{price_ref_basis:'할인율에서 역산'},
+    SUSPECT:{suspect_price_change:true}, STALE:{source_as_of:'stale'},
+    FIRST:{price_history_len:0}, NOTLOW:{lowest_price_krw:1200}
+  })) primary.items.push({...sample,product_id:id,...fields});
+  const prices = new Map((await load()).items.map(p=>[p.id,p]));
+  assert.equal(prices.get('MATCH').savings,500);
+  assert.equal(prices.get('MATCH').referenceType,'평균가');
+  assert(prices.get('MATCH').recordLow);
+  for (const id of ['MISMATCH','GUESSED','SUSPECT','STALE']) assert.equal(prices.get(id).savings,0);
+  for (const id of ['FIRST','NOTLOW','SUSPECT','STALE']) assert(!prices.get(id).recordLow);
   primaryDown=true;
   assert((await load()).items.some(p=>p.id==='BASE'));
   primaryDown=false;

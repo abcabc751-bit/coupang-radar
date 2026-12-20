@@ -37,6 +37,8 @@ jobs:
         run: python3 -B -m unittest discover -s .github/automation
       - name: 브라우저 상품 표시와 특가 종료 검증
         run: node .github/automation/catalog_test.cjs
+      - name: 판매처별 클릭 집계 및 방문 제외 모의 검사
+        run: node .github/automation/tracker_test.cjs
       - name: 소유자 상품 목록 검증 및 별도 브랜치 동기화
         env:
           GH_TOKEN: ${{ github.token }}

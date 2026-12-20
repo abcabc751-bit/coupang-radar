@@ -58,7 +58,11 @@ def clean(row, section):
     require(isinstance(pid, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", pid))
     title = plain(row.get("title_ko") or row.get("title"), 400)
     require(not EXAMPLE.search(title))
-    result = dict(id=pid, source_platform=store, title=title, category=plain(row["category"]))
+    # Toss sometimes returns explicit nulls for app-only listings.
+    category_name = row["category"]
+    if store != "toss" or category_name is not None:
+        category_name = plain(category_name)
+    result = dict(id=pid, source_platform=store, title=title, category=category_name)
     link, image = row["affiliate_url"], row["image_url"]
     require(re.fullmatch("https://" + LINKS[store], link, re.ASCII))
     require(len(image) <= 1500 and re.fullmatch(
@@ -71,7 +75,7 @@ def clean(row, section):
             result[key] = timestamp(row[key])
     if "updated_at" not in result:
         result["updated_at"] = result["collected_at"]
-    require(row.get("price_krw") is not None)
+    require(row["price_krw"] is not None or store == "toss")
     for key in ("price_krw", "original_price_krw", "review_count"):
         value = row.get(key)
         if value is not None:
@@ -83,6 +87,9 @@ def clean(row, section):
             require(type(value) in (int, float) and 0 <= value <= maximum)
             result[key] = value
     for key in ("is_hot_deal", "is_record_low", "suspect", "stale", "suspect_price_change", "is_stale"):
+        if store == "toss" and key == "is_record_low" and row.get(key, False) is None:
+            result[key] = False
+            continue
         if key in row:
             require(type(row[key]) is bool)
             result[key] = row[key]
@@ -91,11 +98,17 @@ def clean(row, section):
             result[key] = plain(row[key], 500)
     if row.get("price_source") is not None:
         source = row["price_source"]
-        result["price_source"] = source if source in SOURCES else plain(source, 64)
+        known = source in SOURCES or (store == "toss" and source == "humong.net")
+        result["price_source"] = source if known else plain(source, 64)
     if row.get("price_as_of") is not None:
         day = row["price_as_of"]
         require(date.fromisoformat(day).isoformat() == day)
         result["price_as_of"] = day
+    if row["price_krw"] is None:
+        result.update(price_krw=None, is_hot_deal=False, is_record_low=False,
+                      price_note="토스 앱에서 현재 가격을 확인하세요.")
+        result.pop("original_price_krw", None)
+        result.pop("discount_pct", None)
     return result
 
 

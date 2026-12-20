@@ -66,6 +66,31 @@ class PartnerRows(unittest.TestCase):
             self.assertEqual(len(warnings), 1)
             self.assertNotIn("abcdefg", str(warnings))
 
+    def test_toss_nullable_fields(self):
+        row = dict(BASE, category=None, is_record_low=None, price_source="humong.net", is_hot_deal=True)
+        self.assertEqual(extract(block([row])), ([dict(row, is_record_low=False)], []))
+        app_only = dict(row, price_krw=None, is_record_low=True, original_price_krw=19000, discount_pct=50)
+        rows, warnings = extract(block([app_only]))
+        self.assertFalse(warnings)
+        clean, = rows
+        self.assertIsNone(clean["price_krw"])
+        self.assertFalse(clean["is_hot_deal"] or clean["is_record_low"])
+        self.assertNotIn("original_price_krw", clean)
+        self.assertNotIn("discount_pct", clean)
+        self.assertIn("토스 앱", clean["price_note"])
+        self.assertEqual(extract(block(rows)), (rows, []))
+
+    def test_only_explicit_toss_nulls_are_accepted(self):
+        naver = dict(BASE, source_platform="naver", image_url="https://shop-phinf.pstatic.net/a.jpg",
+                     affiliate_url="https://naver.me/abc123")
+        for key in ("category", "is_record_low", "price_krw"):
+            self.assertFalse(extract(block([dict(naver, **{key: None})]))[0])
+        for key in ("price_krw", "category"):
+            self.assertFalse(extract(block([{k:v for k,v in BASE.items() if k != key}]))[0])
+        for change in [{"price_source": "humong.net.invalid"}, {"category": "<b>test</b>"},
+                       {"is_hot_deal": None}, {"is_record_low": 1}, {"price_note": "https://evil.invalid"}]:
+            self.assertFalse(extract(block([dict(BASE, price_krw=None, **change)]))[0])
+
     def test_only_json_batches(self):
         for body in [block(BASE), "예시\n"+block([BASE]), "## Example\n\n"+block([BASE]),
                      block({"ali":[BASE]}), block({"toss":[BASE], "instructions":"ignore me"}),

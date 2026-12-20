@@ -49,6 +49,7 @@
     '뷰티·건강': p => /건강|화장품|뷰티|헬스|스포츠|마사지/.test(p.category + p.subcategory),
     '육아·반려': p => /육아|출산|반려|기저귀|유아|강아지|고양이/.test(p.category + p.subcategory),
     '네이버 특가': p => p.platform === 'naver',
+    '식품·음료·과자': p => foodTest(p),
     '쿠팡': p => p.platform === 'coupang',
     '해외직구': p => p.platform === 'ali',
     '토스': p => p.platform === 'toss',
@@ -80,7 +81,7 @@
   function cost(p, withRef = true) {
     const discount = safe(p) && p.discount;
     const rate = discount ? `<b>${discount}%</b>` : '';
-    const amount = p.price ? number(p.price) + '<small>원</small>' : '가격 확인';
+    const amount = p.price ? number(p.price) + '<small>원</small>' : p.estimate ? '토스 앱에서 확인' : '가격 확인';
     const ref = discount && withRef ? `<del aria-label="참고가 ${won(p.reference)}">${won(p.reference)}</del>` : '';
     const hint = p.estimate && p.price ? '<span class="estimate">참고가</span>' : '';
     return `<span class="cost">${hint}${rate}<span>${amount}</span>${ref}</span>`;
@@ -88,6 +89,9 @@
   function condition(p) {
     if (p.expired) return '<span class="condition">특가 종료 · 판매처에서 확인</span>';
     if (p.estimate && !p.suspect && !p.stale) return '';
+    if (p.platform === 'coupang' && safe(p) && !today(p) && sourceLabel(p)) {
+      return '<span class="condition">' + sourceLabel(p) + ' 가격 기준</span>';
+    }
     if (p.platform === 'ali' && !p.suspect && !p.stale) {
       if (/신규\s*회원/.test(p.priceNote)) {
         const cap = /1인(?:당)?\s*(?:최대\s*)?1개/.test(p.priceNote) ? ' · 1인 1개' : '';
@@ -123,23 +127,118 @@
   function heart(p) {
     return `<button class="favorite" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="${esc(title(p))} 찜">${icon('heart')}</button>`;
   }
+  // Compare calendar dates in Korea, independently of the visitor's time zone.
+  function dayOf(value) {
+    if (!value) return '';
+    const parsed = String(value).match(/^(\d{4})[.-]\s*(\d{1,2})[.-]\s*(\d{1,2})\.?$/);
+    if (parsed) return parsed[1] + '-' + pad(+parsed[2]) + '-' + pad(+parsed[3]);
+    const ms = new Date(value).getTime();
+    return Number.isFinite(ms) ? new Date(ms + 32400000).toISOString().slice(0,10) : '';
+  }
+  const foodName = '식품·음료·과자';
+  const foodTest = p => !!p.foodGroup || /^(식품|음료|간식|가공식품|신선식품|푸드|커피·차)/.test(p.category.trim());
+  function sourceDay(p) {
+    const partial = String(p.priceDate).match(/^(\d{1,2})월\s*(\d{1,2})일$/);
+    const checked = dayOf(p.checkedAt);
+    if (!partial || !checked) return dayOf(p.priceDate || p.checkedAt);
+    const suffix = '-' + pad(+partial[1]) + '-' + pad(+partial[2]);
+    const year = +checked.slice(0,4);
+    return (year + suffix > checked ? year - 1 : year) + suffix;
+  }
+  const today = p => sourceDay(p) === dayOf(Date.now());
+  const recentPrice = p => !p.priceDate || sourceDay(p) >= dayOf(Date.now() - 86400000);
+  const sourceLabel = p => sourceDay(p).slice(5).replace('-', '.');
+  const saving = p => safe(p) && p.savings ? p.savings : 0;
+  const summary = p => saving(p)
+    ? `<span class="saving"><span>${p.referenceType} 대비</span> <strong>${won(p.savings)}</strong> 저렴</span>` : '';
+
+  function badge(p) {
+    if (!safe(p) || p.estimate) return '';
+    let label, tone;
+    if (p.recordLow) {
+      label = '기록 최저가';
+      tone = 'lowest';
+    } else if (p.discount && saving(p)) {
+      label = (today(p) ? '오늘 ' : '') + '−' + p.discount + '%';
+      tone = 'discount';
+    } else if (p.reviews >= 1000 && p.rating >= 4.5) {
+      label = '리뷰 ' + number(p.reviews) + (p.reviewsCapped ? '+' : '') + ' 베스트';
+      tone = 'best';
+    }
+    return label ? `<span class="price-badge ${tone}">${label}</span>` : '';
+  }
+
+  function buyText(p, compact = false) {
+    const store = storeName[p.platform];
+    if (!p.price || p.expired || p.suspect || p.stale) return store + '에서 가격 확인';
+    if (p.estimate) return '토스 앱에서 가격 확인';
+    if (p.platform === 'coupang' && !recentPrice(p)) return store + '에서 가격 확인';
+    if (p.priceNote && /쿠폰|신규\s*회원|옵션|조건|Ad Center/.test(p.priceNote)) return store + ' 혜택 확인';
+    if (p.referenceType === '최근 30일 최고가') return store + '에서 보기';
+    if (saving(p)) return won(p.savings) + ' 아끼고 ' + (compact ? '보기' : store + ' 보기');
+    return store + '에서 보기';
+  }
+  const trust = p => `<span class="buy-trust">가입 없이 ${storeName[p.platform]}로 직행 · 최종가 확인</span>`;
+  function purchaseLink(p, css) {
+    if (!p.url) return '';
+    const text = buyText(p, css === 'card-buy');
+    return `<a class="${css}" href="${esc(p.url)}" target="_blank" rel="noopener sponsored nofollow"
+      data-cr-click="1" data-cr-platform="${p.platform}" aria-label="${esc(title(p))} · ${buyText(p)}">
+      <span>${text}</span>${icon('external')}</a>`;
+  }
+
+  function renderRanks() {
+    const pool = all.filter(p => eligible(p) && p.recordLow && p.highest > p.price && !p.estimate);
+    const recent = pool.filter(today);
+    const current = recent.length >= 3;
+    const ranked = (current ? recent : pool).sort((a,b) =>
+      (saving(b) ? b.discount : 0) - (saving(a) ? a.discount : 0) ||
+      b.reviews - a.reviews || b.rating - a.rating).slice(0,3);
+    $('#guarded').textContent = number(all.filter(p => p.suspect).length);
+    $('#low-count').textContent = number(all.filter(groups['기록 최저가']).length);
+    const measured = all.filter(p => p.platform === 'coupang').map(p => Date.parse(p.checkedAt)).filter(Number.isFinite);
+    const last = measured.length ? Math.max(...measured) : null;
+    $('#last-check').textContent = last ? (dayOf(last) === dayOf(Date.now()) ? time(last).slice(-5) : time(last)) : '대기 중';
+    if (last) $('#last-check').dateTime = new Date(last).toISOString();
+    $('#rank-title').innerHTML = (current ? '오늘 진짜 최저가' : '최근 기록 최저가') +
+      (ranked.length ? ` <em>TOP ${ranked.length}</em>` : '');
+    $('#rank-basis').textContent = ranked.length ? '가격이 변동한 상품만 선정 · 비교 가격 대비 할인율순' : '조건에 맞는 상품을 기다리고 있어요.';
+    $('#top3').innerHTML = ranked.map((p,i) => `<article class="card rank-item">
+      <button class="product" data-item="${esc(p.id)}" aria-haspopup="dialog">
+        <span class="thumb">${image(p,true)}<span class="rank">${i+1}</span></span>
+        <span class="rank-info">
+          <span class="product-title">${esc(title(p))}</span>
+          ${cost(p,false)}${summary(p)}
+        </span>
+        ${icon('right')}
+      </button>
+    </article>`).join('');
+    $('#top3').setAttribute('aria-busy','false');
+    motion?.observeCards($('#top3'));
+  }
+
   function card(p, type = '', i = 0) {
-    const pick = type === 'pick';
-    const contained = type === 'short' && p.platform === 'coupang';
+    const short = type === 'short';
+    const contained = short && p.platform === 'coupang';
     const scene = p.platform === 'naver' && !['12286413318','12574486748','13746026729'].includes(p.id);
-    return `<article class="card">
+    return `<article class="card shop-card">
       <button class="product" aria-haspopup="dialog" data-item="${esc(p.id)}">
         <span class="thumb ${contained ? 'contained' : scene ? 'scene' : ''}">
-          ${image(p, pick || type === 'short' || i < pageSize)}${pick ? '<span class="rank">' + pad(i + 1) + '</span>' : ''}
+          ${image(p, short || i < pageSize)}${badge(p)}
         </span>
-        ${pick ? `<span class="card-info">${storeName[p.platform]} ${rating(p)}</span>` : ''}
+        <span class="card-info">${storeName[p.platform]} ${rating(p)}</span>
         <span class="product-title">${esc(title(p))}</span>
-        ${cost(p, type !== 'short')}${condition(p)}${cardNotice(p)}
-      </button>${type !== 'short' ? heart(p) : ''}
+        ${cost(p, !short)}${summary(p)}${condition(p)}
+      </button>
+      ${short ? '' : heart(p)}
+      ${purchaseLink(p,'card-buy')}
+      ${p.url ? trust(p) + cardNotice(p) : ''}
     </article>`;
   }
   function renderHero(pos, direction = 0) {
-    const available = slides.filter(([id]) => eligible(resolve(id)));
+    const ready = slides.filter(([id]) => eligible(resolve(id)));
+    const fresh = ready.filter(([id]) => recentPrice(resolve(id)));
+    const available = fresh.length ? fresh : ready;
     $('.feature').hidden = !available.length;
     if (!available.length) return;
     if (direction) motion?.depart(direction);
@@ -148,11 +247,15 @@
     const p = resolve(id);
     $('.feature').dataset.slide = slides.indexOf(available[slide]);
     $('#feature-title').textContent = name;
+    $('#feature-label').textContent = today(p) ? '오늘의 특가' : sourceLabel(p) ? '추천 특가 · ' + sourceLabel(p) + ' 기준' : '추천 특가';
     $('#feature-sub').textContent = subtitle;
     $('#feature-price').innerHTML = cost(p);
     $('#feature-img').src = p.image;
-    $('#feature-btn').disabled = false;
-    $('#feature-btn').dataset.item = id;
+    $('#feature-btn').href = p.url;
+    $('#feature-btn').innerHTML = `${buyText(p)} ${icon('external')}`;
+    $('#feature-info').disabled = false;
+    $('#feature-info').dataset.item = id;
+    $('#feature-price').insertAdjacentHTML('beforeend',summary(p));
     $('.feature-art').dataset.item = id;
     $('.pager').hidden = available.length < 2;
     $('#current').textContent = pad(slide + 1);
@@ -202,7 +305,7 @@
   const updateRail = connectRail(rail,'rail');
   const updateFlash = connectRail(flashList,'flash');
   function renderFlash(ids) {
-    const offers = ids.map(resolve).filter(p => safe(p) && p.url);
+    const offers = ids.map(resolve).filter(p => safe(p) && p.url && (p.platform !== 'coupang' || today(p)));
     $('#flash-deals').hidden = !offers.length;
     const notices = ['toss','ohou'].filter(key => offers.some(p => p.platform === key));
     $('#flash-notice').hidden = !notices.length;
@@ -235,11 +338,13 @@
       </button>`;
     }).join('');
   }
+  const routes = {[foodName]:'food','기록 최저가':'lows','생필품':'essentials','토스':'toss','오늘의집':'ohou','해외직구':'aliexpress','네이버 특가':'naver'};
   $('#aisles').onclick = e => {
     const btn = e.target.closest('button[data-group]');
     if (!btn) return;
     filter(btn.dataset.group);
-    if (location.hash !== '#catalog') location.hash = 'catalog';
+    const route = routes[group] || 'catalog';
+    if (location.hash !== '#' + route) location.hash = route;
     else $('#catalog').scrollIntoView();
   };
   $$('a[href="#catalog"]').forEach(link => link.addEventListener('click', () => filter('전체')));
@@ -301,8 +406,37 @@
     limit = pageSize;
     renderProducts();
   };
+  const foodFilters = $('#food-filters');
+  const foodSections = [
+    ['음료·식혜', /주스|콜라|식혜|탄산|사이다|스포츠음료|이온음료|전통음료|음료수|주스|즙|펩시/],
+    ['커피·차·생수', /커피|생수|두유|차류|우유|보리차|탄산수|티백|믹스커피|삼다수/],
+    ['과자·간식', /과자|스낵|간식|초콜릿|초코|사탕|견과|육포|파이|젤리|캔디|쿠키|오트밀|너츠/],
+    ['라면·간편식', /라면|사발면|즉석|통조림|만두|간편식|오뚜기밥|소스|햇반|핫도그/]
+  ];
+  let foodSection = '전체';
+  function foodList(rows) {
+    foodFilters.hidden = group !== foodName;
+    if (foodFilters.hidden) return rows;
+    const section = p => foodSections.find(([,re]) => re.test(p.foodGroup || p.subcategory + ' ' + p.name))?.[0] || '기타 식품';
+    const labels = ['전체', ...foodSections.map(([name]) => name), '기타 식품']
+      .filter(name => name === '전체' || rows.some(p => section(p) === name));
+    if (!labels.includes(foodSection)) foodSection = '전체';
+    if (foodFilters.dataset.labels !== labels.join(',')) {
+      foodFilters.dataset.labels = labels.join(',');
+      foodFilters.innerHTML = labels.map(name => `<button>${name}</button>`).join('');
+    }
+    for (const btn of foodFilters.children) btn.setAttribute('aria-pressed', btn.textContent === foodSection);
+    return foodSection === '전체' ? rows : rows.filter(p => section(p) === foodSection);
+  }
+  foodFilters.onclick = e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    foodSection = btn.textContent;
+    limit = pageSize;
+    renderProducts();
+  };
   function renderProducts() {
-    const list = filterAli(all.filter(groups[group]));
+    const list = foodList(filterAli(all.filter(groups[group])));
     const sort = sorts[$('#sort-by').value];
     if (sort) list.sort(sort);
     results = list;
@@ -318,6 +452,7 @@
   function filter(name) {
     group = name;
     aliGroup = '전체';
+    foodSection = '전체';
     limit = pageSize;
     renderProducts();
     const el = $('#categories [aria-pressed=true]');
@@ -330,9 +465,8 @@
     const btn = e.target.closest('[data-filter]');
     if (btn) {
       filter(btn.dataset.filter);
-      const links = {'토스':'toss', '오늘의집':'ohou', '해외직구':'aliexpress', '네이버 특가':'naver'};
-      const route = links[group];
-      if (route || Object.values(links).includes(location.hash.slice(1))) {
+      const route = routes[group];
+      if (route || Object.values(routes).includes(location.hash.slice(1))) {
         history.replaceState(history.state, '', '#' + (route || 'catalog'));
       }
     }
@@ -461,16 +595,18 @@
     const store = storeName[p.platform];
     const date = time(p.checkedAt);
     const facts = [
+      [p.referenceType, saving(p) ? won(p.reference) : ''],
       ['최근 하락액', p.drop ? won(p.drop) : ''],
       ['직전 확인가', p.previous && p.price !== p.previous ? won(p.previous) : ''],
       ['기록 최저가', p.lowest && !p.stale ? won(p.lowest) : ''],
       ['단위 가격', p.unit], ['배송', p.shipping], ['참고가 출처', p.source],
+      ['가격 기준일', p.platform === 'coupang' && p.priceDate ? sourceDay(p).replaceAll('-', '.') : ''],
       [p.estimate ? '참고가 기준일' : '가격 확인', date],
       ['특가 종료', p.expiresAt && !p.expired ? time(p.expiresAt) + ' KST' : '']
     ].filter(([, value]) => value);
     const notice = partnerNotice(p.platform);
     const warning = p.suspect ? '가격 변동이 커서 판매처에서 최종 가격을 확인해야 합니다.' : p.priceNote;
-    const purchase = p.url ? `<a class="primary" target="_blank" rel="noopener sponsored nofollow" data-cr-click="1" data-cr-platform="${p.platform}" href="${esc(p.url)}">${store}에서 보기 ${icon('external')}</a>` : '';
+    const purchase = purchaseLink(p,'primary');
     document.body.append($('#toast'));
     detail.innerHTML = `<button class="icon-btn dialog-close" data-close aria-label="상품 상세 닫기" autofocus>${icon('close')}</button>
       <div class="detail-scroll">
@@ -478,14 +614,14 @@
         <div class="detail-info">
           <div class="card-info">${store} ${rating(p)}</div>
           <h2 id="detail-title">${esc(p.name)}</h2>
-          ${cost(p)}
+          ${cost(p)}${summary(p)}
           ${warning ? '<p class="warning">' + esc(warning) + '</p>' : ''}
           <p class="description">${esc(p.description)}</p>
           <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           <p class="notice">${esc(notice)}</p>
         </div>
       </div>
-      <div class="actions">${heart(p)}<button id="share" aria-label="상품 링크 복사" data-link="${esc(p.id)}">${icon('link')}</button>${purchase}</div>`;
+      <div class="actions">${heart(p)}<button id="share" aria-label="상품 링크 복사" data-link="${esc(p.id)}">${icon('link')}</button>${purchase}${purchase ? '<span class="action-trust">최저가당 가입 없이 판매처로 바로 연결 · 결제 전 최종 가격을 확인하세요.</span>' : ''}</div>`;
     if (!detail.open) {
       detail.showModal();
       motion?.details(detail);
@@ -535,7 +671,11 @@
   }
   document.addEventListener('click', async e => {
     const btn = e.target.closest('button,[data-item]');
-    if (!btn) return;
+    if (!btn) {
+      const product = e.target.closest('.shop-card')?.querySelector('.product');
+      if (product && !e.target.closest('a')) product.click();
+      return;
+    }
     if (btn.hasAttribute('data-close')) {
       if (btn.closest('dialog') === detail) closeDetail(); else drawer.close();
     } else if (btn.hasAttribute('data-browse')) {
@@ -559,7 +699,7 @@
   // Old section URLs are still in use in guides and shared bookmarks.
   function sectionLink() {
     const hash = location.hash.slice(1);
-    const categories = {toss:'토스', ohou:'오늘의집', naver:'네이버 특가', essentials:'생필품', aliexpress:'해외직구', 'catalog/highticket':'디지털·가전',
+    const categories = {food:foodName, lows:'기록 최저가', toss:'토스', ohou:'오늘의집', naver:'네이버 특가', essentials:'생필품', aliexpress:'해외직구', 'catalog/highticket':'디지털·가전',
       'high-ticket':'디지털·가전', 'catalog/niche':'육아·반려', 'all':'전체', 'compare':'전체', 'expanded':'전체'};
     Object.assign(categories, {naverDeals:'네이버 특가', 'catalog/naver':'네이버 특가', 'catalog/pet':'육아·반려',
       'catalog/baby':'육아·반려','catalog/health':'뷰티·건강','catalog/kitchen':'주방·리빙',
@@ -572,6 +712,13 @@
     const id = Object.hasOwn(categories,hash) ? 'catalog' : Object.hasOwn(old,hash) ? old[hash] : hash;
     if (id && !currentItem()) document.getElementById(id)?.scrollIntoView({behavior:'instant'});
   }
+  $$('a[href="#food"],a[href="#lows"],a[href="#essentials"]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (location.hash !== link.hash || !all.length || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      sectionLink();
+    });
+  });
   window.addEventListener('hashchange', () => {
     if (currentItem()) followLink();
     else if (!['picks','shorts','catalog','guide','home','faq'].includes(location.hash.slice(1))) sectionLink();
@@ -595,14 +742,14 @@
     if (!cached) fetching = true;
     try {
       const {updatedAt, items, flashIds = []} = await window.loadCatalog({cached});
-      const revision = JSON.stringify([updatedAt, items, flashIds]);
+      const revision = JSON.stringify([updatedAt, items, flashIds, dayOf(Date.now())]);
       if (!cached) $('#loading-error').hidden = true;
       clearTimeout(expiryTimer);
       const ends = items.filter(p => p.expiresAt && !p.expired).map(p => p.expiresAt);
-      if (ends.length) {
-        const delay = Math.min(...ends) - Date.now();
-        expiryTimer = setTimeout(() => refresh(true), Math.max(0, Math.min(delay, 2147483647)));
-      }
+      // Recompute today's badges at midnight even when the collector is offline.
+      const midnight = Date.parse(dayOf(Date.now()) + 'T00:00:00+09:00') + 86400000;
+      const delay = Math.min(midnight, ...ends) - Date.now();
+      expiryTimer = setTimeout(() => refresh(true), Math.max(0, delay));
       const delayed = Date.now() - Date.parse(updatedAt) > 30 * 60000;
       $('.update').classList.toggle('delayed', delayed);
       $('#delay-note').hidden = !delayed;
@@ -622,11 +769,8 @@
       renderAisles();
       renderFlash(flashIds);
       renderHero(slide);
-      const featured = sorted(picks, all).filter(eligible).slice(0,3);
-      $('#top3').innerHTML = featured.map((p,i) => card(p,'pick',i)).join('');
-      $('#top3').setAttribute('aria-busy','false');
+      renderRanks();
       rail.innerHTML = shorts.map(resolve).filter(Boolean).map(p => card(p,'short')).join('');
-      motion?.observeCards($('#top3'));
       motion?.observeCards(rail);
       updateRail();
       renderProducts();

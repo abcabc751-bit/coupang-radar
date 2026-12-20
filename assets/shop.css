@@ -463,3 +463,204 @@ dialog #toast{position:absolute;bottom:105px}
   #flash-list .thumb{width:53px}
   #flash-list .cost{font-size:17px}
 }
+
+/* Price checks and direct category shortcuts */
+.proof-bar,.quick-deals,#pulse,.quick-deals a,.rank-head,.hero-links,#feature-btn,.partner-line,.card-buy{display:flex;align-items:center}
+.proof-bar{justify-content:space-between;gap:12px;padding:19px 0}
+#pulse{padding-left:5px;flex-wrap:wrap;gap:5px 16px;font-size:14px;font-weight:550;color:#535f70;line-height:1.5}
+#pulse>*{white-space:nowrap}
+#pulse time,#pulse b{font-variant-numeric:tabular-nums;color:#1a273a;font-weight:720}
+#pulse a,#pulse a b,.rank-head em{color:#005de8}
+#pulse #delay-note{margin:0 -5px 0 -10px;padding:2px 6px;color:#8e4c00;background:#fff2d8;border-radius:6px;font-size:12px;font-weight:660}
+.quick-deals{gap:8px;flex:none}
+.quick-deals a{gap:5px;justify-content:center;color:#075adc;background:#eaf3ff;padding:10px 13px;border-radius:13px;font-weight:710;font-size:15px;line-height:1.3;white-space:nowrap}
+.quick-deals a+a{color:#007965;background:#e2f8f0}
+.quick-deals .icon{width:20px;height:20px;stroke-width:2}
+.quick-deals .icon:last-child{height:15px;width:15px;stroke-width:2.4}
+
+/* Editorial carousel and measured lows */
+.highlights{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(363px,1fr);gap:20px}
+.highlights .feature{margin:0;min-width:0}
+.highlights #picks{display:flex;flex-direction:column;padding:24px 25px 17px;margin:0;border:1px solid #e0e6f0;border-radius:25px;box-shadow:0 4px 18px #20366b09;min-width:0}
+.rank-head{justify-content:space-between;gap:5px}
+.rank-head h2{font-size:clamp(21px,1.9vw,26px)}
+.rank-head em{font:800 .97em/1.1 var(--num);letter-spacing:-.045em;white-space:nowrap}
+.rank-head a{font-size:14px;white-space:nowrap;gap:2px}
+#rank-basis,.rank-trust{font-size:13px;color:#657184}
+#rank-basis{margin:3px 0 7px}
+.rank-trust{text-align:center;margin-top:5px}
+#top3{flex:1;display:grid;grid-template-rows:repeat(3,1fr)}
+#top3 .rank-item+.rank-item{border-top:1px solid var(--line)}
+#top3 .product{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:10px 0;height:100%}
+#top3 .thumb{flex:none;aspect-ratio:1;width:82px;border-radius:14px}
+#top3 img{padding:9%}
+#top3 .rank{top:0;left:0;border-radius:0 0 10px 0;padding:4px 8px 5px;background:#192538;color:white;font:740 14px/1.1 var(--num);transform:none}
+#top3 .rank-item:first-child .rank{background:var(--primary)}
+#top3 .rank-info{min-width:0;flex:1}
+#top3 .product-title{margin:0 0 4px;font-weight:610;font-size:16px;line-height:1.36;-webkit-line-clamp:1}
+#top3 .cost{gap:6px}
+#top3 .icon{color:#97a2b3;width:17px}
+.hero-links{gap:15px}
+#feature-info{height:40px;color:#324257;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:640}
+.hero-trust{margin-top:9px;color:#445770;font-size:13px}
+#feature-price{margin:17px 0}
+#feature-price .saving{font-size:15px;color:#374f6a}
+.partner-line{justify-content:center;gap:5px;color:#697586;line-height:1.5;font-size:13px;margin:14px 0 0}
+.partner-line .icon{width:16px;height:16px}
+@media(min-width:981px){
+  .highlights .feature{height:100%;min-height:448px;--indent:5.6%}
+  .highlights .stage{padding-bottom:42px}
+  .highlights h1{font-size:clamp(30px,3vw,42px)}
+  #feature-sub{font-size:clamp(16px,1.45vw,20px)}
+  .highlights .feature-art{width:48%;right:1%}
+  .highlights #feature-img{width:106%;max-width:none}
+  .highlights .token{top:14%;right:6%;width:9%}
+  .highlights .feature .cost{font-size:clamp(25px,2.25vw,32px);gap:10px}
+  .highlights .primary{min-height:49px;padding:0 21px;gap:9px}
+}
+@media(max-width:1200px){
+  #pulse{font-size:13px;column-gap:12px}
+  #pulse .update{font-size:inherit}
+  .highlights #picks{padding-inline:19px}
+  .quick-deals a{font-size:14px;padding:10px}
+  #top3 .product{gap:11px}
+  #top3 .thumb{width:77px}
+}
+
+/* Savings and partner actions */
+.saving{display:block;color:#536175;line-height:1.45;margin:3px 0 0;font-size:14px}
+.saving strong{font-weight:720;color:#0059db}
+#top3 .saving{font-size:13px;margin:1px 0 0}
+.shop-card{display:flex;flex-direction:column;cursor:pointer}
+.shop-card .product{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+.shop-card .product>*{flex:none}
+.shop-card .product-title{margin-top:5px}
+.price-badge{position:absolute;top:10px;left:10px;max-width:calc(100% - 60px);z-index:1;color:white;background:#0060ee;padding:5px 9px;border-radius:8px;font-size:13px;font-weight:720;line-height:1.35;letter-spacing:-.02em}
+.price-badge.discount{background:#dc304a}
+.price-badge.best{background:#263549}
+.card-buy{justify-content:center;gap:6px;min-height:46px;margin:14px 0 0;border-radius:12px;background:#eaf3ff;color:#0057d6;font-size:16px;font-weight:720;line-height:1.35;padding:7px 10px;text-align:center}
+.card-buy .icon{width:16px;height:16px;stroke-width:2}
+.buy-trust,.action-trust{font-size:12px;line-height:1.45;color:#627084;text-align:center}
+.buy-trust{margin-top:6px}
+.shop-card .card-notice{text-align:left}
+#detail[open]{display:flex;flex-direction:column;overflow:hidden}
+#detail .detail-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}
+#detail .actions{flex:none;flex-wrap:wrap;row-gap:9px;border-top:1px solid var(--line)}
+.actions .primary{padding-inline:12px;text-align:center;line-height:1.35}
+.action-trust{width:100%}
+#food-filters{display:flex;gap:7px;margin:-4px 0 22px;flex-wrap:wrap}
+#food-filters button{padding:7px 14px;border-radius:20px;background:var(--paper);font-size:14px;font-weight:620;color:#4e5765}
+#food-filters button[aria-pressed=true]{background:var(--ink);color:white}
+@media(hover:hover){
+  .quick-deals a:hover{transform:translateY(-2px);filter:saturate(1.2) brightness(.97)}
+  #pulse a:hover,#feature-info:hover,.rank-item .product:hover .product-title{color:var(--primary);text-decoration:underline}
+  .card-buy:hover{background:#005ee9;color:#fff}
+  #food-filters button:hover{box-shadow:inset 0 0 0 1px #8197ac}
+}
+@media(min-width:981px) and (max-width:1140px), (min-width:581px) and (max-width:690px){
+  .hero-links{gap:9px}
+  #feature-btn{font-size:14px;padding:0 15px;gap:6px}
+  #feature-info{font-size:14px}
+  .highlights .feature-art{right:0;width:46%}
+  .highlights #feature-img{max-width:98%}
+}
+@media(max-width:980px){
+  .proof-bar{flex-wrap:wrap;gap:10px;padding:13px 0}
+  #pulse{flex:1;min-width:365px}
+  #pulse .total-check{order:1}
+  #pulse #delay-note{order:2}
+  .highlights{display:flex;flex-direction:column;gap:17px}
+  .highlights #picks{order:-1;padding:19px 20px 14px;border-radius:20px}
+  #top3{grid-template-rows:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  #top3 .rank-item+.rank-item{border:0}
+  #top3 .product{display:block;padding:0;height:auto}
+  #top3 .thumb{width:100%;aspect-ratio:1.86}
+  #top3 img{padding:4%}
+  #top3 .icon{display:none}
+  #top3 .product-title{margin:8px 0 4px}
+  #rank-basis{margin-bottom:11px}
+  .rank-trust{margin-top:12px}
+  .highlights .feature{height:396px}
+  .highlights .stage{padding-bottom:50px}
+  .highlights h1{font-size:34px}
+  #feature-price{margin:13px 0 15px}
+  .shop-card .saving{font-size:13px}
+  .rail .card-buy{font-size:14px}
+}
+@media(max-width:760px){
+  #pulse{min-width:100%;justify-content:center}
+  .quick-deals{width:100%}
+  .quick-deals a{flex:1;min-height:40px}
+  .quick-deals a:first-child{flex:1.35}
+  .rank-head h2{font-size:21px}
+  #top3 .thumb{aspect-ratio:1.4}
+  #top3 .product-title{font-size:14px}
+  #top3 .cost{font-size:18px}
+  .highlights .feature{height:366px}
+  .highlights h1{font-size:30px}
+  #feature-info{font-size:14px}
+  .hero-trust{font-size:12px}
+  .partner-line{font-size:12px;align-items:flex-start}
+  .price-badge{font-size:12px;top:7px;left:7px;padding:4px 7px;max-width:calc(100% - 52px)}
+  .shop-card .card-buy{font-size:14px;min-height:42px;gap:4px;padding:6px 5px;margin-top:11px}
+  .card-buy .icon{width:14px;height:14px}
+  .buy-trust,.shop-card .card-notice{font-size:11.5px}
+  .action-trust{font-size:11.5px}
+  #detail .actions .primary{font-size:15px}
+}
+@media(max-width:580px){
+  .proof-bar{gap:11px;padding:14px 0 12px}
+  #pulse{font-size:12px;gap:4px 11px;justify-content:flex-start}
+  #pulse #interval{order:-1}
+  #pulse .update{order:-2}
+  #pulse .total-check{order:-1}
+  #pulse #delay-note{order:2;margin:0;font-size:11px;padding:0 6px}
+  .quick-deals a{font-size:14px;border-radius:11px;padding:9px 4px;gap:4px}
+  .quick-deals .icon{width:17px;height:17px}
+  .quick-deals .icon:last-child{width:13px;height:13px}
+  .highlights{gap:14px}
+  .highlights #picks{padding:15px 13px 11px;border-radius:19px}
+  .rank-head h2{font-size:20px}
+  .rank-head a{font-size:12px}
+  .rank-head .icon{width:14px}
+  #rank-basis,.rank-trust{font-size:12px}
+  #rank-basis{margin:2px 0 10px}
+  .rank-trust{margin-top:10px;font-size:11.5px}
+  #top3{gap:9px}
+  #top3 .thumb{aspect-ratio:1.04;border-radius:12px}
+  #top3 img{padding:8%}
+  #top3 .rank{font-size:12px;padding:4px 7px 5px}
+  #top3 .product-title{font-size:13px;letter-spacing:-.035em;line-height:1.34;min-height:2.68em;-webkit-line-clamp:2;margin:7px 0 3px;word-break:break-all}
+  #top3 .cost{font-size:clamp(13px,3.85vw,18px);gap:0 4px;letter-spacing:-.055em}
+  #top3 .cost small{margin-left:1px}
+  #top3 .saving{font-size:11px;line-height:1.32}
+  #top3 .saving strong{white-space:nowrap}
+  #top3 .saving>span{display:block}
+  .highlights .feature{height:clamp(451px,122vw,515px)}
+  .highlights h1{font-size:clamp(25px,7.3vw,35px)}
+  .highlights .feature-art{height:51%;right:0}
+  .highlights .feature:not([data-slide="0"]) .feature-art{height:46%;bottom:0}
+  .highlights .token{top:63%;right:60%}
+  #feature-price{margin:11px 0 13px}
+  #feature-price .saving{font-size:13px;margin-top:1px}
+  .hero-links{gap:11px}
+  .hero-trust{margin-top:5px}
+  .shop-card .saving{font-size:12px}
+  .shop-card .card-info{margin-top:10px;gap:6px}
+  .shop-card .card-buy{font-size:13.5px}
+  .buy-trust{font-size:11px;letter-spacing:-.04em}
+  #food-filters{margin-bottom:15px;gap:5px}
+  #food-filters button{font-size:13px;padding:6px 11px}
+}
+@media(max-width:370px){
+  #pulse{font-size:11.5px;column-gap:8px}
+  .quick-deals a{font-size:13px}
+  .quick-deals .icon:last-child{display:none}
+  .highlights #picks{padding-inline:10px}
+  .rank-head h2{font-size:18px}
+  #top3{gap:6px}
+  #top3 .cost{font-size:13px;column-gap:3px}
+  .shop-card .card-buy{font-size:13px}
+  .shop-card .card-buy .icon{display:none}
+  #detail .actions .primary{font-size:14px;padding:6px}
+}

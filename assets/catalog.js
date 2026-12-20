@@ -222,7 +222,17 @@
     const listed = cp ? row.price_now : row.price ?? (isAli ? row.price_now : null);
     const original = cp ? row.price_ref : row.list_price ?? (isAli ? row.price_orig_krw : null);
     const price = expired ? null : positive(row.price_krw ?? listed);
-    const reference = compare ? positive(row.original_price_krw ?? original) : null;
+    // The feed sometimes reconstructs a list price from a rounded percent.
+    // This is not an observed reference and cannot support a savings amount.
+    const reference = compare && !/역산|추정/.test(row.price_ref_basis || '')
+      ? positive(row.original_price_krw ?? original) : null;
+    // A reference price is not necessarily a list price or a historical mean.
+    const referenceType = ['정가','평균가','최근 30일 최고가'].includes(row.price_ref_type)
+      ? row.price_ref_type : platform === 'ohou' ? '정가' : '참고가';
+    const rawSaving = reference && price && reference > price ? reference - price : 0;
+    const consistent = !positive(row.discount_pct) ||
+      Math.abs(row.discount_pct - 100 * rawSaving / reference) < 1;
+    const savings = !stale && compare && consistent ? rawSaving : 0;
     const count = row.review_count ?? row.reviews;
     const reviews = Number.isInteger(count) && count >= 0 ? count : null;
     const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url
@@ -231,32 +241,35 @@
     const image = photo(row.image) || photo(row.image_url) || fallback?.image || null;
     const [category, ...parts] = String(row.category || fallback?.category || '').split('>');
     const subcategory = row.subcategory || parts.join(' · ') || fallback?.subcategory || '';
-    const lowest = compare ? positive(row.lowest_price_krw) : null;
-    const source = estimate && ['rankingbox.kr','dealbago.com','jirum-alarm.com'].includes(row.price_source)
+    const lowest = compare && row.price_history_len !== 0 ? positive(row.lowest_price_krw) : null;
+    const source = estimate && ['rankingbox.kr','dealbago.com','jirum-alarm.com','humong.net'].includes(row.price_source)
       ? row.price_source : '';
     let priceNote = row.priceNote || row.price_note || fallback?.priceNote || '';
-    if (estimate) priceNote = '외부 가격 추적 서비스의 참고가입니다. 최종 가격은 토스 앱에서 확인하세요.';
+    if (estimate) priceNote = !price ? '가격은 토스 앱에서 확인하세요.' : '외부 가격 추적 서비스의 참고가입니다. 최종 가격은 토스 앱에서 확인하세요.';
     if (stale) priceNote = '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.';
     if (expired) priceNote = '특가가 종료됐습니다. 현재 가격은 판매처에서 확인하세요.';
     const item = {
       id, platform, name, image, url,
       alias: nv && row.no ? 'nv' + row.no : fallback?.alias || '',
       price, reference, previous: compare ? positive(row.price_prev) : null,
-      estimate, source, expiresAt, expired,
-      discount: discountRate(price, reference, row.discount_pct),
+      estimate, source, expiresAt, expired, referenceType, savings,
+      priceDate: row.price_as_of || row.source_as_of || row.verified_at || '',
+      foodGroup: row.main_category || '',
+      discount: consistent ? discountRate(price, reference, row.discount_pct) : null,
       lowest,
-      recordLow: compare && row.is_record_low === true && price !== null && (!lowest || price === lowest),
+      recordLow: !stale && row.is_record_low === true && lowest !== null && price === lowest,
+      highest: positive(row.highest_price_krw),
       drop: compare && !stale && row.badge_type === 'drop' && row.last_change?.delta_krw < 0 ? -row.last_change.delta_krw : null,
       suspect, stale, rating: positive(row.rating), reviews,
       reviewsCapped: cp && reviews === 9999,
       category, subcategory, brand: row.brand || '',
       description: fallback?.description || describe({name, unit_text: row.unit_text}, id),
-      shipping: row.shipping || '', unit: row.unit_text || '',
+      shipping: row.shipping || '', unit: row.unit_text || row.unit_note || '',
       priceNote,
       observedAt: row.updated_at || row.collected_at || row.checked_at || row.verified_at || null,
       checkedAt: (estimate && row.price_as_of) || row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
     };
-    item.hotDeal = row.is_hot_deal === true && Boolean(canFeature(item));
+    item.hotDeal = row.is_hot_deal === true && (row.price_history_len !== 0 || savings > 0) && Boolean(canFeature(item));
     return item;
   }
 
@@ -318,7 +331,7 @@
         if (!(Date.parse(row.updated_at) > Date.parse(existing.observedAt))) return;
       }
       const item = product(row, platform, id, now);
-      if (item?.name && item.url && item.image && (item.price || item.expired)) products.set(id, item);
+      if (item?.name && item.url && item.image && (item.price || item.expired || (platform === 'toss' && row.price_krw === null))) products.set(id, item);
     };
     for (const row of supplement.backup) add(row, true);
     for (const row of supplement.offers) add(row, false);
