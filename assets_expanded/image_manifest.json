@@ -1,0 +1,2488 @@
+{
+ "version": 1,
+ "note": "최저가당 정예 확장 카탈로그 — 실제 쿠팡 상품 이미지 출처 기록(AI·대체 이미지 없음)",
+ "images": {
+  "9364472264": {
+   "file": "prod_9364472264.jpg",
+   "name": "라비앙독 전연령 강아지 S 건식사료, 피부/피모, 4.8kg, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/5499/ff813db72b7972936930e50b4a0e5d62c2008deae33e70e81ba653b6d6e6.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9364472264",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:52+09:00"
+  },
+  "8259029262": {
+   "file": "prod_8259029262.jpg",
+   "name": "데이스포 전연령 강아지 중형견 대형견용 테라픽 코엔자임Q10 라지브리드 건식사료, 오리, 10kg, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/79776139777837-77b0904b-b701-4799-8f03-006e15420da4.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8259029262",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:54+09:00"
+  },
+  "7783775826": {
+   "file": "prod_7783775826.jpg",
+   "name": "더독 노령견용 강아지 닥터 소프트 사료",
+   "source_url": "https://static.coupangcdn.com/image/retail/images/52937067895701-30ca89d8-0cdd-4f1e-9050-4de78263ab8a.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7783775826",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:56+09:00"
+  },
+  "9287038199": {
+   "file": "prod_9287038199.jpg",
+   "name": "디어랩스 전연령 강아지 울애기쌩쌩 스팀베이크드 사료",
+   "source_url": "https://img4c.coupangcdn.com/image/retail/images/58493616877044-de3c5ed5-0f4f-4294-8983-a4385162beac.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9287038199",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:56+09:00"
+  },
+  "7912980135": {
+   "file": "prod_7912980135.jpg",
+   "name": "now 어덜트 강아지 그레인프리 스몰브리드 건식사료",
+   "source_url": "https://img2c.coupangcdn.com/image/1025_amir_coupang_oct_80k/3aa8/064b8cadb3aecdcb04089370f915da6a09fff93bd8e7d35193340a5dc494.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7912980135",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:57+09:00"
+  },
+  "8789487511": {
+   "file": "prod_8789487511.jpg",
+   "name": "코멧 베이직 전연령 고양이 사료",
+   "source_url": "https://img1a.coupangcdn.com/image/retail/images/69692506713794-e853b9cf-e720-40d6-8a02-e7abba5bc10c.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8789487511",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:59+09:00"
+  },
+  "6113370508": {
+   "file": "prod_6113370508.jpg",
+   "name": "프로베스트 고양이 그린 전연령 기능성 사료",
+   "source_url": "https://image2.coupangcdn.com/image/retail/images/266914110323910-67029506-855c-43fe-adbc-48c99880d318.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6113370508",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:15:59+09:00"
+  },
+  "7912980413": {
+   "file": "prod_7912980413.jpg",
+   "name": "하림펫푸드 어덜트 더리얼 캣 그레인프리 크런치 건식사료",
+   "source_url": "https://image15.coupangcdn.com/image/retail/images/1148316095808911-f604a7aa-ecb6-42d2-9513-1f30bcd8b91e.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7912980413",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:00+09:00"
+  },
+  "7912980214": {
+   "file": "prod_7912980214.jpg",
+   "name": "하림펫푸드밥이보약 고양이 기능성 사료",
+   "source_url": "https://image13.coupangcdn.com/image/retail/images/361306194633270-ec0a44d0-44c2-4a88-9657-2cf87ee61729.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7912980214",
+   "original_size": [
+    800,
+    800
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:01+09:00"
+  },
+  "6074201879": {
+   "file": "prod_6074201879.jpg",
+   "name": "캣츠러브 전연령 오리 닭고기 고양이 건식사료",
+   "source_url": "https://image7.coupangcdn.com/image/vendor_inventory/7a0d/f4e4f3b5363ec5364550e83650449875d872d378b4ba0322a2999eb68f01.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6074201879",
+   "original_size": [
+    1400,
+    1400
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:01+09:00"
+  },
+  "7230351109": {
+   "file": "prod_7230351109.jpg",
+   "name": "쉬즈곤 먼지아웃 벤토나이트 고양이 모래",
+   "source_url": "https://img4c.coupangcdn.com/image/retail/images/1472889090478183-b8f9c306-42b0-44c2-92e0-7b99243fe43c.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7230351109",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:02+09:00"
+  },
+  "8605541271": {
+   "file": "prod_8605541271.jpg",
+   "name": "마이도미넌트 응고형 슈퍼 벤토나이트 고양이 모래, 11kg, 1개, 무향",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/4962068789501421-bcf58a08-7cb3-4d37-97dc-66c0a7a32813.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8605541271",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:03+09:00"
+  },
+  "8461160534": {
+   "file": "prod_8461160534.jpg",
+   "name": "블루펫 응고형 벤토나이트 고양이 모래",
+   "source_url": "https://static.coupangcdn.com/image/retail/images/106153052758556-0e77887e-2289-4222-b38c-6981b096784b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8461160534",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:03+09:00"
+  },
+  "9619297429": {
+   "file": "prod_9619297429.jpg",
+   "name": "팡팡샌드 가는 입자 고양이 두부 모래 1.5mm",
+   "source_url": "https://img3c.coupangcdn.com/image/retail/images/14802175132894-01ba1546-6612-4ef7-9ff0-926c9f0e1620.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9619297429",
+   "original_size": [
+    1024,
+    1024
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:04+09:00"
+  },
+  "9249680810": {
+   "file": "prod_9249680810.jpg",
+   "name": "구구펫 극세입자 고양이 두부 모래, 3kg, 6개, 무향",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/rs_quotation_api/dojlftey/603e2289c84b4365a4a5336fb93f61a5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9249680810",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:05+09:00"
+  },
+  "8595678254": {
+   "file": "prod_8595678254.jpg",
+   "name": "미스터추추 강아지 배변패드 무향 45g, 50개입, 4개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/306796881428709-07a0260b-af81-46e2-a1c0-14cf9b45bdd1.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8595678254",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:05+09:00"
+  },
+  "8402956808": {
+   "file": "prod_8402956808.jpg",
+   "name": "요요쉬 강아지 배변패드 와인 플로랄와인향",
+   "source_url": "https://image4.coupangcdn.com/image/retail/images/549353498015006-209082db-dcfa-47d8-8a8a-452036323847.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8402956808",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:06+09:00"
+  },
+  "7619492451": {
+   "file": "prod_7619492451.jpg",
+   "name": "포포몽 발도장 제로 배변패드",
+   "source_url": "https://img4c.coupangcdn.com/image/retail/images/179440486763530-7bf3a3e5-8bcc-464c-ad94-9b562f8df5c5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7619492451",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:07+09:00"
+  },
+  "8810644705": {
+   "file": "prod_8810644705.jpg",
+   "name": "THE 두툼한 강아지 배변패드 특대형",
+   "source_url": "https://img2c.coupangcdn.com/image/vendor_inventory/fdd2/e0324169f9e6ed4b92161f956b7a90cb3fe676eb40213e2e2a6926498a89.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8810644705",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:08+09:00"
+  },
+  "7375457367": {
+   "file": "prod_7375457367.jpg",
+   "name": "마마쇼 베이직 실속형 배변패드",
+   "source_url": "https://image3.coupangcdn.com/image/vendor_inventory/2ca0/8518c8aaeb07c27e6a341374f0ac9b1509f592984c8acfbbb3c65a1a7425.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7375457367",
+   "original_size": [
+    500,
+    500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:08+09:00"
+  },
+  "8487404030": {
+   "file": "prod_8487404030.jpg",
+   "name": "탐사 강아지 고구마말랭이 간식",
+   "source_url": "https://image9.coupangcdn.com/image/retail/images/68686746330726-d426d6a7-cd33-48b0-bf93-a4b4ba594981.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8487404030",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:09+09:00"
+  },
+  "8232493683": {
+   "file": "prod_8232493683.jpg",
+   "name": "gorogoro 강아지 고양이 동결건조 간식, 치킨, 300g, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/09/04/11/1/681f5c2c-a9d7-4f79-8968-9143b9b488c9.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8232493683",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:09+09:00"
+  },
+  "8622057013": {
+   "file": "prod_8622057013.jpg",
+   "name": "펫스토리로얄 펫스토리 고양이 프리미엄 데일리스틱 짜먹이는 간식 30p, 콤보, 450g, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/01/06/12/8/f5af6db3-9f6b-42e8-910d-6299a07de95b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8622057013",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:10+09:00"
+  },
+  "9616144397": {
+   "file": "prod_9616144397.jpg",
+   "name": "멍식이네 맛있개먹개 대용량 강아지 간식껌",
+   "source_url": "https://image10.coupangcdn.com/image/vendor_inventory/c6d9/e51e889649effc8e8ca30fc77c29147a35d02954e212b8e9ed79c31d775d.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9616144397",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:11+09:00"
+  },
+  "9148465245": {
+   "file": "prod_9148465245.jpg",
+   "name": "푸푸펫츠 반려동물 스마트 자동 급수기",
+   "source_url": "https://image9.coupangcdn.com/image/rs_quotation_api/vizh0tol/0323d78441f2464d8ad21059debb1b2a.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9148465245",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:11+09:00"
+  },
+  "8527589632": {
+   "file": "prod_8527589632.jpg",
+   "name": "로제코 반려동물 자동 급식기 3L + 급수기 2L 세트, 화이트, 1세트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/e2f1/9825323b281bcd008666a83638f51cd4377d7d6c00962947ee494eb9b562.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8527589632",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:12+09:00"
+  },
+  "7156630079": {
+   "file": "prod_7156630079.jpg",
+   "name": "디클펫 반려동물 자동급식기 AT-310",
+   "source_url": "https://ads-partners.coupang.com/image1/Ktv_5zuCChcDvP6RKp0lVtUEfAJboc-0g_5iJrT5WEopNh5FsgiYg1tFVN9d9BYKOBaEeL6fk0Gfe45ntcDhUSmKO-q7Gau9QyVQ3F1R2BrLJe-iPSyaDjNbS_HRSIwXEUidAto9G9fw-5hvD1i32B3ljNISuvyLGD65jv4aUJC1XZZUZ7aXv8UIHHyRoBV7reWIzWOoyAQpff9qPyteKMNpBe4w5pX8Q6gwsp3IXLOYQ5ADG8ssG-tRrCMJv7NwTWSNhUz3MjqsyCexuo_1Bt789t_Sp_n_tdz-pW_OL26IKzTzCw==",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-7156630079",
+   "original_size": [
+    500,
+    500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:14+09:00"
+  },
+  "8528673640": {
+   "file": "prod_8528673640.jpg",
+   "name": "펫그래비티 무선 무필터 물비움 정수기 3L 필터가 필요없는 강아지 고양이 급수기",
+   "source_url": "https://ads-partners.coupang.com/image1/i4yiSeEk6FqKHvG0iySgpGH32Vkk42Gq4OV21DSM6r2BF8bh8Pai-scuq7ko58ejl9aPNTOwNPCI-290dHxwt8OncjSVQ2Grt1_klHTlS19turtyade-dGj_AH0Eo6_0tB0Oy-PZy7Wp0ccQSe1-GEebP0q84djVnJgZFpY4EcuIkw9q2QsPa0xo0c1E7M89239KOMhUOt3YsSCogtT18457OlP9vrw33y_K1IbjrL0_kHjokyZ1FLKA5NxTyK1-rpmCDA8RJvaHsRm1CRkBoirkeHKAePYOPjDMrmbyCBLBKj94au4Mgqa10HyyXJ-gWZye8rAceMIkYfJaAbmzux63B64rneSO6KjevqitTSJp8eiP4lc=",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-8528673640",
+   "original_size": [
+    1200,
+    1200
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:16+09:00"
+  },
+  "8204162643": {
+   "file": "prod_8204162643.jpg",
+   "name": "세노비스 트리플러스 3in1 프리미엄 멀티비타민, 100정, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/958093856363818-1b1466e4-330f-45a7-8934-226e0ad08e3c.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8204162643",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:17+09:00"
+  },
+  "122920053": {
+   "file": "prod_122920053.jpg",
+   "name": "스완슨 비타민 D3 2000IU 캡슐, 250정, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/images/2019/02/26/18/9/da258ceb-6262-4c8f-9dd1-69a2ff4714b8.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/122920053",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:18+09:00"
+  },
+  "8880652841": {
+   "file": "prod_8880652841.jpg",
+   "name": "링탭 붙이는 글루타치온 비타민 나이아신아마이드 미백 패치, 3개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/images/638b9603-c7a2-42fb-8f04-df38af785a201236601837632401269.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8880652841",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:19+09:00"
+  },
+  "6213104056": {
+   "file": "prod_6213104056.jpg",
+   "name": "가농 비타민 반숙란, 20구, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/289921759327885-93ea43e5-ce48-440e-8456-a46d0a55c2d8.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6213104056",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:19+09:00"
+  },
+  "8971073327": {
+   "file": "prod_8971073327.jpg",
+   "name": "비타매틱 비타민 아커만시아 무시니필라 300억 TFU + 클로스트리디움 부티리쿰 + 프리바이오틱 이눌린 - GLP-1 프로바이오틱, 4개, 30회분",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/8253/daa8bbbdb0b7c0b826a157912f6a49023c672362467f168ca48f6297d52a.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8971073327",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:22+09:00"
+  },
+  "9498475071": {
+   "file": "prod_9498475071.jpg",
+   "name": "에스더포뮬러 여에스더 다이어트 유산균 Pro 9g, 2개, 30정",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/21152958848481-eed33b0a-56c5-4f0b-a11c-a1ad90cced48.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9498475071",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:22+09:00"
+  },
+  "8810804380": {
+   "file": "prod_8810804380.jpg",
+   "name": "세노비스 수퍼바이오틱스 유산균, 60정, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/538249417771573-803b3ae2-ed12-4d5c-97ba-b079dae700ad.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8810804380",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:23+09:00"
+  },
+  "7458810098": {
+   "file": "prod_7458810098.jpg",
+   "name": "락토핏 정품 골드 80포",
+   "source_url": "https://image4.coupangcdn.com/image/retail/images/467352950298641-dbcabcc7-b013-4de4-8d55-3f88fe854f76.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7458810098",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:24+09:00"
+  },
+  "8761147744": {
+   "file": "prod_8761147744.jpg",
+   "name": "리본핏 덴마크 프리미엄 구강유산균",
+   "source_url": "https://img2c.coupangcdn.com/image/retail/images/69543905862482-e8a2c8a8-3d1d-4aad-8015-a90730b902e5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8761147744",
+   "original_size": [
+    800,
+    800
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:25+09:00"
+  },
+  "7485452371": {
+   "file": "prod_7485452371.jpg",
+   "name": "서울약사신협 프로바이오틱스 생유산균 골드 2.5g 120포 (리필팩), 300g, 2개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/image_audit/prod/11a1c649-858c-4dd1-9c93-eaeb1dfb2ff5_fixing_v2.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7485452371",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:26+09:00"
+  },
+  "1388355334": {
+   "file": "prod_1388355334.jpg",
+   "name": "순수식품 rTG 오메가3 비타민D 1000mg, 60정, 3개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/3c27/cb8d20b7ba4e3835f7b1bccc1599727fff4454dd818ee837d3ec84e083e7.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/1388355334",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:27+09:00"
+  },
+  "69043033": {
+   "file": "prod_69043033.jpg",
+   "name": "자연의품격 rTG 알티지 오메가3, 60정, 6개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/35d2/8a66bd9c0d1fa38f549fe46b5b73e3775852cec34faa2443a236a41758f7.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/69043033",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:28+09:00"
+  },
+  "7052204562": {
+   "file": "prod_7052204562.jpg",
+   "name": "뉴트리디데이 알티지 오메가3 골드, 90정, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/88584617913373-f44e10ae-a2fd-4c4d-8f7c-ed344f48b800.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7052204562",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:29+09:00"
+  },
+  "5449810685": {
+   "file": "prod_5449810685.jpg",
+   "name": "종근당건강 알티지 오메가3 듀얼",
+   "source_url": "https://img4c.coupangcdn.com/image/retail/images/1442249862453033-deb6a7be-0e69-4eb1-87ff-68c6ffa25233.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/5449810685",
+   "original_size": [
+    1500,
+    1500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:30+09:00"
+  },
+  "6586372374": {
+   "file": "prod_6586372374.jpg",
+   "name": "종근당건강 프로메가 오메가3 트리플",
+   "source_url": "https://image13.coupangcdn.com/image/retail/images/607967258813539-546924f8-fdf1-4e94-9397-1aa8868410df.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6586372374",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:30+09:00"
+  },
+  "7950190701": {
+   "file": "prod_7950190701.jpg",
+   "name": "진세노사이드 57.2mg 고려홍삼면역 57 홍삼스틱, 50개, 10ml",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/1ab0/351c7ff2aa1a149b5d9dbf06a52bde29bd2d13c81f5c75e42ffaa970fe2d.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7950190701",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:31+09:00"
+  },
+  "9708670941": {
+   "file": "prod_9708670941.jpg",
+   "name": "홍삼정 스탠다드 농축스틱 40p + 쇼핑백, 400g, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/08/26/12/1/ab7d8a71-9b5c-4659-acf2-c87ea49f723b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9708670941",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:32+09:00"
+  },
+  "9334810162": {
+   "file": "prod_9334810162.jpg",
+   "name": "나우푸드 실리마린 밀크 시슬 추출물 300mg 베지 캡슐, 100정, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/6644/32a9ec210609ac9b693bc732ad32599315ec835a0ff7a9a3dcb34fe934a5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9334810162",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:33+09:00"
+  },
+  "7950995555": {
+   "file": "prod_7950995555.jpg",
+   "name": "나우푸드 맥시멈 스트렝스 밀크 씨슬 추출물 750mg 실리마린 600mg 베지 캡슐, 1개, 90정",
+   "source_url": "https://ads-partners.coupang.com/image1/Ximx48q60CLo8imXXhIesIWZ7Edom3QGdEjRYL9Cegi5hKGcXKT6-TLfs8__mPgsCFfxSx7MCCoBXdJ0r0-JlfKN7ckTOYGCZFQ3ddYHpAiobI-qKiuoonvKZKVolTunMEW7a12qjvINuEkNHYs_Z6F699q7H5ctec9lI5hEcfEK35-xKWOzAXx_mNuHg3w0zeHbUM55A390u8WVEXQyHjWuNFVV59Dk3qtCBXhro_oE_bY0ckthuu68hd6znJjxtm02XBJW3peiHowHBl4CUa9BD9o4f9cHnHRfn_oo8TnAy8ENjPuoYBbREcVeiOAWxuBBHII=",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-7950995555",
+   "original_size": [
+    880,
+    880
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:35+09:00"
+  },
+  "7156986260": {
+   "file": "prod_7156986260.jpg",
+   "name": "나우푸드 실리마린 밀크 시슬 추출물 300mg 베지 캡슐",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/f5df/bb374b3d48c5ab73d41ad194dc4b799c969cc4721e5cca415bfe3db49da1.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7156986260",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:36+09:00"
+  },
+  "9735035404": {
+   "file": "prod_9735035404.jpg",
+   "name": "자연바름 레몬밤 민들레 추출물 추출 분말 유기농 밀크씨슬 복합물 영양제",
+   "source_url": "https://ads-partners.coupang.com/image1/l-M5D1MnhiWb7cwjl5iLzg9SAFcet84qubzs6UgBJoTpoWW4g3RSXoMHb9blXs0LW1_92GFwMG0MjnGtTCf3BysszQXo7WS900v48KCFGEf4Vdzl74b9IwJc_vxf7xAWfBNvuEUUIb68ePDpho5WGjT-D-srn9-3b3lzDBP1xMF63iDx2l0PskENh8w3UydRRKO19TvOOBUotIjEXBujD791jqsfe68chX_iy7YkPLUnaUA63Fmd1M3L65d0dIL-SMXvUO4HmoQRW0DR8vi6OkQ6ZREm-yB7m2HJz5fd84SWUzvm7Flkohnp2OoaZYCFZwtP8VzkGzCNisHVYsnxqHzuGxX6qEkKDh5aZuvHfdH5XpyPySwoNHaJB6Yv_JU7fNZg8xuWBUdYaOv1jJEZeSd2H6lHvnJ9Hvxru2V67tZonu2GREHtU97ydPC2194pgWuRvYWfSthra-1suQuLd5rTRj6tBjK-82gn3M6bBwhki7WeZ1Xzhh75fKtoVNngCchIW4xvW7nrcQigl4hcBm9eKGRsWX8H8KPCql0cRUGI",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-9735035404",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:39+09:00"
+  },
+  "8200019962": {
+   "file": "prod_8200019962.jpg",
+   "name": "뉴트리하루 실리마린 밀크 시슬 추출물 밀크씨슬 아르기닌 플러스 야관문 글루타치온, 2개, 60정",
+   "source_url": "https://ads-partners.coupang.com/image1/yaXWUE6xjhtlK74gyQ81ptq4JOhcmSC9FHlIis72CwwdY5HeOYUR-vRGbJWdV3K8zExtWU2JbMHMD9IonAxsMiSPL667ELVIcO-DD5hC0hHMhJKWjyEKjBzhxM0tWQT-hYQvJ4rOGbL9mBM0j35KzOiD_5Hc1_eBnzHOF-36F5y3ybVbnio_FX7MRsEm5Szu6eUxff8C4zmprblAVoloATTwqJLEm2nVTR0dOcj-BBGA4Ch-2UcKunveZ9o7lBL2avUonyszsCg32sXLP7fiPNOO6rCPUTFKI9fKbVEDM7g2R-qb1iymFCh8Uw==",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-8200019962",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:40+09:00"
+  },
+  "209285": {
+   "file": "prod_209285.jpg",
+   "name": "나우푸드 마그테인 마그네슘 L-트리오네이트 베지 캡슐, 3개, 90정",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/e3ac/82637d923abd76c3a5257423752769b7ee95458bfa325d357ea0ea04ee2f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/209285",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:41+09:00"
+  },
+  "9879111396": {
+   "file": "prod_9879111396.jpg",
+   "name": "차일드라이프 액상 칼슘 마그네슘 오렌지맛, 473ml, 2개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/1246201598629222-d5320163-5139-4618-b3d3-7ce72fcf151f.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9879111396",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:43+09:00"
+  },
+  "6944034574": {
+   "file": "prod_6944034574.jpg",
+   "name": "쏜리서치 마그네슘 시트라메이트 캡슐, 90정, 2개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/e52e/fe93cae893407f2faf83b618260e12d55e06cfe4f4095bcd030cbc28eddd.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6944034574",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:44+09:00"
+  },
+  "9670402767": {
+   "file": "prod_9670402767.jpg",
+   "name": "대웅생명과학 마시는 젖산 마그네슘 영양제 식약청 인증, 1개, 14회분",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/image_audit/stage/manual/fb88f5e6b2b49099ddfea4a178b4a4549660537c23e1704600104c8f47e1_1788159438753.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9670402767",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:45+09:00"
+  },
+  "9638478534": {
+   "file": "prod_9638478534.jpg",
+   "name": "에스더포뮬러 여에스더 마그네슘 Daily 25.5g, 30정, 3개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/189080993147283-7fbbe441-15ee-40cb-809c-48a8b4401650.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9638478534",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:46+09:00"
+  },
+  "7440493172": {
+   "file": "prod_7440493172.jpg",
+   "name": "탐사 반려동물 남아용 기저귀",
+   "source_url": "https://image1.coupangcdn.com/image/retail/images/94120394691935-1bcaca6b-c93c-4369-bd50-901d1db6fb10.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7440493172",
+   "original_size": [
+    1500,
+    1500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:46+09:00"
+  },
+  "240416607": {
+   "file": "prod_240416607.jpg",
+   "name": "이지캔 기저귀 쓰레기통 EZ-270 + EZ-280R 리필1롤",
+   "source_url": "https://img2c.coupangcdn.com/image/product/image/vendoritem/2019/01/18/3739838574/cd02efa5-c507-4e4d-9914-03a0f9a2c240.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/240416607",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:47+09:00"
+  },
+  "8750529335": {
+   "file": "prod_8750529335.jpg",
+   "name": "밤부베베 대나무 시그니처 사각 천기저귀",
+   "source_url": "https://image8.coupangcdn.com/image/retail/images/1140453514045880-2c658dad-9164-40c8-aa6d-af51131c309b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8750529335",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:48+09:00"
+  },
+  "9417140554": {
+   "file": "prod_9417140554.jpg",
+   "name": "그린스토아 일회용 기저귀 교체 시트 패드, 1개, 화이트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/0c2a/bb1fe85fedeb0e1938e05b4b5be35f2c5f1d883fd2b3917575d01915301d.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9417140554",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:49+09:00"
+  },
+  "8409449109": {
+   "file": "prod_8409449109.jpg",
+   "name": "하기스 2025 네이처메이드 밴드형 기저귀 남여공용",
+   "source_url": "https://img5a.coupangcdn.com/image/vendor_inventory/a0d9/1bf265d710a0ff5b3f3b284a5f57bc483db089266a5f10784e123a2e04b1.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8409449109",
+   "original_size": [
+    800,
+    800
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:51+09:00"
+  },
+  "9542460319": {
+   "file": "prod_9542460319.jpg",
+   "name": "케라타 휴대용 기저귀 확실한 냄새 차단 배변봉투 SS 210p",
+   "source_url": "https://static.coupangcdn.com/image/vendor_inventory/image_audit/prod/5f9a0870-a4ff-4db4-819d-673fb1532308_fixing_v2.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9542460319",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:51+09:00"
+  },
+  "7702485266": {
+   "file": "prod_7702485266.jpg",
+   "name": "꿈비 분유 쉐이커, 크림, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2024/03/11/16/5/785431ad-4278-48ef-bd4e-69ab3deb8315.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7702485266",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:52+09:00"
+  },
+  "1519776763": {
+   "file": "prod_1519776763.jpg",
+   "name": "보아르 이지 전기포트 M1 접이식 분유포트 휴대용 미니 여행용 프리볼트 온도조절 커피포트, VPEP-006IV",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/514905910386750-c968e2fe-74c6-4739-8d9b-aa94ed1b75a5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/1519776763",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:53+09:00"
+  },
+  "9515459331": {
+   "file": "prod_9515459331.jpg",
+   "name": "잼먹 아기 베이비워터 끓여나온 분유 물 280ml 20개입",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/7fcd/39aea19e46478fc582c8c739927e38a944418fa0ea9b0f39261713c3cfff.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9515459331",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:53+09:00"
+  },
+  "8960115837": {
+   "file": "prod_8960115837.jpg",
+   "name": "파미데이즈 강아지 고양이 파미분유",
+   "source_url": "https://image15.coupangcdn.com/image/retail/images/576122523333822-c5629759-68af-462e-8eec-9e862146f172.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8960115837",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:54+09:00"
+  },
+  "7733232520": {
+   "file": "prod_7733232520.jpg",
+   "name": "파스퇴르 위드맘 산양 100일 제왕 분유, 750g, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/172841999549779-5ca129e1-c661-49a0-bd56-22a4d8c8d24d.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7733232520",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:55+09:00"
+  },
+  "9597427089": {
+   "file": "prod_9597427089.jpg",
+   "name": "블루나 본 시그니처 도톰한 아기 물티슈 엠보싱 캡형",
+   "source_url": "https://image7.coupangcdn.com/image/retail/images/2026/06/11/11/4/1514ea10-ee4d-4029-9908-e72479f366bf.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9597427089",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:55+09:00"
+  },
+  "188227098": {
+   "file": "prod_188227098.jpg",
+   "name": "코멧 오리지널 유아용 아기물티슈 캡형",
+   "source_url": "https://image13.coupangcdn.com/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/188227098",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:56+09:00"
+  },
+  "8548508229": {
+   "file": "prod_8548508229.jpg",
+   "name": "Bebeen 120 유아물티슈 캡형",
+   "source_url": "https://image1.coupangcdn.com/image/retail/images/1423721803262108-18b9773d-b5e2-4ccc-b3c7-cb3ed11ad1af.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8548508229",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:56+09:00"
+  },
+  "8466035425": {
+   "file": "prod_8466035425.jpg",
+   "name": "리벤스 퓨어워터 아기물티슈 엠보싱 캡형",
+   "source_url": "https://image3.coupangcdn.com/image/retail/images/21318199188004-9a5117d7-1a2a-4721-8a20-1f1e8a74e5d1.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8466035425",
+   "original_size": [
+    865,
+    865
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:57+09:00"
+  },
+  "7870430619": {
+   "file": "prod_7870430619.jpg",
+   "name": "브라운 프리미엄 옐로우 도톰한 아기 물티슈 캡형",
+   "source_url": "https://img5c.coupangcdn.com/image/retail/images/77243145265718-5f1ea9e6-a852-4cd4-a999-dc018cdff0cd.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7870430619",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:58+09:00"
+  },
+  "9468023817": {
+   "file": "prod_9468023817.jpg",
+   "name": "해피홈 파워 올인원 미니프로 베이비파우더 캡슐세제, 50개입, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/574577407314486-e0314023-1b2a-4162-ba91-8b643e58bad8.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9468023817",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:59+09:00"
+  },
+  "9413975948": {
+   "file": "prod_9413975948.jpg",
+   "name": "퍼실 딥클린 엑스퍼트 베이비젤 액체세제 겸용",
+   "source_url": "https://img2c.coupangcdn.com/image/retail/images/2026/03/05/9/1/7b723925-9f04-4e3f-a3be-ae195d24178f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9413975948",
+   "original_size": [
+    1695,
+    1695
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:16:59+09:00"
+  },
+  "7670537498": {
+   "file": "prod_7670537498.jpg",
+   "name": "레드루트 유아 세탁세제 머스크플로랄",
+   "source_url": "https://ads-partners.coupang.com/image1/zrpOD_IhyMWWJ1YFzvPpHH86dSCypqWJpKdWBiT-b33E_tnA3hBE_xCEB2FKjKJclAMcgi46XfytjcXypyEA07GCyb1pIl5pgmYzKuBIdIcVpOGTpnm4Lz4tAeOXnB3m19n0gOwmXa-OrNMikqMbEZqSZO2dti-f_FhaWeplY2gKbslty00aBqv5gw3NJMetTonwHUbrIIwn_eRCN-J8b1l22qy5lcYy6TI_biR9gfvS-NherNO76tDr9bZr1XtvmcI1nY4CYmqJ2x8GhFPRoZPwJTOom7wzBNW9_XJQvRgW1DeZYTE=",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-7670537498",
+   "original_size": [
+    1500,
+    1500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:02+09:00"
+  },
+  "6577680888": {
+   "file": "prod_6577680888.jpg",
+   "name": "레드루트 유아 세탁세제 스위트플로랄향 플러스, 1L, 3개",
+   "source_url": "https://ads-partners.coupang.com/image1/oBMkHGxHqh6ItjRXoETeGDI07Ev88l74ENVAW5hdNxOUt1WqYjFQlx2dIDLvIKI_AEt8fzmyhLwd5bm1Js5gDURMmB7lS-wB-wuuxiQygFovZ_CMhno2aDBN5A6Zdi2LmJC09x0_4hrv5KeFBwfxPQ4-b5JIt7HPpa2CLfD4jogPimnRMDAmP35rJaVgZ8VN_1aHmRmFLLNBPBIXqNIqydcWfyhXv_quKIn7tEUGLZx5iQsP6UE9RzFDb4iZsI8djGEDMgNJwkc23bxDTJ01DKhgW1NSM1lW",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-6577680888",
+   "original_size": [
+    1500,
+    1500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:04+09:00"
+  },
+  "9691860933": {
+   "file": "prod_9691860933.jpg",
+   "name": "퍼기 유아용 브레드이발소 자기주도 이유식 턱받이",
+   "source_url": "https://image13.coupangcdn.com/image/retail/images/2026/08/13/11/2/87d6f039-2ae9-4720-a855-06b37049939d.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9691860933",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:05+09:00"
+  },
+  "8692753484": {
+   "file": "prod_8692753484.jpg",
+   "name": "베이비뵨 스몰 베이비 빕 이유식 턱받이",
+   "source_url": "https://image2.coupangcdn.com/image/vendor_inventory/4b55/e8542c9840cd1a7deceb11bbdb2c98ffa5c030b1377824342731df9698df.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8692753484",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:06+09:00"
+  },
+  "8463241940": {
+   "file": "prod_8463241940.jpg",
+   "name": "Little Dimsum 아기 방수 자기주도 이유식 턱받이 긴팔형",
+   "source_url": "https://image11.coupangcdn.com/image/vendor_inventory/561e/3c5bf0c3d622d9c77042ee982c6daa9adf5a786b07e74d5cc061e5cfa26a.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8463241940",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:07+09:00"
+  },
+  "8358289857": {
+   "file": "prod_8358289857.jpg",
+   "name": "따블리에 실리콘 아기 이유식턱받이 아기턱받이 2종세트 KC인증",
+   "source_url": "https://static.coupangcdn.com/image/vendor_inventory/image_audit/stage/manual/26ef96aa-0fa4-4b7c-9d6c-f7a1e0e8c7dd_1761724823333.jpeg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8358289857",
+   "original_size": [
+    1200,
+    1200
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:08+09:00"
+  },
+  "6872981813": {
+   "file": "prod_6872981813.jpg",
+   "name": "신일 대풍량 가정용 업소용 사무실 프리미엄 PTC 온풍기 + 리모컨, SEH-BZ3000PT, 혼합색상",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/image_audit/prod/74b97657-a67c-43f0-8194-e19875112c00_fixing_v2.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6872981813",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:09+09:00"
+  },
+  "7754487390": {
+   "file": "prod_7754487390.jpg",
+   "name": "따스온 PTC 가정용 사무실 업소용 거실 원룸 전기 스마트 리모컨 온풍기",
+   "source_url": "https://image11.coupangcdn.com/image/vendor_inventory/bdd6/3f1b6ea15b30bffd436f720eb54772fbc9c0c80f39213180aa59afb60a83.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7754487390",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:10+09:00"
+  },
+  "7579354307": {
+   "file": "prod_7579354307.jpg",
+   "name": "BRUNO 좌우회전 카본히터 800W, BCH-2304, 블루",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/f880/1025dd717a7dc9747a8a7d0aa4412a6bf4009030cfa924b355a1454c9ae2.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7579354307",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:11+09:00"
+  },
+  "8442153400": {
+   "file": "prod_8442153400.jpg",
+   "name": "씽크라이프 강력방수 욕실 화장실 온풍기 가정용 벽걸이 전기 히터, 세트A, FH-08",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/1d14/38592755779b5c6c59980f7880fac3c9fb56e4fab2f7062cd8053ef9dfcf.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8442153400",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:11+09:00"
+  },
+  "7721767475": {
+   "file": "prod_7721767475.jpg",
+   "name": "LUNIS 히팅패드 파티션 4면 (+무릎담요) 전기 히터 난로 사무실 발난로 온열기 루니스, 4면 발열 - 라이트 그레이, .",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/image_audit/prod/f5b20cb3-ae4c-47ae-93d4-5ba33aec9904_fixing_v2.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7721767475",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:12+09:00"
+  },
+  "7072250210": {
+   "file": "prod_7072250210.jpg",
+   "name": "리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p",
+   "source_url": "https://static.coupangcdn.com/image/retail/images/332674806142845-c7e5f41b-5cb4-4347-b17c-892fd83bb79f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7072250210",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:13+09:00"
+  },
+  "9209321264": {
+   "file": "prod_9209321264.jpg",
+   "name": "2026 갓힛 발열조끼 겨울 열선 온열 등산 패딩 배터리포함",
+   "source_url": "https://static.coupangcdn.com/image/vendor_inventory/4c76/5ebaf542c3f0b9032dbb648b292152e68e1337c043b22060100263160d1a.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9209321264",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:14+09:00"
+  },
+  "8598745345": {
+   "file": "prod_8598745345.jpg",
+   "name": "NEW 붙이는 발핫팩 발난로 발바닥핫팩 2p",
+   "source_url": "https://img4a.coupangcdn.com/image/vendor_inventory/2d84/48cc4734452cff2b1c54f0e39bb454dbc52fbe8e750a788bc440af680460.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8598745345",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:16+09:00"
+  },
+  "9670451408": {
+   "file": "prod_9670451408.jpg",
+   "name": "코멧 포켓형 손난로 핫팩 100g",
+   "source_url": "https://image4.coupangcdn.com/image/retail/images/119453090079539-087e1c6e-1952-4850-88fe-651d3b6a038c.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9670451408",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:17+09:00"
+  },
+  "341516332": {
+   "file": "prod_341516332.jpg",
+   "name": "핫타임 핫팩 핫 보온대 160g",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/c2b2/f1f4a7923b503ac733aeda09275df7660732c814a4e51d6fbe65e54a80a7.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/341516332",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:17+09:00"
+  },
+  "9775077884": {
+   "file": "prod_9775077884.jpg",
+   "name": "GL 박상병 대용량 포켓형 핫팩 160g",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/150598886618530-4601fb8c-8c54-489f-908f-83caee0f884d.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9775077884",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:18+09:00"
+  },
+  "7650191354": {
+   "file": "prod_7650191354.jpg",
+   "name": "탐사 프리미엄 포켓용 핫팩 양면 디자인 90g, 30개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/1025_amir_coupang_oct_80k/8ca3/9d07c432f707bdbb02b0be9a05a3270269ff3dfd82e2533f6c24fdb4147f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7650191354",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:19+09:00"
+  },
+  "538043": {
+   "file": "prod_538043.jpg",
+   "name": "소낙스 더 뷰 에탄올 워셔액",
+   "source_url": "https://image7.coupangcdn.com/image/retail/images/81427147476358-f9387dd9-435a-4532-a17e-99e996353df1.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/538043",
+   "original_size": [
+    1386,
+    1386
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:20+09:00"
+  },
+  "8486296622": {
+   "file": "prod_8486296622.jpg",
+   "name": "필터포유 싹다 3 in 1 초 발수 코팅 에탄올 워셔액",
+   "source_url": "https://img5c.coupangcdn.com/image/retail/images/332165572503557-0f721271-144f-4c2c-b574-b07373dcc96a.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8486296622",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:21+09:00"
+  },
+  "9278340596": {
+   "file": "prod_9278340596.jpg",
+   "name": "디테일링프로 에탄올 워셔액",
+   "source_url": "https://img2c.coupangcdn.com/image/rs_quotation_api/03axxapf/e7a5baa942d9476aa00a54c8cdc5ea5b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9278340596",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:21+09:00"
+  },
+  "9745204757": {
+   "file": "prod_9745204757.jpg",
+   "name": "nimin 자동차 성에제거제 차량용 뿌리는 성에제거 스프레이 앞유리 김서림방지제 습기 눈제거제",
+   "source_url": "https://image15.coupangcdn.com/image/vendor_inventory/64c5/e7f4da754dcce2a7ef8fb66bc38abd3a4114dc8436331f9bd56e1ab6084c.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9745204757",
+   "original_size": [
+    1254,
+    1254
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:23+09:00"
+  },
+  "8157269016": {
+   "file": "prod_8157269016.jpg",
+   "name": "평창수 무라벨 생수",
+   "source_url": "https://img3a.coupangcdn.com/image/1025_amir_coupang_oct_80k/04d9/35f191a7201f0df9c1d84a022876665c45be3d068006c524dc45eef7633e.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8157269016",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:24+09:00"
+  },
+  "6203736108": {
+   "file": "prod_6203736108.jpg",
+   "name": "가야산천년수 천년수 무라벨 생수, 500ml, 60개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/1025_amir_coupang_oct_80k/040b/b6883b8da21a535448da6d60e9ec09b0d82da5d6ad3cd5f2ea7a76f245e0.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6203736108",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:25+09:00"
+  },
+  "8174374237": {
+   "file": "prod_8174374237.jpg",
+   "name": "백산수 생수 무라벨",
+   "source_url": "https://image10.coupangcdn.com/image/retail/images/680940503730844-f8d6fc83-a616-42bb-aa8f-6f5ca415d121.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8174374237",
+   "original_size": [
+    1437,
+    1437
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:26+09:00"
+  },
+  "8289403326": {
+   "file": "prod_8289403326.jpg",
+   "name": "CRYSTAL 무라벨 생수",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/b607558d-d2ab-4946-93d4-b6a563a14afb4878420037934099623.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8289403326",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:28+09:00"
+  },
+  "8486180796": {
+   "file": "prod_8486180796.jpg",
+   "name": "숨 베이직 점보롤 2겹 300M 대용량 공공장소 휴게소 업소용 빌딩관리 화장지 휴지 두루마리, 1개, 16롤",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/bc96/97a73ea3f4addedffc95e553e1be5a61490910b19c902f847ea1c2b6ed2f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8486180796",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:28+09:00"
+  },
+  "9428251682": {
+   "file": "prod_9428251682.jpg",
+   "name": "브릭홈 프리미엄 3겹 무표백 대나무 화장지",
+   "source_url": "https://img1a.coupangcdn.com/image/retail/images/2026/09/29/12/9/35c068e0-30e8-4c3c-9658-bbab02047fa4.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9428251682",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:29+09:00"
+  },
+  "328677319": {
+   "file": "prod_328677319.jpg",
+   "name": "쿠팡 베이직 천연펄프 3겹 롤 화장지",
+   "source_url": "https://image12.coupangcdn.com/image/1025_amir_coupang_oct_80k/5139/2dff6ed9d1afe3e6d63c286ad0187bc8bd1f99bbbecd07b70e1131da7753.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/328677319",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:30+09:00"
+  },
+  "8156855844": {
+   "file": "prod_8156855844.jpg",
+   "name": "크리넥스 4겹 천연펄프 울트라클린 고급롤화장지",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/7353963470973-6b9e0e2b-4f02-42ce-8898-63f42a38186b.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8156855844",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:30+09:00"
+  },
+  "8554249988": {
+   "file": "prod_8554249988.jpg",
+   "name": "인블리스 쉰내제거 파워 세탁세제 20L 대용량 말통, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/db4d/c47edcd2f169999ba0b884ed4354ff3edc2125ebfc582a2c30d8366f1a87.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8554249988",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:31+09:00"
+  },
+  "9700797458": {
+   "file": "prod_9700797458.jpg",
+   "name": "맘스럽 워싱소다 버킷 5kg 탄산소다 100% 프리미엄 세탁세제 1등급품질 초강력 세탁보조제 100% 탈취인증 찌든때 박살 전문세탁소용, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/5df8/d376372343ce332e0174ba8b5a69d2df5165e4fe77504c677d76106e7b36.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9700797458",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:32+09:00"
+  },
+  "8527004003": {
+   "file": "prod_8527004003.jpg",
+   "name": "피지 모락셀라 냄새제거 세탁세제 코튼향",
+   "source_url": "https://image1.coupangcdn.com/image/retail/images/2026/04/06/16/1/1b23d043-ce1e-46e9-b7af-f803a16c6132.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8527004003",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:32+09:00"
+  },
+  "8687771994": {
+   "file": "prod_8687771994.jpg",
+   "name": "허글리 8IN1 딥 클린 초고농축 캡슐 세탁세제 코튼캔디 향",
+   "source_url": "https://img5a.coupangcdn.com/image/vendor_inventory/8510/5e1707958f1f47428c08acae84c9999c567455ffb11d7020f8887705d223.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8687771994",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:33+09:00"
+  },
+  "9219436965": {
+   "file": "prod_9219436965.jpg",
+   "name": "피지 모락셀라 실내건조 냄새제거 세탁세제 화이트머스크향 본품",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/04/07/11/0/7fb0e825-fcba-4725-b9e1-56d1ae6cb2d2.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9219436965",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:34+09:00"
+  },
+  "9246007075": {
+   "file": "prod_9246007075.jpg",
+   "name": "모카씨엔티 모카 카페마일드 커피믹스, 12g, 330개입, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/03/09/17/4/678cb380-d336-4435-b7c5-861201475c51.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9246007075",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:35+09:00"
+  },
+  "8245789579": {
+   "file": "prod_8245789579.jpg",
+   "name": "카누 마일드 미니 원두커피믹스",
+   "source_url": "https://image7.coupangcdn.com/image/vendor_inventory/6c61/27e80ff70db7825a2f389d80797dae7903f80b0e974df526c6ca2965bb3b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8245789579",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:35+09:00"
+  },
+  "6262029593": {
+   "file": "prod_6262029593.jpg",
+   "name": "스타벅스 미디엄 로스트 아메리카노 원두커피믹스",
+   "source_url": "https://image10.coupangcdn.com/image/1025_amir_coupang_oct_80k/42a5/329f18046272cfaf0c18d676f3942665043814bccbd794a95db90a43f4a3.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6262029593",
+   "original_size": [
+    3000,
+    3000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:36+09:00"
+  },
+  "8548534914": {
+   "file": "prod_8548534914.jpg",
+   "name": "G7 퓨어블랙 원두커피믹스",
+   "source_url": "https://image11.coupangcdn.com/image/vendor_inventory/3ea0/ff2ccddf9849355d1a8172ed9c56c6dbe60dab8d3fd19af9c48c115b9e82.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8548534914",
+   "original_size": [
+    2000,
+    2000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:37+09:00"
+  },
+  "9796574257": {
+   "file": "prod_9796574257.jpg",
+   "name": "WYJ 다기능 독일 가정용 전동 분쇄기 대용량 홈 믹서 커피/약재/견과류/곡물/조미료 분쇄기, SFJ-924 남색",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/f527/759b282e4361321928275a1c9c5ada4b3c9d7f5adbba8f0daa373adc8606.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9796574257",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:37+09:00"
+  },
+  "9066566956": {
+   "file": "prod_9066566956.jpg",
+   "name": "Seonsi 크리스피 4 in 1 포터블 글라스 쿠킹 시스템 에어프라이어 세트 4L+1.5L, 그레이, AF531T",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/e958/04576c808a20cd76e2b3fa2002dda7cf925f375109d57392e56ff73fc763.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9066566956",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:40+09:00"
+  },
+  "8288132879": {
+   "file": "prod_8288132879.jpg",
+   "name": "마이디어 그래핀 가열 대용량 에어프라이어 오븐 40L, MTO38EZMA-ACFBWH, 아이보리",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/518819768842413-00c1b993-f6a5-43e8-b4c0-c725ea714aa0.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8288132879",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:41+09:00"
+  },
+  "9470477103": {
+   "file": "prod_9470477103.jpg",
+   "name": "풀무원건강생활 스팀쿡 프라임 에어프라이어 15L, 소이코튼, AV15F11VV",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/531782297110477-0f0f5e65-ed93-4fea-9ffb-6e214f1b5657.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9470477103",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:42+09:00"
+  },
+  "1608824291": {
+   "file": "prod_1608824291.jpg",
+   "name": "gomgom 곰곰 에어프라이어 통등심 돈까스 (냉동), 450g, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/417645591214192-128de9e9-51af-4bf7-baf8-01f419eb206d.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/1608824291",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:43+09:00"
+  },
+  "8950961405": {
+   "file": "prod_8950961405.jpg",
+   "name": "최신형 에어프라이어 유리 글라스 대용량 저소음 5.5L",
+   "source_url": "https://img3a.coupangcdn.com/image/vendor_inventory/8ae7/da9cbcbfd43ef290ab08d06fc17267a32ca38e5681cfc457a8804761ad62.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8950961405",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:44+09:00"
+  },
+  "8072638913": {
+   "file": "prod_8072638913.jpg",
+   "name": "쿠첸 전자레인지 다이얼식 20L, CMW-N201W",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/1056825121335562-2ade2a11-2759-4844-87be-9a7107cf41a7.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8072638913",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:45+09:00"
+  },
+  "6784715012": {
+   "file": "prod_6784715012.jpg",
+   "name": "쿠쿠 전자레인지 다이얼식 20L",
+   "source_url": "https://image7.coupangcdn.com/image/retail/images/1739905866850695-52c0e620-29f6-47c8-9f08-66f8f62b67e7.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6784715012",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:45+09:00"
+  },
+  "6511908960": {
+   "file": "prod_6511908960.jpg",
+   "name": "마이디어 컨벤셔널 오븐 35L 자가설치, PT3540(LA)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/1025_amir_coupang_oct_80k/677a/13e2bb7a02934df34d38b2cfbda406c7f9befb761164be76e6ea3b5e2b2a.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6511908960",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:46+09:00"
+  },
+  "9055625565": {
+   "file": "prod_9055625565.jpg",
+   "name": "나비엔매직 다이얼식 전자레인지 20L 블랙, MWR-1311MT",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/09/11/14/9/351f546f-9050-4e3c-82e0-7289a01937cb.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9055625565",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:47+09:00"
+  },
+  "9407624321": {
+   "file": "prod_9407624321.jpg",
+   "name": "엔유씨 직화 생선 오븐 오트베이지, NOF-700K",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/07/22/16/5/48760fb4-44bc-4af2-adef-ac609550bc63.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9407624321",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:47+09:00"
+  },
+  "8399687924": {
+   "file": "prod_8399687924.jpg",
+   "name": "마이디어 카운터탑 앱연동 자동문열림 6인용 식기세척기, 화이트, MDWTT0608(W)-KR, 방문설치",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/81aa/7c2dd8b9cc4154332480003b536910cffede26f4e264b2252e8f40177eb3.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8399687924",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:49+09:00"
+  },
+  "8653318883": {
+   "file": "prod_8653318883.jpg",
+   "name": "마이디어 식기세척기 12인용, 실버, MDWEF1235G(S)E-KR, 방문설치",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/839321908292262-ba904980-b8b4-45cd-8e6e-de92dd60dde1.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8653318883",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:49+09:00"
+  },
+  "8744624788": {
+   "file": "prod_8744624788.jpg",
+   "name": "마이디어 창문형 UV 식기세척기 3인용, 화이트, MDWMT0305W-AH-KR, 고객직접설치",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/110565125626589-e7338327-2ad9-447b-9e23-859916e58d63.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8744624788",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:50+09:00"
+  },
+  "8844314186": {
+   "file": "prod_8844314186.jpg",
+   "name": "쿠쿠 4중 입체 세척 더슬림 식기세척기 6인용",
+   "source_url": "https://ads-partners.coupang.com/image1/D3PkVAy87jH0QhunD_f2F7JsghaSaf-5Xvw9-pBJSW7lpqoQnYBpykjbMXVl1AsemfvpEUAEWtdf9I3n-1wu00M3shvKeuhLRU1GxdpxcbIpUBj5IpjpnR5c3smsVblplE_tk4G_QMoavCsv2esobhNk1yj0XVKp_7BlLFJ84D2GvHe3UW1_JiQSPYtwwNZuLqc9COe7I-eR0R4StVnKsg-XWi7rsZTlCl8t89o5N7DvNL0Nsb5MWYtYn0m3Ex-RErcDCmeE7dquJ7QbucH7yxPoPBR3UyZYWrNScop5UFhynMTGzw==",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-8844314186",
+   "original_size": [
+    1147,
+    1147
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:52+09:00"
+  },
+  "7102076684": {
+   "file": "prod_7102076684.jpg",
+   "name": "캐리어 클라윈드 슬림형 냉장고 46L, 실버메탈, CRF-TD046SSA",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/982749849326283-731ae67e-9ecc-4a31-b4d8-5029d0f52104.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7102076684",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:53+09:00"
+  },
+  "8502247575": {
+   "file": "prod_8502247575.jpg",
+   "name": "마이디어 479L 4도어 냉장고 방문설치, MDRF648FGF46",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/08/20/13/1/29689865-5d71-438d-b743-13caf7b36541.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8502247575",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:53+09:00"
+  },
+  "8488687831": {
+   "file": "prod_8488687831.jpg",
+   "name": "쿠쿠 133L 스탠드형 김치냉장고 방문설치, 실버, CKR-ANLD1410MS",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/101e/34101cf592d74cff421442dab30b3c9e0dd856728fe4d322e4691a934695.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8488687831",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:54+09:00"
+  },
+  "6676333214": {
+   "file": "prod_6676333214.jpg",
+   "name": "캐리어 클라윈드 피트인 양문형 냉장고 535L 방문설치, KRNS535SPI1",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2022/07/29/18/3/0155b7cf-ed98-4df0-8a4c-fc5d27e2d425.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6676333214",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:56+09:00"
+  },
+  "6538307136": {
+   "file": "prod_6538307136.jpg",
+   "name": "마이디어 통돌이 세탁기 7kg 방문설치, MAS07W70/WK-KR, 화이트 + 블랙",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/09/04/10/7/0a32f7c7-919f-4458-90fb-53fafa5b1f5b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6538307136",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:56+09:00"
+  },
+  "32728205": {
+   "file": "prod_32728205.jpg",
+   "name": "리큅 8단 식품건조기, LD-918BH",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/285643717532139-467b41f7-38dc-48e8-92f4-412439c3c7d3.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/32728205",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:57+09:00"
+  },
+  "1524052": {
+   "file": "prod_1524052.jpg",
+   "name": "오투케어 거치용 칫솔 건조기, BS-7000S, 민트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/1025_amir_coupang_oct_80k/102b/a04e9f05f6b46a7339fcc306e2f4691d95fdd75af42750b5a56d05016989.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/1524052",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:58+09:00"
+  },
+  "1693264510": {
+   "file": "prod_1693264510.jpg",
+   "name": "유토렉스 국내제조 세라믹 히팅 건조기 가정용 면도기 거치 칫솔 살균기, UTC-5400B, 블랙",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/968d/dcac78498ddf4e8f3aeea5818c7fe03664d08d27f4a9ec541bdda48a492c.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/1693264510",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:17:59+09:00"
+  },
+  "5672672393": {
+   "file": "prod_5672672393.jpg",
+   "name": "로랜텍 아이패드 호환 스타일러스 스마트 터치펜 RRT-412",
+   "source_url": "https://image12.coupangcdn.com/image/vendor_inventory/image_audit/stage/manual/1aff1453e1ac0c5fd991e9727625c071d159ff1fdc2505af8663bd9bde8a_1779091718185.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/5672672393",
+   "original_size": [
+    500,
+    500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:00+09:00"
+  },
+  "9296698233": {
+   "file": "prod_9296698233.jpg",
+   "name": "구스페리 갤럭시탭 전용 스마트폰 터치 S펜, 블랙, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/01/09/16/0/d84ea069-70c8-4505-b9dd-7f751165a960.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9296698233",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:00+09:00"
+  },
+  "6593415452": {
+   "file": "prod_6593415452.jpg",
+   "name": "지파워 25W 초고속충전기 PD 3.0 PPS 아이폰 아이패드 고속 충전기 C TO 8 케이블 포함, 화이트, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/13506779319618-7765b484-6c2a-4a19-a22b-1dd5319cdd23.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6593415452",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:03+09:00"
+  },
+  "8974562515": {
+   "file": "prod_8974562515.jpg",
+   "name": "빅미 Bigme빅미 B6 전자책 리더 6인치 전자잉크 전자책 36단계 전면 조명 4+64GB 안드로이드 14 OS 내장 구글 플레이 전자책 리더 태블릿, white, 1개, Bigme B6",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/c9be/46ad0853f99676e20e729f5d92c9eafc546366064b4cc8707e9d041e9892.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8974562515",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:05+09:00"
+  },
+  "9640634289": {
+   "file": "prod_9640634289.jpg",
+   "name": "삼성전자 갤럭시워치9",
+   "source_url": "https://img4c.coupangcdn.com/image/retail/images/1437918528738631-462c7a82-917d-44de-bb2d-ef339ea7acd5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9640634289",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:06+09:00"
+  },
+  "9682088346": {
+   "file": "prod_9682088346.jpg",
+   "name": "샤오미 Xiaomi 레드미 스마트워치 6 액티브",
+   "source_url": "https://image12.coupangcdn.com/image/retail/images/2026/08/05/15/6/5292a293-8ca7-4c85-81fa-6e67746e8da2.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9682088346",
+   "original_size": [
+    1395,
+    1395
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:06+09:00"
+  },
+  "8316012959": {
+   "file": "prod_8316012959.jpg",
+   "name": "DAICOO 다이코 통화가능 GPS 블루투스 스마트워치 42mm R8",
+   "source_url": "https://image14.coupangcdn.com/image/vendor_inventory/be1c/6f5098c59e6113fa31d859d0307cb23aebe64d76a8e5ff2617511b7549ce.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8316012959",
+   "original_size": [
+    1500,
+    1500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:08+09:00"
+  },
+  "9766941654": {
+   "file": "prod_9766941654.jpg",
+   "name": "플리노 GO10 키즈워치폰 위치추적 어린이 LTE 스마트워치",
+   "source_url": "https://ads-partners.coupang.com/image1/9KWOY_vCHtn8TXPX9IBOZ4kR574vZOWEL6jWS1X6A6xwy_PdqEBrCxCf6TcWdLKxX13lvx_eRHaP-HNjOHD_FGwTkbbg1GJwTN2k8lgPzG6oJNDxOjlkNHH1o9_vDhvXX6Lb3fDDlDTFNiHtEvrhyCVn5YQijmh-KK9Q9RfeRpNWLrIQzgvKwvZ4vGUBd1o0Cgsjlnk-ufHBZVTdTwfXNZxlpnEa5jvF2fvmuf34CwVCDafd1IGlNbhQFCf4Xb5g_ENSGNx7oU-1zjRcr1JviZJxgyqbc0QS5By3beiLQmqGj-zQdTHrLR_oOfRFMgaQ53Q_QJwB78aAHcjDTEB6ZEwG1LbT_Xt6gvDb5NCaShLoSYAXEU0g1eU5D6Y8Dn2AW70aYn-Mc6K19jomBxx0tOYtlMp2XYayLvPq8d8zFUPKZY6z4Yo5_ycHLJ0zEhFIIw29SNbsRqcMRg-EnrI5DxdfYstF028_nUFLS7X_afJp1V01IShv41gzat3BTc1coU1TMt1XYX0-lTsi19pEkm2DsM6JUYPRnGsvBHSUqw==",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-9766941654",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:10+09:00"
+  },
+  "9479645198": {
+   "file": "prod_9479645198.jpg",
+   "name": "아이쉘 QI2.2 맥세이프 차량용 무선 충전 거치대 퀀텀에어 25W 쿨링 냉각 초고속 충전기, QUANTUMAIR-A30, 블랙",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/44f6/b17c13d8be8a6102bf97693af420dcec59db6f7862c56a715ef8391470ce.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9479645198",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:12+09:00"
+  },
+  "8106270209": {
+   "file": "prod_8106270209.jpg",
+   "name": "Apple 애플펜슬 프로",
+   "source_url": "https://img1c.coupangcdn.com/image/vendor_inventory/7a65/fa897b1f927e6742d8a68adcab59725aa439f07836f2be9dc113ca5ab332.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8106270209",
+   "original_size": [
+    3000,
+    3000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:12+09:00"
+  },
+  "9558401647": {
+   "file": "prod_9558401647.jpg",
+   "name": "퍼플래빗 3in1 무선 충전 맥세이프 충전기 스피커 픽셀",
+   "source_url": "https://ads-partners.coupang.com/image1/A512yQ1LK9FjYmTgA2jL_pxe9T47-LPXuAmoTwcVVnqZw9bwDLQ6ETK-oR9dPrcVxi4_4F0Su30BH_bxrU34ualzz0ZxIJ9Hd4PiWODe37ED-qUFSvnGcQZCU157dr0AxAoEGQL6WJCGb_Dl_-a6ytlgUNOzrFgP6aMxGRyKI9ovlvMn308AW-veFWwgt0ZnxDKKfYPyD80sRGKKNX-vMeij6D7wPTgT6YdMsQv0Z3CkMM961A51y2odCnB06KCAQZWPtNDU8xnNTm0jiKksIgr5hb5tCZi1AKu_2ODj0Lyh44BAjAhbgih5scJObVeQuBNQYh16qcS8tBSCdADwLlGzxsh1iqKg2SjSfALapYwtD2lxujqaAQHtVI1QxxTOJY_-UBQvFUtVWgLOcyHr48BRwh8bOfuULA9xTuwX5w9FS2U-FZ_cfrkL3QjPAiMhY2lwD8ZHYhlSLy1ZUHhzD3QB7YgE3GaWMGxg0kb_R71EOyhns1_INfPoXL9dXoZIuAZSnK3eHIVeJxRMTv-p0owhew-OyeJa-TRD4K2Cm37jv4Y=",
+   "source": "4uprice.com 상품 페이지 og:image (coupangcdn.com / ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-9558401647",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:15+09:00"
+  },
+  "8285566229": {
+   "file": "prod_8285566229.jpg",
+   "name": "슈피겐 아이패드 애플펜슬 호환 터치 스타일러스 펜 DA12 APP07858, 화이트, 1개",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/271372393642798-ba2fe30e-bad8-44ee-823d-40d31e3c0417.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8285566229",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:16+09:00"
+  },
+  "8686571087": {
+   "file": "prod_8686571087.jpg",
+   "name": "한성컴퓨터 FHD IPS 144Hz 게이밍 모니터, 68.6cm, TFG27F14P2(무결점)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/15536079976383-ab5bed60-15b6-4899-a41e-d1cb6c6146a3.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8686571087",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:17+09:00"
+  },
+  "9574454680": {
+   "file": "prod_9574454680.jpg",
+   "name": "피씨오브플레이어 컴퓨터 게이밍 조립컴퓨터 올인원 풀세트 모니터포함 고사양PC 오버워치 피파, 풀세트 02번, GRAPHIC, 8GB, 256GB, WIN11 Home",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/4727/4b18c5529ca1a6eaca44e6df0b3912fc6ffabda5d76e3b1c7f043fe10c2f.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9574454680",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:20+09:00"
+  },
+  "9230637109": {
+   "file": "prod_9230637109.jpg",
+   "name": "레노버 QHD 100Hz IPS 피봇지원 무결점 모니터, 68.5cm, L27q-4A",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/12/08/13/1/af4e76cf-1d37-4140-ab48-6a701aa428cf.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9230637109",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:21+09:00"
+  },
+  "8956916578": {
+   "file": "prod_8956916578.jpg",
+   "name": "레노버 FHD 리전 24-10 240Hz 피봇지원 무결점 게이밍 모니터, 60.45cm, Legion 24-10 68C4GAC4KR",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/08/21/11/4/00391813-e157-48da-996e-11e4f4ebb049.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8956916578",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:22+09:00"
+  },
+  "8816536214": {
+   "file": "prod_8816536214.jpg",
+   "name": "앤커 랩탑 파워뱅크 25000mAh 165W 보조배터리 고속충전 대용량 노트북 C타입 케이블 일체형, 실버, A1695",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/2290/efa7cd3f98a9e054a5a0a4d9545fdb1841bfe97789bf0fe3fe64deabf729.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8816536214",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:23+09:00"
+  },
+  "8409335192": {
+   "file": "prod_8409335192.jpg",
+   "name": "라노 llano V12 터보팬 RGB 라이트닝 노트북 쿨링 받침대, 1개, 화이트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/3442/ab2da8ee3ad3a8202e12d40672e63c03e34d8d384a8d5cf20f13709b61ed.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8409335192",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:23+09:00"
+  },
+  "9689594299": {
+   "file": "prod_9689594299.jpg",
+   "name": "캐치티니핑 티니핑 노트북",
+   "source_url": "https://image8.coupangcdn.com/image/retail/images/2026/08/03/11/8/3a5d87c9-bb51-4075-95bc-d36d0fa5b688.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9689594299",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:24+09:00"
+  },
+  "9152056213": {
+   "file": "prod_9152056213.jpg",
+   "name": "스위스톤 대용량 노트북 백팩 확장형 ST4D18",
+   "source_url": "https://img1a.coupangcdn.com/image/vendor_inventory/f9d2/378f9dad174e4081fafa4728d7eefb94b63959157d9ac4d84bc5d95b168b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9152056213",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T11:18:25+09:00"
+  }
+ },
+ "updated_at": "2026-12-20T11:18:26+09:00",
+ "count": 155
+}
