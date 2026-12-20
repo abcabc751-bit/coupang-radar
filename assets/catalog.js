@@ -168,7 +168,7 @@
     coupang: ['coupang.com'],
     naver: ['naver.me', 'naver.com'],
     ali: ['aliexpress.com'],
-    toss: ['toss.im'],
+    toss: ['toss.im', 'toss.shopping'],
     ohou: ['ozip.me', 'ohou.se'],
     klook: ['klook.com']
   };
@@ -205,7 +205,7 @@
     image: 'assets_aliexpress/prod_' + row.product_id + '.jpg'
   }]));
 
-  function product(row, platform, id) {
+  function product(row, platform, id, now) {
     const cp = platform === 'coupang';
     const nv = platform === 'naver';
     const isAli = platform === 'ali';
@@ -213,11 +213,16 @@
     const name = (isAli && row.title_ko) || row.title || row.name || fallback?.name;
     if (typeof name !== 'string' || !name.trim()) return null;
     const suspect = suspectPrice(row);
-    const stale = stalePrice(row);
+    const expiresAt = Date.parse(row.deal_ends_at) || null;
+    const expired = expiresAt !== null && expiresAt <= now;
+    const stale = expired || stalePrice(row);
+    // Toss prices are third-party observations. Don't infer savings or records.
+    const estimate = platform === 'toss';
+    const compare = !suspect && !expired && !estimate;
     const listed = cp ? row.price_now : row.price ?? (isAli ? row.price_now : null);
     const original = cp ? row.price_ref : row.list_price ?? (isAli ? row.price_orig_krw : null);
-    const price = positive(row.price_krw ?? listed);
-    const reference = suspect ? null : positive(row.original_price_krw ?? original);
+    const price = expired ? null : positive(row.price_krw ?? listed);
+    const reference = compare ? positive(row.original_price_krw ?? original) : null;
     const count = row.review_count ?? row.reviews;
     const reviews = Number.isInteger(count) && count >= 0 ? count : null;
     const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url
@@ -226,22 +231,29 @@
     const image = photo(row.image) || photo(row.image_url) || fallback?.image || null;
     const [category, ...parts] = String(row.category || fallback?.category || '').split('>');
     const subcategory = row.subcategory || parts.join(' · ') || fallback?.subcategory || '';
-    const lowest = suspect ? null : positive(row.lowest_price_krw);
+    const lowest = compare ? positive(row.lowest_price_krw) : null;
+    const source = estimate && ['rankingbox.kr','dealbago.com','jirum-alarm.com'].includes(row.price_source)
+      ? row.price_source : '';
+    let priceNote = row.priceNote || row.price_note || fallback?.priceNote || '';
+    if (estimate) priceNote = '외부 가격 추적 서비스의 참고가입니다. 최종 가격은 토스 앱에서 확인하세요.';
+    if (stale) priceNote = '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.';
+    if (expired) priceNote = '특가가 종료됐습니다. 현재 가격은 판매처에서 확인하세요.';
     const item = {
       id, platform, name, image, url,
       alias: nv && row.no ? 'nv' + row.no : fallback?.alias || '',
-      price, reference, previous: suspect ? null : positive(row.price_prev),
+      price, reference, previous: compare ? positive(row.price_prev) : null,
+      estimate, source, expiresAt, expired,
       discount: discountRate(price, reference, row.discount_pct),
       lowest,
-      recordLow: !suspect && row.is_record_low === true && price !== null && (!lowest || price === lowest),
-      drop: !suspect && !stale && row.badge_type === 'drop' && row.last_change?.delta_krw < 0 ? -row.last_change.delta_krw : null,
+      recordLow: compare && row.is_record_low === true && price !== null && (!lowest || price === lowest),
+      drop: compare && !stale && row.badge_type === 'drop' && row.last_change?.delta_krw < 0 ? -row.last_change.delta_krw : null,
       suspect, stale, rating: positive(row.rating), reviews,
       reviewsCapped: cp && reviews === 9999,
       category, subcategory, brand: row.brand || '',
       description: fallback?.description || describe({name, unit_text: row.unit_text}, id),
       shipping: row.shipping || '', unit: row.unit_text || '',
-      priceNote: row.priceNote || row.price_note || (stale ? '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.' : fallback?.priceNote || ''),
-      checkedAt: row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
+      priceNote,
+      checkedAt: (estimate && row.price_as_of) || row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
     };
     item.hotDeal = row.is_hot_deal === true && Boolean(canFeature(item));
     return item;
@@ -257,14 +269,30 @@
       const platform = platformKey(entry.source_platform || entry.platform);
       if (!platform || platform === p.platform) ids.add(p.id);
     }
-    for (const p of products.values()) if (p.hotDeal) ids.add(p.id);
+    // Keep curated IDs first, then alternate stores in their published order.
+    const shelves = new Map();
+    for (const p of products.values()) {
+      if (!p.hotDeal || ids.has(p.id)) continue;
+      if (!shelves.has(p.platform)) shelves.set(p.platform, []);
+      shelves.get(p.platform).push(p.id);
+    }
+    const slots = Math.max(0, ...Array.from(shelves.values(), shelf => shelf.length));
+    for (let i = 0; i < slots; i++) {
+      for (const shelf of shelves.values()) if (i < shelf.length) ids.add(shelf[i]);
+    }
     return [...ids];
   }
 
-  window.loadCatalog = async function loadCatalog() {
-    const response = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!response.ok) throw new Error('상품 목록을 불러오지 못했습니다.');
-    const feed = await response.json();
+  // Re-evaluate time-limited offers even when the next feed request is offline.
+  let cachedFeed;
+  window.loadCatalog = async function loadCatalog({cached = false} = {}) {
+    let feed = cachedFeed;
+    if (!cached || !feed) {
+      const response = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) throw new Error('상품 목록을 불러오지 못했습니다.');
+      feed = await response.json();
+    }
+    const now = Date.now();
     const products = new Map();
     let hasFeed = false;
     for (const section of Object.keys(hosts)) {
@@ -279,7 +307,7 @@
         const owner = snapshots.has(id) ? 'ali' : Object.hasOwn(shortsLinks, id) ? 'coupang'
           : id === '10408470157' ? 'naver' : products.get(id)?.platform;
         if (owner && owner !== platform) continue;
-        const item = product(row, platform, id);
+        const item = product(row, platform, id, now);
         if (item) {
           products.set(id, item);
           hasFeed = true;
@@ -287,11 +315,12 @@
       }
       if (section === 'ali') {
         for (const [id, row] of snapshots) {
-          if (!products.has(id)) products.set(id, product(row, section, id));
+          if (!products.has(id)) products.set(id, product(row, section, id, now));
         }
       }
     }
     if (!hasFeed) throw new Error('상품 목록이 비어 있습니다.');
+    cachedFeed = feed;
     return {
       updatedAt: feed.updated_at,
       items: [...products.values()],

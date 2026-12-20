@@ -388,7 +388,7 @@
       if (/(^|\.)coupang\.com$/.test(h)) return 'coupang';
       if (/(^|\.)aliexpress\.com$/.test(h)) return 'ali';
       if (/(^|\.)naver\.(me|com)$/.test(h)) return 'naver';
-      if (/(^|\.)toss\.im$/.test(h)) return 'toss';
+      if (/(^|\.)toss\.(im|shopping)$/.test(h)) return 'toss';
       if (/(^|\.)(ohou\.se|ozip\.me)$/.test(h)) return 'ohou';
       if (/(^|\.)klook\.com$/.test(h)) return 'klook';
       var p = a.getAttribute && a.getAttribute('data-cr-platform');

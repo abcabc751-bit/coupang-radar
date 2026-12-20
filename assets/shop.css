@@ -127,6 +127,21 @@ h2{font-size:32px;font-weight:790;line-height:1.24;letter-spacing:-.048em}
 .pick-grid .product-title{margin-top:5px;font-size:20px;font-weight:670}
 .pick-grid .cost{font-size:24px}
 .condition{font-size:12px;display:block;margin-top:4px;color:var(--dim)}
+.cost .estimate{font:650 13px/1.45 var(--font);color:#566579;letter-spacing:-.02em}
+.card-notice,#flash-notice{display:block;font-size:12px;line-height:1.45;letter-spacing:-.02em;color:#667180;margin-top:7px}
+#categories .tabs{margin-bottom:16px}
+#shop-tabs{position:relative;display:flex;align-items:center;gap:8px;overflow:auto;scrollbar-width:none;margin-bottom:24px}
+#shop-tabs::-webkit-scrollbar{display:none}
+#shop-tabs button{flex:none;min-height:38px;padding:6px 15px;gap:6px;border-radius:24px;font-weight:650;font-size:15px;background:var(--paper)}
+#shop-tabs span{font:600 13px var(--num);letter-spacing:-.025em;color:var(--dim)}
+#shop-tabs button:is(:hover,[aria-pressed=true]){background:#eaf3ff;color:#0757d3}
+#shop-tabs button:is(:hover,[aria-pressed=true]) span{color:inherit}
+@media(max-width:680px){
+  #categories .tabs{margin-bottom:12px}
+  #shop-tabs{gap:4px;margin-bottom:18px}
+  #shop-tabs button{font-size:clamp(13px,3.55vw,14px);min-height:36px;gap:4px;padding:5px clamp(6px,calc(6vw - 16px),11px)}
+  #shop-tabs span{font-size:12px}
+}
 .condition.welcome{display:table;background:#fff4db;color:#80510c;padding:2px 7px;border-radius:6px;margin-top:6px;font-weight:650}
 #ali-filters{display:flex;flex-wrap:wrap;gap:7px;margin:-4px 0 22px}
 #ali-filters button{background:var(--paper);color:#4e5765;padding:7px 14px;border-radius:20px;font-size:14px;font-weight:620}
@@ -418,7 +433,8 @@ dialog #toast{position:absolute;bottom:105px}
 }
 
 /* Published partner offers. Collapse completely when the feed is empty. */
-#flash-deals{display:flex;align-items:center;gap:26px;padding-block:18px;border-bottom:1px solid var(--line)}
+#flash-deals{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-block:16px;border-bottom:1px solid var(--line)}
+#flash-notice{flex:0 0 100%;margin-top:2px;display:flex;gap:0 18px;flex-wrap:wrap}
 .flash-header{flex:none;display:flex;align-items:center;gap:16px}
 #flash-title{font-size:18px;color:var(--primary);display:flex;align-items:center;gap:4px}
 #flash-title svg{width:18px}

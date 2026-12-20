@@ -82,9 +82,12 @@
     const rate = discount ? `<b>${discount}%</b>` : '';
     const amount = p.price ? number(p.price) + '<small>원</small>' : '가격 확인';
     const ref = discount && withRef ? `<del aria-label="참고가 ${won(p.reference)}">${won(p.reference)}</del>` : '';
-    return `<span class="cost">${rate}<span>${amount}</span>${ref}</span>`;
+    const hint = p.estimate && p.price ? '<span class="estimate">참고가</span>' : '';
+    return `<span class="cost">${hint}${rate}<span>${amount}</span>${ref}</span>`;
   }
   function condition(p) {
+    if (p.expired) return '<span class="condition">특가 종료 · 판매처에서 확인</span>';
+    if (p.estimate && !p.suspect && !p.stale) return '';
     if (p.platform === 'ali' && !p.suspect && !p.stale) {
       if (/신규\s*회원/.test(p.priceNote)) {
         const cap = /1인(?:당)?\s*(?:최대\s*)?1개/.test(p.priceNote) ? ' · 1인 1개' : '';
@@ -96,6 +99,10 @@
     }
     const text = p.suspect ? '판매처 가격 확인 필요' : p.stale ? '이전 확인가' : p.priceNote;
     return text ? `<span class="condition">${esc(text)}</span>` : '';
+  }
+  const partnerNotice = platform => $('.disclosure [data-notice="' + platform + '"]').textContent;
+  function cardNotice(p) {
+    return ['toss','ohou'].includes(p.platform) ? '<span class="card-notice">' + esc(partnerNotice(p.platform)) + '</span>' : '';
   }
   function rating(p) {
     if (!p.rating) return '';
@@ -127,7 +134,7 @@
         </span>
         ${pick ? `<span class="card-info">${storeName[p.platform]} ${rating(p)}</span>` : ''}
         <span class="product-title">${esc(title(p))}</span>
-        ${cost(p, type !== 'short')}${condition(p)}
+        ${cost(p, type !== 'short')}${condition(p)}${cardNotice(p)}
       </button>${type !== 'short' ? heart(p) : ''}
     </article>`;
   }
@@ -197,6 +204,9 @@
   function renderFlash(ids) {
     const offers = ids.map(resolve).filter(p => safe(p) && p.url);
     $('#flash-deals').hidden = !offers.length;
+    const notices = ['toss','ohou'].filter(key => offers.some(p => p.platform === key));
+    $('#flash-notice').hidden = !notices.length;
+    $('#flash-notice').innerHTML = notices.map(key => '<span>' + esc(partnerNotice(key)) + '</span>').join('');
     flashList.innerHTML = offers.map((p,i) => `<button data-item="${esc(p.id)}" aria-haspopup="dialog">
       <span class="thumb">${image(p, i < 3)}</span>
       <span class="offer-copy"><span class="offer-title">${storeName[p.platform]} · ${esc(title(p))}</span>
@@ -209,7 +219,11 @@
   function renderAisles() {
     const visible = Object.keys(groups).filter(name => !['토스','오늘의집','클룩'].includes(name) || all.some(groups[name]));
     if (!visible.includes(group)) group = '전체';
-    $('#categories').innerHTML = visible.map(name => `<button data-filter="${name}">${name}</button>`).join('');
+    const stores = ['쿠팡','네이버 특가','토스','오늘의집','해외직구','클룩'].filter(name => visible.includes(name));
+    const shopLabels = {'네이버 특가':'네이버', '해외직구':'알리'};
+    $('#category-tabs').innerHTML = visible.filter(name => !stores.includes(name))
+      .map(name => `<button data-filter="${name}">${name}</button>`).join('');
+    $('#shop-tabs').innerHTML = stores.map(name => `<button data-filter="${name}">${shopLabels[name] || name}<span>${number(all.filter(groups[name]).length)}</span></button>`).join('');
     $('#inventory').textContent = number(all.length);
     $('#aisles').innerHTML = Object.keys(groups).slice(0, shortcuts.length).map((name, i) => {
       const count = all.filter(groups[name]).length;
@@ -307,11 +321,21 @@
     limit = pageSize;
     renderProducts();
     const el = $('#categories [aria-pressed=true]');
-    $('#categories').scrollLeft = el.offsetLeft - 12;
+    if (el && (el.offsetLeft < el.parentElement.scrollLeft ||
+        el.offsetLeft + el.offsetWidth > el.parentElement.scrollLeft + el.parentElement.clientWidth)) {
+      el.parentElement.scrollLeft = el.offsetLeft - 12;
+    }
   }
   $('#categories').onclick = e => {
     const btn = e.target.closest('[data-filter]');
-    if (btn) filter(btn.dataset.filter);
+    if (btn) {
+      filter(btn.dataset.filter);
+      const links = {'토스':'toss', '오늘의집':'ohou', '해외직구':'aliexpress', '네이버 특가':'naver'};
+      const route = links[group];
+      if (route || Object.values(links).includes(location.hash.slice(1))) {
+        history.replaceState(history.state, '', '#' + (route || 'catalog'));
+      }
+    }
   };
 
   // Retain the wishlist data format and target prices of returning visitors.
@@ -365,15 +389,16 @@
   function targetForm(p) {
     const goal = Number(saved.get(p.id)?.target_price);
     const reached = goal > 0 && safe(p) && p.price <= goal;
+    const message = p.estimate ? '참고가 기준 도달' : '목표가 도달';
     return `<form class="target" data-goal="${esc(p.id)}">
-      <label>${reached ? '<b>목표가 도달</b>' : '목표가'} <input type="number" step="1" min="1" max="999999999" inputmode="numeric" value="${goal || ''}" placeholder="희망 가격">원</label>
+      <label>${reached ? '<b>' + message + '</b>' : '목표가'} <input type="number" step="1" min="1" max="999999999" inputmode="numeric" value="${goal || ''}" placeholder="희망 가격">원</label>
       <button type="submit">저장</button></form>`;
   }
   function result(p, watch) {
     return `<article class="result">
       <button class="product" data-item="${esc(p.id)}">
         <span class="thumb">${image(p)}</span>
-        <span><span class="product-title">${esc(title(p))}</span>${cost(p, false)}${condition(p)}</span>
+        <span><span class="product-title">${esc(title(p))}</span>${cost(p, false)}${condition(p)}${cardNotice(p)}</span>
       </button>${heart(p)}${watch ? targetForm(p) : ''}
     </article>`;
   }
@@ -439,9 +464,11 @@
       ['최근 하락액', p.drop ? won(p.drop) : ''],
       ['직전 확인가', p.previous && p.price !== p.previous ? won(p.previous) : ''],
       ['기록 최저가', p.lowest && !p.stale ? won(p.lowest) : ''],
-      ['단위 가격', p.unit], ['배송', p.shipping], ['가격 확인', date]
+      ['단위 가격', p.unit], ['배송', p.shipping], ['참고가 출처', p.source],
+      [p.estimate ? '참고가 기준일' : '가격 확인', date],
+      ['특가 종료', p.expiresAt && !p.expired ? time(p.expiresAt) + ' KST' : '']
     ].filter(([, value]) => value);
-    const notice = $('.disclosure [data-notice="' + p.platform + '"]').textContent;
+    const notice = partnerNotice(p.platform);
     const warning = p.suspect ? '가격 변동이 커서 판매처에서 최종 가격을 확인해야 합니다.' : p.priceNote;
     const purchase = p.url ? `<a class="primary" target="_blank" rel="noopener sponsored nofollow" data-cr-click="1" data-cr-platform="${p.platform}" href="${esc(p.url)}">${store}에서 보기 ${icon('external')}</a>` : '';
     document.body.append($('#toast'));
@@ -532,13 +559,16 @@
   // Old section URLs are still in use in guides and shared bookmarks.
   function sectionLink() {
     const hash = location.hash.slice(1);
-    const categories = {naver:'네이버 특가', essentials:'생필품', aliexpress:'해외직구', 'catalog/highticket':'디지털·가전',
+    const categories = {toss:'토스', ohou:'오늘의집', naver:'네이버 특가', essentials:'생필품', aliexpress:'해외직구', 'catalog/highticket':'디지털·가전',
       'high-ticket':'디지털·가전', 'catalog/niche':'육아·반려', 'all':'전체', 'compare':'전체', 'expanded':'전체'};
     Object.assign(categories, {naverDeals:'네이버 특가', 'catalog/naver':'네이버 특가', 'catalog/pet':'육아·반려',
       'catalog/baby':'육아·반려','catalog/health':'뷰티·건강','catalog/kitchen':'주방·리빙',
       'catalog/winter':'생필품','catalog/pool':'전체','catalog/all':'전체',niche:'육아·반려',recent:'가격 하락'});
     const old = {top:'home',why:'guide',v5Preview:'picks',v5GuideTrust:'guide',top10:'picks',today:'picks',guides:'guide',v5Shorts:'shorts'};
-    if (Object.hasOwn(categories, hash)) filter(categories[hash]);
+    if (Object.hasOwn(categories, hash)) {
+      const target = categories[hash];
+      filter($('[data-filter="' + target + '"]') ? target : '전체');
+    }
     const id = Object.hasOwn(categories,hash) ? 'catalog' : Object.hasOwn(old,hash) ? old[hash] : hash;
     if (id && !currentItem()) document.getElementById(id)?.scrollIntoView({behavior:'instant'});
   }
@@ -559,13 +589,20 @@
     }
   }
   window.addEventListener('scroll', highlight, {passive:true});
-  async function refresh() {
-    if (fetching) return;
-    fetching = true;
+  let expiryTimer;
+  async function refresh(cached = false) {
+    if (fetching && !cached) return;
+    if (!cached) fetching = true;
     try {
-      const {updatedAt, items, flashIds = []} = await window.loadCatalog();
+      const {updatedAt, items, flashIds = []} = await window.loadCatalog({cached});
       const revision = JSON.stringify([updatedAt, items, flashIds]);
-      $('#loading-error').hidden = true;
+      if (!cached) $('#loading-error').hidden = true;
+      clearTimeout(expiryTimer);
+      const ends = items.filter(p => p.expiresAt && !p.expired).map(p => p.expiresAt);
+      if (ends.length) {
+        const delay = Math.min(...ends) - Date.now();
+        expiryTimer = setTimeout(() => refresh(true), Math.max(0, Math.min(delay, 2147483647)));
+      }
       if (revision === updated) return;
       const first = !all.length;
       index = new Map();
@@ -605,9 +642,9 @@
     } catch (err) {
       $('#loading-error').hidden = false;
       console.warn(err);
-    } finally { fetching = false; }
+    } finally { if (!cached) fetching = false; }
   }
-  $('#retry').onclick = refresh;
+  $('#retry').onclick = () => refresh();
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, 300000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
