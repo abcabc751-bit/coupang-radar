@@ -1,0 +1,952 @@
+{
+ "version": 1,
+ "note": "고단가 카탈로그 실제 쿠팡 상품 이미지 출처 기록",
+ "images": {
+  "9360875400": {
+   "file": "prod_9360875400.jpg",
+   "name": "로보락 S10 MaxV Ultra 로봇청소기",
+   "source_url": "https://image5.coupangcdn.com/image/retail/images/2150997121245559-00372454-b46a-41ba-ab44-6adc7a29d4c2.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9360875400",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:48+09:00"
+  },
+  "9579257540": {
+   "file": "prod_9579257540.jpg",
+   "name": "에브리봇 쓰리스핀 PRO 물걸레 로봇청소기, 화이트, TS800",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/06/01/14/5/b72c4bf8-e891-4024-b7bc-869e2b8d3102.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9579257540",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:48+09:00"
+  },
+  "9777038477": {
+   "file": "prod_9777038477.jpg",
+   "name": "일렉트로룩스 울트라 슬림 800 로봇청소기, 쉘 화이트, EFR82224",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/10/14/16/4/73d804ee-77c7-4bec-9ac2-cedafe2852d5.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9777038477",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:49+09:00"
+  },
+  "9047643870": {
+   "file": "prod_9047643870.jpg",
+   "name": "홈리아 자동먼지비움 무선청소기 더스트제로 타워, 화이트, H9",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/1866232942273639-7c6ac1c5-aad0-4c45-8c35-11b70aedd440.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9047643870",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:50+09:00"
+  },
+  "9393294118": {
+   "file": "prod_9393294118.jpg",
+   "name": "일렉트로룩스 500 라이트 무선청소기, 데님블루, EFP52212DB",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/02/23/11/4/209828c6-3c94-416a-8fb0-b362db2493e9.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9393294118",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:50+09:00"
+  },
+  "9736415571": {
+   "file": "prod_9736415571.jpg",
+   "name": "티네코 물걸레청소기 Tineco Floor One S7 FOLD 접이식 청소기 가벼운 무선청소기 180도 평면청소, 화이트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/f012/06d74d70c4fc659ae76e9713f449c1bb88356265d2137620f508bc143e96.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9736415571",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:53+09:00"
+  },
+  "2305830613": {
+   "file": "prod_2305830613.jpg",
+   "name": "쿠쿠 W8300 공기청정기 96.8㎡",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/3805/e3f354c4380040f44de9638ab15bdd199d45209987b3784ec62b96177bab.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/2305830613",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:54+09:00"
+  },
+  "7390432447": {
+   "file": "prod_7390432447.jpg",
+   "name": "다이슨 빅 + 콰이엇 공기청정기 BP04, 블루 + 골드",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/09/08/16/8/50881fd9-0014-4c6e-ae0e-49057901b434.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7390432447",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:55+09:00"
+  },
+  "8596007270": {
+   "file": "prod_8596007270.jpg",
+   "name": "세스코 트루살균 공기청정기 판테온 73.5㎡ 방문설치, EADS531, 포레스트그린",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/02/12/15/2/2d6862d0-8097-4abb-94ff-86715d0d8464.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8596007270",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:55+09:00"
+  },
+  "8855558837": {
+   "file": "prod_8855558837.jpg",
+   "name": "위닉스 뽀송 제습기 18L, DN4H180-NYK",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/1025_amir_coupang_oct_80k/a1f2/b020305744af16668581495de45557cacd4cecab3520e050103af7162494.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8855558837",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:56+09:00"
+  },
+  "7955709515": {
+   "file": "prod_7955709515.jpg",
+   "name": "TCL 대용량 스마트 제습기 15L DETL 15E",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/59713017443629-b252d386-34a6-4583-965e-08483fa3d14f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7955709515",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:57+09:00"
+  },
+  "8481268931": {
+   "file": "prod_8481268931.jpg",
+   "name": "케어팟 저온 가열식 가습기, X50V, 혼합색상",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8481268931",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:58+09:00"
+  },
+  "7675611263": {
+   "file": "prod_7675611263.jpg",
+   "name": "르젠 퓨어미스트 가열식 가습기, LZHD-H590, 화이트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/rs_quotation_api/bcylxqlj/baf2bc7c85054af19702c6c30a362c14.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7675611263",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:59+09:00"
+  },
+  "8128775786": {
+   "file": "prod_8128775786.jpg",
+   "name": "필립스 전자동 에스프레소 커피머신 3300 시리즈, EP3326/93, 혼합색상",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/406116890195485-c5aa3141-ba20-4a12-b836-f8e15eed386f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8128775786",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:39:59+09:00"
+  },
+  "7305768602": {
+   "file": "prod_7305768602.jpg",
+   "name": "드롱기 마그니피카 에보 전자동 커피머신, KRECAM290.31.SB, 혼합색상",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/52242040658357-99bf5cc9-78ec-4ec9-9def-a84efd729167.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7305768602",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:00+09:00"
+  },
+  "8969254784": {
+   "file": "prod_8969254784.jpg",
+   "name": "필립스 2200 시리즈 전자동 밀크 스팀봉 에스프레소 커피머신, EP2225/09, 글로시 블랙",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/544295556561283-54a33cd2-88b2-404c-8808-abad7d6a3744.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8969254784",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:02+09:00"
+  },
+  "9566612948": {
+   "file": "prod_9566612948.jpg",
+   "name": "미닉스 더 플렌더 mini 건조분쇄 음식물처리기 가정용, 그레이지, MNFD-300G",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/05/25/9/3/562d213c-4bf9-4cdb-ba26-f81146ae6021.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9566612948",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:02+09:00"
+  },
+  "9156454963": {
+   "file": "prod_9156454963.jpg",
+   "name": "미닉스 더플렌더 Max 건조분쇄 음식물처리기 가정용, MNFD-200G, 그레이지",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/10/29/18/1/938da6ce-cc2c-47e8-9134-e1a0fdafcae2.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9156454963",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:03+09:00"
+  },
+  "8653204114": {
+   "file": "prod_8653204114.jpg",
+   "name": "마이디어 자동문열림 식기세척기 6인용, 화이트, MDWMT0601W-AE-KR, 방문설치",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/352318513920045-8bc54b59-092d-44fc-952a-fc5274f45b59.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8653204114",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:03+09:00"
+  },
+  "8657850118": {
+   "file": "prod_8657850118.jpg",
+   "name": "마이디어 자동문열림 UV 램프 식기세척기 6인용, 화이트, MDWMT0601W-WINE-KR, 방문설치",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/296658579145731-86f505ba-a0cd-4272-bba7-54c900e2701c.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8657850118",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:04+09:00"
+  },
+  "9699043423": {
+   "file": "prod_9699043423.jpg",
+   "name": "델 WFHD 에일리언웨어 Tandem 5K OLED 165Hz 330Hz 0.03ms 게이밍 모니터, 98.7cm, AW3926QW",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/08/19/11/3/ba8b3190-b018-47f2-9dba-610faeaf0290.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9699043423",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:05+09:00"
+  },
+  "9616657279": {
+   "file": "prod_9616657279.jpg",
+   "name": "한성컴퓨터 QHD 144hz 게이밍 모니터 화이트, 80cm, TFG32Q14FMW(무결점)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/1337738006787667-5f9d3d48-5a20-40ac-94c4-caef03610927.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9616657279",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:05+09:00"
+  },
+  "8561123819": {
+   "file": "prod_8561123819.jpg",
+   "name": "벤큐 4k UHD 프리미엄 무결점 모니터, 69cm, EW2790U",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/01/20/14/7/2d21c2b2-7291-4422-92d2-3fab52a7a6c6.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8561123819",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:07+09:00"
+  },
+  "9500301336": {
+   "file": "prod_9500301336.jpg",
+   "name": "HP QHD IPS 280Hz 게이밍 모니터, 68cm, OMEN 27QS G2",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/04/17/9/8/8a3eddae-f0fd-4237-bb63-475b5f11a4e4.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9500301336",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:07+09:00"
+  },
+  "9494333483": {
+   "file": "prod_9494333483.jpg",
+   "name": "HP 2026 노트북 15.6 라이젠 7 AMD Radeon, 네추럴실버, 15-fc0751AU, 256GB, 8GB, WIN11 Home",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/657958002267331-931a650d-0b6f-4e28-8755-e31a2fe589a0.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9494333483",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:09+09:00"
+  },
+  "9296070401": {
+   "file": "prod_9296070401.jpg",
+   "name": "HP 2026 노트북 15 라이젠5 라이젠 7000 시리즈, Natural silver, 512GB, 16GB, Free DOS, 15-fc1061AU",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/606061339776251-7c55c8ad-50ce-43e9-b592-140b1e64387e.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9296070401",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:09+09:00"
+  },
+  "9649364050": {
+   "file": "prod_9649364050.jpg",
+   "name": "삼성 갤럭시북5 인텔 울트라5 15.6인치 사무용 학생용 업무용 인강용 가성비 노트북",
+   "source_url": "https://ads-partners.coupang.com/image1/l8jzlZLwoHeU3O0Dl_GeP15oWq1nRmfIvZRVMI80zumJdTtA1imxJRuOYK9xCN9iTw05tLwmtE5kU8Wm-yr4IjdlCWhFG7ENF848_roN3KwCcnE6IEk9plCtkOAZ-isNeMGHGDCHs9jn2HAxAqIxk1c_DX7reoCs7oa6UInZljqdtxSO4F-AKQ9z65T46rXiR7LIEzwA9-6z16s_xh-vAZZ9BqSQ-9G-zzWbC2NDktvfQts99PQmT3Fxdq8qJGvyll_IFv4Ur3eRBjSrCdJVckt8iYzYoxfT-t4hZZCTabDMtOwc-Nw8jD-c941AqglnfvgMmXeK",
+   "source": "4uprice.kr product page og:image (ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-9649364050",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:10+09:00"
+  },
+  "9868951030": {
+   "file": "prod_9868951030.jpg",
+   "name": "레노버 샤오신 프로 13 태블릿 PC 13인치 8GB TB376FC 중국 버전, 그레이, 128GB, Wi-Fi",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/1d9e/556fc12cb30f2d58b06f94c736cba7139773f5be971c4f1023d6e3429c2c.jpeg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9868951030",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:11+09:00"
+  },
+  "8468251026": {
+   "file": "prod_8468251026.jpg",
+   "name": "아이뮤즈 포유디지탈 27.9cm 뮤패드 K11 LTE 안드로이드 태블릿PC 8GB, 실버, 128GB, Wi-Fi+Cellular",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/4b7e/f45875d9ebcc81ecbfad87d673c4979d24eebc5859f5ddc32bf9b2cfcfba.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8468251026",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:12+09:00"
+  },
+  "9432223109": {
+   "file": "prod_9432223109.jpg",
+   "name": "삼성전자 갤럭시 버즈4 프로 블루투스 이어폰 유럽 버젼",
+   "source_url": "https://img1c.coupangcdn.com/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9432223109",
+   "original_size": [
+    1200,
+    1200
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:13+09:00"
+  },
+  "9024163013": {
+   "file": "prod_9024163013.jpg",
+   "name": "Apple 2025 에어팟 프로 3 USB-C 블루투스 이어폰",
+   "source_url": "https://image15.coupangcdn.com/image/retail/images/13880464300917-2f4f4e1b-9bb7-4b73-ba97-0ea444b9e2d9.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9024163013",
+   "original_size": [
+    4000,
+    4000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:14+09:00"
+  },
+  "7776776856": {
+   "file": "prod_7776776856.jpg",
+   "name": "젠하이저 모멘텀4 노이즈캔슬링 블루투스 헤드폰 M4AEBT 블랙 액티브노이즈캔슬링(ANC) 60시간",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/6285710474734-3822bd68-fd11-4bb0-936f-f1763fdf9181.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7776776856",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:16+09:00"
+  },
+  "8542629824": {
+   "file": "prod_8542629824.jpg",
+   "name": "젠하이저 오픈형 레퍼런스 오디오필 유선 헤드폰, 혼합색상, HD 600",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/592600798107144-b1b13ee5-140a-411c-81e5-7bcb35befc89.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8542629824",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:17+09:00"
+  },
+  "7903005608": {
+   "file": "prod_7903005608.jpg",
+   "name": "와이드뷰 HD 화이트에디션 스마트 TV + 삼탠바이미 V1 이동식 거치대 세트, 81cm, GTWV320HD11(TV)EKWBYME38(스탠드), 이동형 스탠드, 고객직접설치",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/942508388369419-2d0fe652-07cc-469c-93f7-b7b3f0942832.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7903005608",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:17+09:00"
+  },
+  "9698150074": {
+   "file": "prod_9698150074.jpg",
+   "name": "위드라이프 50인치 IPS 4K UHD TV 대기업패널장착 고화질 프리미엄티비, WN501UHD4K, 고객직접설치, 스탠드형, 127cm(50인치)",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/aeb2/03de9cef1ac476c720095fec8ed83999a8f838a3d70c4edfedcd7180a6ae.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9698150074",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:18+09:00"
+  },
+  "9745213764": {
+   "file": "prod_9745213764.jpg",
+   "name": "스카이뷰 127cm(50인치) 4K UHD 스마트 TV 에너지 1등급 구글 안드로이드 티비, 고객직접설치, 스탠드형, SK50UHD",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/ece8/eef58851a38845bc8292bcd3fdcc44a06c216b2e41a7ac065ee73e119893.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9745213764",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:19+09:00"
+  },
+  "9533893713": {
+   "file": "prod_9533893713.jpg",
+   "name": "케이엠에스파트너 제우스 빔프로젝터 FHD 가정용 사무용, ZEUS L2000",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/05/07/15/9/9c1f5912-b49f-4a08-ab2b-95f0883f8d70.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9533893713",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:19+09:00"
+  },
+  "9454415215": {
+   "file": "prod_9454415215.jpg",
+   "name": "엑스지미 XGIMI MoGo 4 고화질 스마트 미니 휴대용 가정용 빔프로젝터 미니빔프로젝터, MoGo 4 단품 + 파워베이스 스탠드",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/image_audit/stage/manual/1f2d0a4a7c22b9ad9e8f2bf350401feb49a373e9c1efa13ae7ab7d8ad83b_1796119090575.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9454415215",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:20+09:00"
+  },
+  "8847516888": {
+   "file": "prod_8847516888.jpg",
+   "name": "삼성전자 갤럭시워치 8 스마트워치 SM-L320N",
+   "source_url": "https://image5.coupangcdn.com/image/retail/images/168922450298891-157c393a-b5b0-4902-a5c9-3e50cb612ed6.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8847516888",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:20+09:00"
+  },
+  "9616110980": {
+   "file": "prod_9616110980.jpg",
+   "name": "샤오미 Xiaomi 레드미 스마트워치 6, 옵시디언 블랙, 52.58mm, GPS + 블루투스",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2026/06/23/11/5/c0342796-cfaa-4566-85a4-463250384fff.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9616110980",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:21+09:00"
+  },
+  "7926011701": {
+   "file": "prod_7926011701.jpg",
+   "name": "삼성전자 사운드바 고객직접설치",
+   "source_url": "https://ads-partners.coupang.com/image1/IhuqmEXb82jr8qYTIt6_NjhtsQ0ATUlPObscYGnCuwhHdqjzHU_yp00Vb14tlteeQKjRYPR1EClWoQ7JdJJNFBjhjEZiOwEjDv5Axxlz37cRdm7V_FwvHsBG85t--qmgC4NJu0U1QdLLaO0eiIXPKZdXwtnMBBl1mzHthraIwKRJ2RjuNwWdQzoROpHzIeSMGGOXmVF2KAA0YJ0JoG73ROON7zrp-cigHL8dEoYdMbEGTY84jsa7F9wI2Az1B1GDhI2n6Jp9v1G7-PS0JSvERWe4Ev23eTZCL9kDMXdxVxICUBNA",
+   "source": "4uprice.kr product page og:image (ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-7926011701",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:22+09:00"
+  },
+  "8906801190": {
+   "file": "prod_8906801190.jpg",
+   "name": "더함 돌비 애트모스 업파이어링 사운드바 + 스피커 세트 5.1.2ch 360W, SW360-231R, 단일 색상",
+   "source_url": "https://ads-partners.coupang.com/image1/tfRIBBYcQ9T5Wd-PtUGKMjgf8LO6RQrczrOnQxjT1qraf2rDL6eBOhJZHydOG3cb_HEwYlo1cCskdz8EafisF2HeHwxYDXBb5dM81e-F02Of17iO6ef4FFUK0S7YmnGWIhLxxeMtra-ILHg_5TWECLaw-FJfViZMSR0fuRlGJvCl1fWxd_YKN1RpUdnPZiwGnDxYdkJZgLWXTgTaeuokPCHu2dIIo4hKh9_bjnONqbyQDeGNJtDoZCBOhV-aohiyXgt5hbmBQCqL5l64SUCBy_y765fhxyZh",
+   "source": "4uprice.kr product page og:image (ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-8906801190",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:23+09:00"
+  },
+  "7284800109": {
+   "file": "prod_7284800109.jpg",
+   "name": "TCL 일반형 207L 2도어 냉장고 방문설치, F210TMW",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/19353967420413-9f365227-62b2-4a72-ac79-104186fd7026.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7284800109",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:24+09:00"
+  },
+  "9050908482": {
+   "file": "prod_9050908482.jpg",
+   "name": "미닉스 더 시프트 슬림형 미니 39L 뚜껑형 김치냉장고, 그레이지, MNKR-100G",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2025/09/09/17/8/22fcf1eb-ab05-447c-b49e-aabf37967348.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9050908482",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:25+09:00"
+  },
+  "7970315172": {
+   "file": "prod_7970315172.jpg",
+   "name": "브람스 올인 안마의자 방문설치, BRAMS-K7G777BA, 베이지계열",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/a2c0/c3a52374041bd8a206d3ebee194b20bf7ec3fcabbff4cc2fd000aa4bfd4f.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7970315172",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:26+09:00"
+  },
+  "6124336400": {
+   "file": "prod_6124336400.jpg",
+   "name": "휴테크 컴마 안마의자 방문설치, HT-N06B, 브라운",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/rs_quotation_api/xpdihwd1/80ac6ae71a364c0288ddec1e254c504e.png",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/6124336400",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:27+09:00"
+  },
+  "7670460702": {
+   "file": "prod_7670460702.jpg",
+   "name": "닥터라이프 공기압 의료기기 종아리 다리 허벅지 발 혈액순환 마사지기 안마기, V7MAX, 실버",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/446796430309944-5141d37b-4416-4949-a6fb-7a96c44b2180.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7670460702",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:28+09:00"
+  },
+  "9593506329": {
+   "file": "prod_9593506329.jpg",
+   "name": "챔피온 안마기 안마매트 플렉소 마사지매트 전신 마사지기 7003F, 화이트+블루, CE-7003F",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/b94b/84507e73afdb82a7c15265f97ab2b2eab4dc6f86b7e2b0553bff7fe6ce5a.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9593506329",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:29+09:00"
+  },
+  "5157828035": {
+   "file": "prod_5157828035.jpg",
+   "name": "몽제 딥슬립 매트리스",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/422048634984447-a2449ff9-54bd-41f4-a45a-c5f242223434.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/5157828035",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:30+09:00"
+  },
+  "9360716217": {
+   "file": "prod_9360716217.jpg",
+   "name": "스칸디아 헤리온 하이스프링 베이직 독립스프링 매트리스 방문설치, 30cm, 미디엄하드",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/rs_quotation_api/gwv6k3dn/d5620f21b2734bbeb3c1b43befbfb5e2.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9360716217",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:30+09:00"
+  },
+  "6741124171": {
+   "file": "prod_6741124171.jpg",
+   "name": "까르마 클린 메모리폼 55밀도 토퍼, 그레이, 5cm",
+   "source_url": "https://ads-partners.coupang.com/image1/2bsJ0CYL64W7Rrue2ekohYGWy9XYc0c__kCI-lVh7MRIBVDiWvmin7J_SA9o9FmLHQTuymAEDxla-C2ngZDh0EGg6LqvCP4Rz3McLjzpbHxz4auTAewFft07tOIT41CjYOF4nURxxuvt1fwnAivMdk2kIpXRGbgHZJV1fpaKsWYjAHYR-O6EJ_gJMfu8p-_F-rE5b_6fJyn5iUmw8SpFxpPXnBYU7ayFegkyy0c-pyqVtIkFTq8JIMkb5dadk-fZKIjIL7eCW50IbLVdDfGxcNk=",
+   "source": "4uprice.kr product page og:image (ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-6741124171",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:32+09:00"
+  },
+  "8104707639": {
+   "file": "prod_8104707639.jpg",
+   "name": "HOMEY NEST 사무용의자 인체공학 요추보호 조절식 팔걸이 노블레스 메쉬 게이밍 컴퓨터의자 HN-OC1006",
+   "source_url": "https://image11.coupangcdn.com/image/vendor_inventory/bb28/3d2c8c85a6c594af31fd4a6ef215ad3da07bfe62c309deef4991f61dcd66.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8104707639",
+   "original_size": [
+    800,
+    800
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:32+09:00"
+  },
+  "8950538494": {
+   "file": "prod_8950538494.jpg",
+   "name": "레퓰리 게이밍 의자 컴퓨터 의자 리클라이너 침대형 중역의자 고급가죽 사무용 PC방용 인체공학적 쿠션 의자, 화이트",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/abf8/aaa71b3d0fb0c45f86e6be26d5be58b173853b49d5579f4ad4587169942b.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8950538494",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:33+09:00"
+  },
+  "9411406387": {
+   "file": "prod_9411406387.jpg",
+   "name": "듀오백 T-ZERO 메쉬 사무용 컴퓨터 책상 의자, 블랙",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/680093182715456-a006b969-97de-41ca-9647-f3f93dd9c998.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9411406387",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:33+09:00"
+  },
+  "7830801526": {
+   "file": "prod_7830801526.jpg",
+   "name": "시디즈 T50 HF 사무용의자 방문설치, 딥그린",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2024/01/12/18/3/bdb87c78-21ad-4c25-b579-da41f2e48974.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/7830801526",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:34+09:00"
+  },
+  "9336499671": {
+   "file": "prod_9336499671.jpg",
+   "name": "탑 랜더 일체형 타프쉘 타프스크린 캠핑 텐트 사계절 방충 쉘터, 카키",
+   "source_url": "https://ads-partners.coupang.com/image1/jjn1JDoUTXJpXG1XjpsukC0zZIe6GQP7_khECDI316EaJVjQUxZXz8pAMkMU_zJ392EGhKKwnbM0isY0jXHrrd2XSWZKkTJED2Od7oxtQ9EG_vDYVrzAnR25HhiDgd_Uj3dQuS-fUu3466cmodMZxZJg1lHRqY16lWr937r0qbYmGQ-13NFiIDZwtAo8Rjg6HZisxf7wPhHdMQ2M15_TkJXtGahzDdpBnaAwX3OkP08YuUG2mrMZQML7IDs2whAtAGAP3GOZq5L17efN0rSIDWawft7QWaOfjJ5DCEnFNOux76CEXoKXsX70",
+   "source": "4uprice.kr product page og:image (ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-9336499671",
+   "original_size": [
+    1500,
+    1500
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:35+09:00"
+  },
+  "9071616508": {
+   "file": "prod_9071616508.jpg",
+   "name": "4-8인용 인플레이터블 캠핑 텐트 - 퀵설치 에어텐트, 4계절 방수 휴대용 아웃도어 텐트 (스토브 잭 포함), 메쉬 창문 & 도어, 초대형 캐노피 리빙룸 설계로 캠핑 및 야외 활동, 그린",
+   "source_url": "https://ads-partners.coupang.com/image1/qi9_ATfIbuMb8d09qqBgAGf967g4PIrl_yuGR4OnzaViPUtO5Xw1Z8oa-fvvfvsQ3uhl0yQIIPXJML_hTICZ0lqCIw4WwjULkYzkHp6KDWHa0-cCpGSWA9iNaJleimX3Rlpb7tI1B7zZYSkCdh1leYMzAxYWmpCGixXWayRslbq_MphAzM4NQWil4yZKLZDBjUDaDCQH_Rnv7jQGZnA87v47ju0Wxqx3TfqN2snNwMXcSK9u9EcJ87YXdQnrgnTyVDC23CIyInQo-Ga7vToPsDwqaJzLZ8PvLUCIOwcgaDyhjZh4oo4kS58=",
+   "source": "4uprice.kr product page og:image (ads-partners.coupang.com)",
+   "source_page": "https://4uprice.com/products/p-9071616508",
+   "original_size": [
+    1600,
+    1600
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:36+09:00"
+  },
+  "9246902602": {
+   "file": "prod_9246902602.jpg",
+   "name": "앤커 프라임 파워뱅크 26250mAh 300W 보조배터리 고속충전 대용량 노트북 기내용 여행용 맥북 갤럭시탭 PPS, 블랙, A110A",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/vendor_inventory/7554/8d389825a5b0fbb3f7c0f3858bbb0acd9934b0675281979605b488c340c9.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/9246902602",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:37+09:00"
+  },
+  "8206593604": {
+   "file": "prod_8206593604.jpg",
+   "name": "루트웨이 파워뱅크 360W, PB360W, 블랙",
+   "source_url": "https://thumbnail.coupangcdn.com/thumbnails/remote/1000x1000ex/image/retail/images/2024/07/04/10/6/b196bfa7-cb9b-4b9e-a859-345241e99892.jpg",
+   "source": "rankingbox.kr 상품 페이지 og:image (thumbnail*.coupangcdn.com)",
+   "source_page": "https://rankingbox.kr/products/8206593604",
+   "original_size": [
+    1000,
+    1000
+   ],
+   "saved_size": [
+    640,
+    640
+   ],
+   "downloaded_at": "2026-12-20T08:40:37+09:00"
+  }
+ },
+ "updated_at": "2026-12-20T08:40:38+09:00",
+ "count": 59
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 가격 변동 추적 원리와 알뜰 구매 팁 (가전·생필품) | 최저가당</title>
+<meta name="description" content="쿠팡 가격 변동 추적은 어떻게 이뤄지는지, '기록 최저'와 '역대 최저가'가 어떻게 다른지, 할인율 대신 가격 이력을 봐야 하는 이유와 가전·생필품 알뜰 구매 팁을 정리했습니다.">
+<meta name="keywords" content="쿠팡 가격 추적, 쿠팡 가격 변동, 쿠팡 최저가 확인 방법, 쿠팡 알뜰 구매, 가격 이력, 평소 중앙값, 쿠팡 가전 할인">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://abcabc751-bit.github.io/coupang-radar/guides/03_price_tracking_principles.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="쿠팡 가격 변동 추적 원리와 알뜰 구매 팁 (가전·생필품)">
+<meta property="og:description" content="가격 이력·평소 중앙값·기록 최저의 원리와 확인 방법, 구매 전 점검 팁.">
+<meta property="og:url" content="https://abcabc751-bit.github.io/coupang-radar/guides/03_price_tracking_principles.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "쿠팡 가격 변동 추적 원리와 알뜰 구매 팁",
+  "description": "쿠팡 가격 변동 추적의 원리, 기록 최저와 역대 최저가의 차이, 가전·생필품 알뜰 구매 체크리스트.",
+  "url": "https://abcabc751-bit.github.io/coupang-radar/guides/03_price_tracking_principles.html",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {"@type": "Organization", "name": "최저가당", "url": "https://abcabc751-bit.github.io/coupang-radar/"},
+  "publisher": {"@type": "Organization", "name": "최저가당", "url": "https://abcabc751-bit.github.io/coupang-radar/"},
+  "mainEntityOfPage": "https://abcabc751-bit.github.io/coupang-radar/"
+}
+</script>
+<style>
+  body{margin:0;background:#f7f8fa;color:#1a1d23;font-family:Pretendard,'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic',sans-serif;line-height:1.75}
+  main{max-width:860px;margin:0 auto;padding:36px 20px 64px;background:#fff}
+  h1{font-size:1.7rem;line-height:1.35;margin:0 0 8px}
+  h2{font-size:1.25rem;margin:34px 0 10px;padding-top:6px;border-top:1px solid #e6e8ec}
+  h3{font-size:1.05rem;margin:22px 0 6px}
+  .meta{color:#5b6472;font-size:.92rem;margin-bottom:18px}
+  .lead{font-size:1.06rem;background:#f2f6ff;border-left:4px solid #0064FF;padding:12px 16px;margin:16px 0 22px;border-radius:4px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+  th,td{border:1px solid #dfe3e8;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f3f5f8}
+  a{color:#0064FF}
+  .note{background:#fffbe9;border:1px solid #f0dfa0;padding:12px 16px;border-radius:6px;font-size:.94rem}
+  .disclosure{margin-top:36px;padding-top:14px;border-top:2px solid #1a1d23;font-size:.92rem;color:#3a404b}
+  .back{display:inline-block;margin-top:26px;font-weight:600}
+  ul,ol{padding-left:22px}
+  code{background:#f1f3f5;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<article>
+<p class="meta"><a href="https://abcabc751-bit.github.io/coupang-radar/">최저가당</a> · 가이드 ③ · 작성 2026-12-20</p>
+<h1>쿠팡 가격 변동 추적 원리와 알뜰 구매 팁 (가전·생필품)</h1>
+<p class="lead">쿠팡 상품이 '지금 진짜 싼가'를 판단하려면 판매자가 적은 할인율보다 <strong>가격 이력</strong>을 봐야 합니다. 가격 추적의 원리, 기록 최저·역대 최저가·평소 중앙값의 차이, 가전과 생필품을 살 때의 점검 순서를 정리했습니다.</p>
+
+<h2>1. 가격 추적은 어떻게 이뤄지나요?</h2>
+<ol>
+  <li><strong>관측</strong>: 공개 가격 추적 서비스(랭킹박스, 4UPrice 등)가 상품의 판매가를 주기적으로 기록합니다.</li>
+  <li><strong>이력 저장</strong>: 그 기록을 상품별로 모아 가격 이력(관측치)으로 저장합니다.</li>
+  <li><strong>통계 계산</strong>: 현재가 관측치를 제외한 이력에서 <strong>평소 중앙값</strong>(median), <strong>추적 최저·최고가</strong>를 계산합니다.</li>
+  <li><strong>판정</strong>: 현재가가 평소 중앙값보다 20% 이상 낮거나, 추적 기간 내 최저가 수준이면 '기록 최저' 또는 '급락'으로 분류합니다.</li>
+</ol>
+<p>최저가당은 공개 소스의 가격 기록을 사용하며, 쿠팡 상품 페이지를 직접 대량으로 수집하지 않습니다. 그래서 사이트에 표시되는 모든 가격에는 수집 시점이 함께 적혀 있습니다.</p>
+
+<h2>2. 용어 구분: 할인율 · 기록 최저 · 역대 최저가 · 평소 중앙값</h2>
+<table>
+  <thead><tr><th>용어</th><th>뜻</th><th>주의할 점</th></tr></thead>
+  <tbody>
+    <tr><td>할인율</td><td>판매자가 표기한 정가 대비 현재가 할인 비율</td><td>정가 자체가 수시로 바뀔 수 있어 '진짜 싼지'를 보장하지 않음</td></tr>
+    <tr><td>평소 중앙값</td><td>현재가 관측치를 제외한 가격 이력의 가운데 값</td><td>이력이 짧으면(4건 미만) 판정 보류</td></tr>
+    <tr><td>기록 최저</td><td>추적 기간 안에서 가장 낮았던 가격(또는 같은 수준)</td><td>추적 기간 밖의 더 싼 날은 반영되지 않음</td></tr>
+    <tr><td>역대 최저가</td><td>서비스가 기록해 온 전체 기간의 최저가</td><td>서비스마다 기록 시작 시점이 달라 값이 다를 수 있음</td></tr>
+  </tbody>
+</table>
+
+<h2>3. 가격 변동이 심한 이유</h2>
+<ul>
+  <li><strong>골드박스·기획전</strong>: 하루 단위로 특가 상품이 바뀝니다. 2026-12-19 15:57 KST 스냅샷에서는 골드박스 195개 중 가격 비교가능 118개, 기록 최저 44개가 나왔습니다.</li>
+  <li><strong>쿠폰·와우회원가·카드 할인</strong>: 표시 가격과 실결제가가 달라질 수 있습니다. 최저가당의 TOP 10에도 와우회원가가 따로 표시된 상품이 있습니다(예: 필립스 핸드믹서 3000 세트 39,470원 · 와우 31,970원).</li>
+  <li><strong>옵션·구성</strong>: 같은 상품명이라도 용량·수량·세트 구성으로 단가가 달라집니다(예: 세제 1L×2개 vs 3L 리필, 치약 120g·160g, 기저귀 팩 수).</li>
+  <li><strong>재고</strong>: 특가 재고가 소진되면 가격이 돌아갑니다.</li>
+</ul>
+
+<h2>4. 알뜰 구매 체크리스트</h2>
+<ol>
+  <li><strong>수집 시점 확인</strong>: 가격 옆의 기준 시각(예: 2026-12-19 15:57 KST / 2026-12-20 07:56 KST)을 먼저 봅니다.</li>
+  <li><strong>평소 중앙값과 비교</strong>: 현재가가 평소 중앙값보다 얼마나 낮은지 봅니다. 표시된 하락률이 -20% 미만이면 '급락'이 아닙니다.</li>
+  <li><strong>단가 계산</strong>: 총액이 아니라 100g당·1개당·1매당 단가로 비교합니다.</li>
+  <li><strong>와우회원가·쿠폰 확인</strong>: 최종 결제 화면에서 실제 결제 금액을 확인합니다.</li>
+  <li><strong>로켓배송 여부</strong>: 가격 추적 데이터에 표기가 확인된 상품에만 '로켓배송' 배지가 붙습니다.</li>
+  <li><strong>리뷰·평점</strong>: 리뷰 수가 적은 상품은 평점만 믿지 말고 최근 리뷰의 내용을 확인합니다.</li>
+  <li><strong>구매 시점</strong>: 생필품은 평소 중앙값 대비 -20% 이하로 내려온 알림이 왔을 때, 가전은 기록 최저가 구간인지 확인한 뒤 결정합니다.</li>
+</ol>
+
+<h2>5. 사례로 보는 해석</h2>
+<ul>
+  <li><strong>생필품 급락(2026-12-20 07:56 KST)</strong>: 113종 스캔 → 생필품 매칭 38종 → 급락 알림 2건.
+    일회용 페리오 치약칫솔 세트(캐피탈 50개, 50세트) 12,000원 · 평소 중앙값 19,000원 대비 -36.8%(추적 최저 7,800원),
+    레드루트 세탁세제 유아세제 1L×2개 19,890원 · 평소 중앙값 31,250원 대비 -36.4%(추적 최저 16,990원, 로켓배송).</li>
+  <li><strong>골드박스 기록 최저(2026-12-19 15:57 KST)</strong>: AHC 바이탈 골든 콜라겐 5종 세트 32,900원(72%↓), 온메이드 양말 10켤레 9,990원(76%↓), ELLEPARIS 수딩크림 100ml 7,090원(76%↓) 등 TOP 10.</li>
+</ul>
+<p>두 사례 모두 '추적 기간 최저 기록'은 더 낮은 값이었습니다. 즉 지금 가격이 평소보다 크게 낮아도, 추적 기간 내 최저점을 찍은 것은 아닐 수 있습니다.</p>
+
+<h2>6. 자주 묻는 질문</h2>
+<h3>Q. 가격 알림은 어떻게 확인하나요?</h3>
+<p>A. 최저가당 홈의 '생필품 -20% 급락' 섹션과 '오늘의 특가 TOP 10'을 보면 됩니다. 회원가입 없이 무료입니다.</p>
+<h3>Q. 쿠팡 외 다른 사이트 가격도 추적하나요?</h3>
+<p>A. 현재 사이트는 쿠팡 상품만 다루며, 알리익스프레스·테무 등 다른 제휴 링크는 사용하지 않습니다.</p>
+<h3>Q. '최저가'라는 문구를 그대로 믿어도 되나요?</h3>
+<p>A. '기록 최저'는 추적 기록 범위 내 최저가라는 뜻입니다. 결제 전 쿠팡에서 최종 가격·옵션·배송을 확인하고, 쿠폰 적용 후 실결제 금액을 비교해 결정하세요.</p>
+
+<div class="note">
+  <ul>
+    <li>이 문서의 수치는 2026-12-19 15:57 KST(골드박스) · 2026-12-20 07:56 KST(생필품) 기준이며 실제 시점에 따라 달라질 수 있습니다.</li>
+    <li>가격·리뷰·재고는 수집 시점 기준이며, 쿠폰·와우회원가·재고에 따라 변동될 수 있습니다.</li>
+    <li>최저가당은 쿠팡의 공식 서비스가 아닙니다.</li>
+  </ul>
+</div>
+
+<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p><a class="back" href="https://abcabc751-bit.github.io/coupang-radar/">← 최저가당에서 오늘의 전체 목록 보기</a></p>
+</article>
+</main>
+</body>
+</html>
