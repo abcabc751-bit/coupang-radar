@@ -288,8 +288,9 @@
   let cachedFeed, supplement;
   const rawSource = 'https://raw.githubusercontent.com/abcabc751-bit/coupang-radar/';
   const supplementalURL = rawSource + 'catalog-feed/partner-feed.json';
+  const published = ['cheojeogadang.kr','www.cheojeogadang.kr','abcabc751-bit.github.io'].includes(location.hostname);
   async function syncPartners() {
-    if (!['cheojeogadang.kr','www.cheojeogadang.kr','abcabc751-bit.github.io'].includes(location.hostname)) return;
+    if (!published) return;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 2500);
     try {
@@ -347,6 +348,12 @@
     }
     if (live) return live;
     if (cachedFeed) return cachedFeed;
+    // A CDN can still serve an older overlay during a rollout. A first-time
+    // visitor has no in-memory snapshot, so try the publisher's main feed.
+    if (published) {
+      const original = await readFeed(rawSource + 'main/data.json');
+      if (original) return original;
+    }
     throw new Error('상품 목록을 불러오지 못했습니다.');
   }
 

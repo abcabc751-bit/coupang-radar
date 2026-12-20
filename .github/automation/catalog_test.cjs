@@ -20,6 +20,7 @@ const browser = {
   Date: class extends Date { static now() { return now; } },
   fetch: async (url, options) => {
     if (url.startsWith('./data.json?')) return {ok:!primaryDown, json:async()=>primary};
+    if (url.endsWith('/main/data.json')) return {ok:true, json:async()=>primary};
     if (url.endsWith('/data.json')) return {ok:true, json:async()=>({...primary,items:[{product_id:'BACKUP',name:'Saved'}]})};
     if (offline) throw Error('offline');
     return {ok:true, json:async()=>supplement};
@@ -29,6 +30,9 @@ vm.runInNewContext(fs.readFileSync('assets/catalog.js','utf8'), browser);
 async function check() {
   const load = browser.window.loadCatalog;
   const lookup = (catalog) => catalog.items.find(p=>p.id===row.id);
+  primaryDown=true;
+  assert((await load()).items.some(p=>p.id==='BASE'));
+  primaryDown=false;
   assert.equal(lookup(await load()).price,123);
   primary.toss = [];
   assert.equal(lookup(await load()),undefined);
