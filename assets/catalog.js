@@ -208,16 +208,20 @@
   function product(row, platform, id) {
     const cp = platform === 'coupang';
     const nv = platform === 'naver';
-    const fallback = platform === 'ali' ? snapshots.get(id) : null;
-    const name = row.title || row.name || fallback?.name;
+    const isAli = platform === 'ali';
+    const fallback = isAli ? snapshots.get(id) : null;
+    const name = (isAli && row.title_ko) || row.title || row.name || fallback?.name;
     if (typeof name !== 'string' || !name.trim()) return null;
     const suspect = suspectPrice(row);
     const stale = stalePrice(row);
-    const price = positive(row.price_krw ?? (cp ? row.price_now : row.price));
-    const reference = suspect ? null : positive(row.original_price_krw ?? (cp ? row.price_ref : row.list_price));
+    const listed = cp ? row.price_now : row.price ?? (isAli ? row.price_now : null);
+    const original = cp ? row.price_ref : row.list_price ?? (isAli ? row.price_orig_krw : null);
+    const price = positive(row.price_krw ?? listed);
+    const reference = suspect ? null : positive(row.original_price_krw ?? original);
     const count = row.review_count ?? row.reviews;
     const reviews = Number.isInteger(count) && count >= 0 ? count : null;
-    const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url : row.url;
+    const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url
+      : isAli ? row.tracking_link || row.url : row.url;
     const url = secureLink(row.affiliate_url, platform) || secureLink(oldLink, platform) || fallback?.url || null;
     const image = photo(row.image) || photo(row.image_url) || fallback?.image || null;
     const [category, ...parts] = String(row.category || fallback?.category || '').split('>');
@@ -237,18 +241,20 @@
       description: fallback?.description || describe({name, unit_text: row.unit_text}, id),
       shipping: row.shipping || '', unit: row.unit_text || '',
       priceNote: row.priceNote || row.price_note || (stale ? '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.' : fallback?.priceNote || ''),
-      checkedAt: row.updated_at || row.checked_at || row.verified_at || null
+      checkedAt: row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
     };
     item.hotDeal = row.is_hot_deal === true && Boolean(canFeature(item));
     return item;
   }
+
+  const platformKey = key => key === 'aliexpress' ? 'ali' : key;
 
   function featuredIds(entries, products) {
     const ids = new Set();
     for (const entry of Array.isArray(entries) ? entries : []) {
       const p = products.get(productId(entry));
       if (!canFeature(p) || suspectPrice(entry) || stalePrice(entry)) continue;
-      const platform = entry.source_platform || entry.platform;
+      const platform = platformKey(entry.source_platform || entry.platform);
       if (!platform || platform === p.platform) ids.add(p.id);
     }
     for (const p of products.values()) if (p.hotDeal) ids.add(p.id);
@@ -262,11 +268,12 @@
     const products = new Map();
     let hasFeed = false;
     for (const section of Object.keys(hosts)) {
-      const rows = section === 'coupang' ? feed.items : feed[section];
+      const source = section === 'coupang' ? feed.items : feed[section];
+      const rows = section === 'ali' && Array.isArray(source?.items) ? source.items : source;
       for (const row of Array.isArray(rows) ? rows : []) {
         if (!row || typeof row !== 'object') continue;
         const id = productId(row);
-        const platform = row.source_platform || row.platform || section;
+        const platform = platformKey(row.source_platform || row.platform || section);
         if (!id || typeof platform !== 'string' || !Object.hasOwn(hosts, platform)) continue;
         // Preserve the existing ?item= identity across platform collisions.
         const owner = snapshots.has(id) ? 'ali' : Object.hasOwn(shortsLinks, id) ? 'coupang'

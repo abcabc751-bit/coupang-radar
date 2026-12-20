@@ -85,6 +85,15 @@
     return `<span class="cost">${rate}<span>${amount}</span>${ref}</span>`;
   }
   function condition(p) {
+    if (p.platform === 'ali' && !p.suspect && !p.stale) {
+      if (/신규\s*회원/.test(p.priceNote)) {
+        const cap = /1인(?:당)?\s*(?:최대\s*)?1개/.test(p.priceNote) ? ' · 1인 1개' : '';
+        const option = p.priceNote.split(' · ').find(part => part.includes('옵션'));
+        return '<span class="condition welcome">신규 회원가' + cap + '</span>' +
+          (option ? '<span class="condition">' + esc(option) + '</span>' : '');
+      }
+      if (/Ad Center 표시가/i.test(p.priceNote)) return '<span class="condition">혜택 조건은 판매처에서 확인</span>';
+    }
     const text = p.suspect ? '판매처 가격 확인 필요' : p.stale ? '이전 확인가' : p.priceNote;
     return text ? `<span class="condition">${esc(text)}</span>` : '';
   }
@@ -244,8 +253,42 @@
     }, {rootMargin:'0px 0px 550px 0px'});
     end.observe(more);
   }
+  const aliFilters = $('#ali-filters');
+  const aliGroups = [
+    ['디지털·가전', /가전|디지털/], ['주방·생활', /주방|생활|살림/],
+    ['차량용품', /차량|자동차/], ['반려동물', /반려/], ['캠핑·아웃도어', /캠핑|아웃도어/],
+    ['데스크·PC', /데스크|PC/i], ['뷰티·헬스', /뷰티|헬스/]
+  ];
+  let aliGroup = '전체';
+  function filterAli(items) {
+    if (group !== '해외직구') {
+      aliFilters.hidden = true;
+      return items;
+    }
+    const buckets = new Map();
+    for (const p of items) {
+      const label = aliGroups.find(([,pattern]) => pattern.test(p.category))?.[0] || '기타';
+      if (!buckets.has(label)) buckets.set(label, []);
+      buckets.get(label).push(p);
+    }
+    if (!buckets.has(aliGroup)) aliGroup = '전체';
+    const labels = ['전체', ...aliGroups.map(([name]) => name).concat('기타').filter(name => buckets.has(name))];
+    aliFilters.hidden = buckets.size < 2;
+    if (aliFilters.childElementCount !== labels.length || labels.some((name, i) => aliFilters.children[i].textContent !== name)) {
+      aliFilters.innerHTML = labels.map(name => `<button type="button">${name}</button>`).join('');
+    }
+    for (const btn of aliFilters.children) btn.setAttribute('aria-pressed', btn.textContent === aliGroup);
+    return buckets.get(aliGroup) || items;
+  }
+  aliFilters.onclick = e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    aliGroup = btn.textContent;
+    limit = pageSize;
+    renderProducts();
+  };
   function renderProducts() {
-    const list = all.filter(groups[group]);
+    const list = filterAli(all.filter(groups[group]));
     const sort = sorts[$('#sort-by').value];
     if (sort) list.sort(sort);
     results = list;
@@ -260,6 +303,7 @@
   $('#sort-by').onchange = () => { limit = pageSize; renderProducts(); };
   function filter(name) {
     group = name;
+    aliGroup = '전체';
     limit = pageSize;
     renderProducts();
     const el = $('#categories [aria-pressed=true]');
