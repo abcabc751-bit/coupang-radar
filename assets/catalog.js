@@ -286,7 +286,8 @@
 
   // Re-evaluate time-limited offers even when the next feed request is offline.
   let cachedFeed, supplement;
-  const supplementalURL = 'https://raw.githubusercontent.com/abcabc751-bit/coupang-radar/catalog-feed/partner-feed.json';
+  const rawSource = 'https://raw.githubusercontent.com/abcabc751-bit/coupang-radar/';
+  const supplementalURL = rawSource + 'catalog-feed/partner-feed.json';
   async function syncPartners() {
     if (!['cheojeogadang.kr','www.cheojeogadang.kr','abcabc751-bit.github.io'].includes(location.hostname)) return;
     const controller = new AbortController();
@@ -322,16 +323,35 @@
     for (const row of supplement.offers) add(row, false);
   }
 
-  window.loadCatalog = async function loadCatalog({cached = false} = {}) {
-    let feed = cachedFeed;
-    if (!cached || !feed) {
-      const [response] = await Promise.all([
-        fetch('./data.json?t=' + Date.now(), {cache:'no-store'}),
-        syncPartners()
-      ]);
-      if (!response.ok) throw new Error('상품 목록을 불러오지 못했습니다.');
-      feed = await response.json();
+  async function readFeed(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6500);
+    try {
+      const res = await fetch(url, {cache:'no-store', signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer'});
+      if (!res.ok) return null;
+      const data = await res.json();
+      return Array.isArray(data?.items) && data.items.length && Array.isArray(data.naver) &&
+        data.naver.length && Number.isFinite(Date.parse(data.updated_at)) ? data : null;
+    } catch { return null; }
+    finally { clearTimeout(timer); }
+  }
+
+  async function latestFeed() {
+    const [live] = await Promise.all([readFeed('./data.json?t=' + Date.now()), syncPartners()]);
+    const confirmed = supplement?.confirmed;
+    // The backup is an immutable revision, never a URL supplied in an issue.
+    if (/^[0-9a-f]{40}$/.test(confirmed?.revision) &&
+        (!live || Date.parse(confirmed.updated_at) > Date.parse(live.updated_at))) {
+      const backup = await readFeed(rawSource + confirmed.revision + '/data.json');
+      if (backup && backup.updated_at === confirmed.updated_at) return backup;
     }
+    if (live) return live;
+    if (cachedFeed) return cachedFeed;
+    throw new Error('상품 목록을 불러오지 못했습니다.');
+  }
+
+  window.loadCatalog = async function loadCatalog({cached = false} = {}) {
+    const feed = cached && cachedFeed ? cachedFeed : await latestFeed();
     const now = Date.now();
     const products = new Map();
     let hasFeed = false;

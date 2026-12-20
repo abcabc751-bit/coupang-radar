@@ -12,14 +12,15 @@ const row = {
   deal_ends_at: '2026-12-21T00:00:00+09:00'
 };
 let now = Date.parse(row.deal_ends_at) - 1000;
-const primary = {items: [{product_id:'BASE',name:'Base',price_now:10}]};
+const primary = {updated_at:row.updated_at, naver:[{product_id:'NAVER',name:'Naver',price:20}], items: [{product_id:'BASE',name:'Base',price_now:10}]};
 const supplement = {schema:1, backup:[row], offers:[]};
-let offline = false;
+let offline = false, primaryDown = false;
 const browser = {
   window:{}, location:{hostname:'cheojeogadang.kr'}, URL, AbortController, setTimeout, clearTimeout,
   Date: class extends Date { static now() { return now; } },
   fetch: async (url, options) => {
-    if (url.startsWith('./data.json?')) return {ok:true, json:async()=>primary};
+    if (url.startsWith('./data.json?')) return {ok:!primaryDown, json:async()=>primary};
+    if (url.endsWith('/data.json')) return {ok:true, json:async()=>({...primary,items:[{product_id:'BACKUP',name:'Saved'}]})};
     if (offline) throw Error('offline');
     return {ok:true, json:async()=>supplement};
   }
@@ -46,6 +47,10 @@ async function check() {
   result = await load({cached:true});
   assert.equal(lookup(result).price,null);
   assert(!result.flashIds.includes(row.id));
+  supplement.confirmed = {updated_at:row.updated_at, revision:'a'.repeat(40)};
+  primaryDown=true;
+  assert((await load()).items.some(p=>p.id==='BACKUP'));
+  primaryDown=false;
   offline=true;
   assert((await load()).items.some(p=>p.id==='BASE'));
   console.log('Catalog merge, backup, expiration, and offline checks passed.');

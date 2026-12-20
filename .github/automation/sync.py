@@ -1,12 +1,14 @@
 """Build a public, data-only overlay. Only the dedicated branch is writable here."""
 import argparse
 import base64
+import hashlib
 import http.client
 import json
 import os
 import re
+import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 from partner_rows import clean, extract, LINKS
@@ -164,6 +166,18 @@ def main():
     previous = json.loads(base64.b64decode(current['content'])) if current else None
     primary = json.loads((ROOT / 'data.json').read_text('utf-8-sig'))
     result, accepted, warnings = compile_feed(primary, submissions(), previous)
+    # Point to a previously published Git blob. Do not duplicate the raw feed.
+    digest = hashlib.sha256(encode(primary)).hexdigest()
+    confirmed = (previous or {}).get('confirmed', {})
+    if digest != confirmed.get('digest'):
+        revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+        for field in ('items', 'naver'):
+            if not all(row.get('product_id') or row.get('id') for row in primary[field]):
+                raise ValueError('Incomplete core dataset, preserving prior revision')
+        if not stamp(primary):
+            raise ValueError('Missing feed timestamp')
+        confirmed = {'revision': revision, 'updated_at': primary['updated_at'], 'digest': digest}
+    result['confirmed'] = confirmed
     raw = encode(result)
     if len(raw) > 950_000:
         raise ValueError('Overlay too large, previous version retained')
