@@ -868,11 +868,14 @@ dialog #toast{position:absolute;bottom:105px}
 .shop-card .card-info{gap:6px;flex-wrap:wrap}
 #feature-sub{line-height:1.35}
 .reading-list{margin:0 0 36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.reading-list a{display:block;padding:19px 16px 21px;min-width:0;background:linear-gradient(135deg,#eef5ff,#f7faff);border-radius:16px;line-height:1.4}
+.reading-list>div{display:flex;flex-direction:column;align-self:stretch;min-width:0;background:linear-gradient(135deg,#eef5ff,#f7faff);border-radius:16px;line-height:1.4}
+.reading-list a{display:block;padding:19px 16px 16px;flex:1;border-radius:16px}
+.reading-list .archive{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:12px 0;margin:0 16px;border-top:1px solid #d6e4f6;border-radius:0;color:#315682;font-size:14px;font-weight:650}
+.archive .icon{width:16px;height:16px}
 .reading-list b{display:block;color:#064fbf;font-size:17px}
-.reading-list b::after{content:"↗";margin-left:5px}
+.reading-list b::after{content:"\2060 ↗";white-space:nowrap}
 .reading-list span{display:block;color:#435574;margin-top:8px;font-size:14px}
-.reading-list a:hover{box-shadow:inset 0 0 0 1px #83b2ff}
+.reading-list a:hover{color:#064fbf;text-decoration:underline;text-underline-offset:3px}
 #guide>h2{margin-bottom:17px}
 @media(max-width:1150px){
   .reading-list{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -886,7 +889,8 @@ dialog #toast{position:absolute;bottom:105px}
   .reading-list a{padding:15px 13px}
   .reading-list b{font-size:15px}
   .reading-list span{font-size:13px}
-  .reading-list a:last-child{grid-column:1/-1}
+  .reading-list .archive{margin:0 13px;font-size:13px}
+  .reading-list>div:last-child{grid-column:1/-1}
   .buyer-note{font-size:12px}
   #pulse{column-gap:9px}
   #rank-switch{font-size:12px;gap:0}

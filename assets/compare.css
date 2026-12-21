@@ -17,6 +17,10 @@ h1{font-size:clamp(29px,4.3vw,45px);margin:10px 0 18px;font-weight:820}
 .intro{max-width:820px}
 .intro small{font-size:15px;font-weight:720;color:#0059df}
 .intro p{font-size:19px;color:#405574}
+.price-archive{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding:18px 20px;border-radius:16px;background:#f0f5fd;color:#123866;font-weight:700}
+.price-archive small{display:block;margin-bottom:3px;color:#4d6481;font-size:14px;font-weight:550}
+.price-archive::after{content:"→";font-size:22px;color:#0059df}
+.price-archive:hover{background:#e3eeff;color:#0059df}
 aside{margin:26px 0 22px;background:linear-gradient(115deg,#e7f1ff,#f1f7ff);padding:26px 32px;border-radius:20px}
 aside h2{font-size:21px;color:#064fae;margin-bottom:8px}
 .example{padding:22px 26px 20px;background:#f0f5fd;border:1px solid #d8e4f6}

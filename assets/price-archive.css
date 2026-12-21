@@ -1,0 +1,17 @@
+@font-face{font-family:Pretendard;src:url(fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
+body{margin:0;padding:0 16px 48px;color:#132039;background:white;font:500 16px/1.6 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere;color-scheme:only light}
+header,header a,aside{display:flex;align-items:center;gap:8px}
+header,aside{justify-content:space-between}
+header{max-width:860px;margin:0 auto 26px;height:72px;border-bottom:1px solid #e4e9f3}
+header a,aside a{color:#132039;text-decoration:none;font-weight:680}
+.brand{font-size:23px;font-weight:850}
+aside{flex-wrap:wrap;gap:12px;padding:18px 20px;background:#eef5ff;border-radius:16px;margin:0 0 24px}
+aside p{font-size:14px;margin:3px 0 0;color:#435574}
+aside a{padding:11px 15px;background:#075ce2;border-radius:12px;color:white;font-size:15px}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #4183eb;outline-offset:3px}
+td time{display:block;font-size:13px;color:#844811;font-weight:700}
+@media(max-width:580px){
+  header{height:62px;margin-bottom:16px}
+  aside a{width:100%;text-align:center}
+}

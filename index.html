@@ -37,7 +37,7 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/shop.css?v=20">
+<link rel="stylesheet" href="assets/shop.css?v=21">
 <script defer src="assets/catalog.js?v=18"></script>
 <link rel="stylesheet" href="assets/motion.css?v=14">
 <script defer src="assets/motion.js?v=14"></script>
@@ -127,7 +127,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "최저가당 5개 쇼핑몰 가격 비교 데이터 (쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집)",
-  "description": "쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집 인기 상품과 특가의 현재가, 참고가, 하락률, 추적 최저가, 평점, 리뷰 수를 담은 공개 데이터입니다.",
+  "description": "최저가당이 쿠팡, 네이버, 알리익스프레스, 토스쇼핑, 오늘의집 상품의 가격을 비교하기 위해 정리한 자료입니다. 상품별로 마지막에 확인한 가격과 참고가, 평점, 리뷰 수를 제공하며, 가격 이력이 있는 상품은 직전 확인가와 추적 기간 중 최저가도 함께 표시합니다. 실제 결제 금액은 옵션과 쿠폰, 배송비에 따라 달라질 수 있습니다.",
   "url": "https://cheojeogadang.kr/",
   "identifier": "https://cheojeogadang.kr/#dataset",
   "keywords": [
@@ -145,7 +145,10 @@
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
   "creator": {
-    "@id": "https://cheojeogadang.kr/#organization"
+    "@type": "Organization",
+    "@id": "https://cheojeogadang.kr/#organization",
+    "name": "최저가당",
+    "url": "https://cheojeogadang.kr/"
   },
   "publisher": {
     "@id": "https://cheojeogadang.kr/#organization"
@@ -422,11 +425,26 @@
   <section class="area guide" id="guide">
     <div class="section-head"><h2>사기 전에 비교해요</h2><a class="more-link" href="/deals/">테마별 특가 <svg class="icon"><use href="#right"/></svg></a></div>
     <nav class="reading-list" aria-label="상품 비교 가이드">
-      <a href="/compare/cola/"><b>콜라 한 캔</b><span>코카콜라와 펩시, 용량이 다를 때</span></a>
-      <a href="/compare/water/"><b>생수와 탄산수</b><span>작은 병과 큰 병을 100ml로 비교</span></a>
-      <a href="/compare/home/"><b>화장지·세제·물티슈</b><span>한 롤의 길이와 한 팩의 매수</span></a>
-      <a href="/compare/appliances/"><b>청소기와 음식물처리기</b><span>사용 공간과 소모품 확인하기</span></a>
-      <a href="/compare/winter/"><b>난방과 가습</b><span>사용 장소별로 고르는 겨울 용품</span></a>
+      <div>
+        <a href="/compare/cola/"><b>콜라 한 캔</b><span>코카콜라와 펩시, 용량이 다를 때</span></a>
+        <a class="archive" href="/docs/marketing_20261221/01_cola_zero_pepsi.html" aria-label="콜라 2026년 12월 21일 가격표">12월 21일 가격표 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+      <div>
+        <a href="/compare/water/"><b>생수와 탄산수</b><span>작은 병과 큰 병을 100ml로 비교</span></a>
+        <a class="archive" href="/docs/marketing_20261221/03_water_sparkling_100ml.html" aria-label="생수·탄산수 2026년 12월 21일 가격표">12월 21일 가격표 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+      <div>
+        <a href="/compare/home/"><b>화장지·세제·물티슈</b><span>한 롤의 길이와 한 팩의 매수</span></a>
+        <a class="archive" href="/docs/marketing_20261221/04_toiletpaper_detergent_wipes.html" aria-label="화장지·세제·물티슈 2026년 12월 21일 가격표">12월 21일 가격표 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+      <div>
+        <a href="/compare/appliances/"><b>청소기와 음식물처리기</b><span>사용 공간과 소모품 확인하기</span></a>
+        <a class="archive" href="/docs/marketing_20261221/02_vacuum_foodprocessor.html" aria-label="청소기·음식물처리기 2026년 12월 21일 가격표">12월 21일 가격표 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+      <div>
+        <a href="/compare/winter/"><b>난방과 가습</b><span>사용 장소별로 고르는 겨울 용품</span></a>
+        <a class="archive" href="/docs/marketing_20261221/05_winter_heating_hotpack_humidifier.html" aria-label="난방·가습 2026년 12월 21일 가격표">12월 21일 가격표 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
     </nav>
     <h2>최저가당이 고르는 기준</h2>
     <div class="rules">
