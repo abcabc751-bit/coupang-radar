@@ -37,11 +37,11 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/shop.css?v=19">
+<link rel="stylesheet" href="assets/shop.css?v=20">
 <script defer src="assets/catalog.js?v=18"></script>
 <link rel="stylesheet" href="assets/motion.css?v=14">
 <script defer src="assets/motion.js?v=14"></script>
-<script defer src="assets/shop.js?v=19"></script>
+<script defer src="assets/shop.js?v=20"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -360,7 +360,7 @@
         <button class="icon-btn" aria-label="다음 쇼츠 상품" id="rail-next"><svg class="icon"><use href="#right"/></svg></button>
       </div>
     </div>
-    <div class="rail" id="short-list" tabindex="0" role="group" aria-label="쇼츠 상품 7개"></div>
+    <div class="rail" id="short-list" tabindex="0" role="group" aria-label="쇼츠 상품"></div>
   </section>
   <section id="catalog" class="area">
     <div class="section-head">
@@ -402,6 +402,7 @@
       </div>
       <p id="compare-note"></p>
     </div>
+    <p id="expiry-summary" role="status" hidden></p>
     <div class="product-grid" id="products"></div>
     <div id="catalog-progress" hidden>
       <span id="shown" role="status" aria-atomic="true"></span>

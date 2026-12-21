@@ -25,7 +25,24 @@
   ]);
   let slides = [];
   const picks = ['9024163013', '7305768602', '8847516888'];
-  const shorts = ['10408470157', '9047643870', '8481268931', '324788226', '9734456513', '1005010706514997', '1005004175441565'];
+  // A new episode must not shift the display name of any earlier product.
+  const shortTitles = new Map([
+    ['12376943885', '린클 이지 음식물처리기'],
+    ['10408470157', '풀리오 종아리 마사지기 V3'],
+    ['9047643870', '홈리아 더스트제로 H9'],
+    ['8481268931', '케어팟 가열식 가습기 X50V'],
+    ['324788226', '홈플래닛 초음파 가습기 4L'],
+    ['9734456513', '한경희 스텐 초음파 가습기'],
+    ['1005010706514997', '5-in-1 무선 스피커'],
+    ['1005004175441565', '반려동물 털 제거 브러시']
+  ]);
+  const shorts = [...shortTitles.keys()];
+  function shortVideo(p) {
+    if (p.id !== '12376943885' || p.platform !== 'naver' || !/린클\s*이지.*음식물처리기/.test(p.name)) return '';
+    return `<a class="short-video" href="https://youtube.com/shorts/N15KckrB1H8" target="_blank" rel="noopener noreferrer"
+      aria-label="유튜브 쇼츠 15호 · 린클 이지 음식물처리기 영상 보기 (새 창)">
+      <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><rect y="1" width="24" height="16" rx="5" fill="#ed133b"/><path d="M10 5v8l6-4z" fill="white"/></svg>15호 보기</a>`;
+  }
   const recommended = ['9360875400', '12286413318', '6107820903', '13746026729', '9156454963', '7579354307',
     '13753699552', '12574486748', '9470477103', '7390432447', '8514792794', '7492618248'];
   const titles = new Map([
@@ -34,9 +51,7 @@
     ['8987334168','몽비오스 휴대용 가스버너'], ['9136778714','시나모롤 소프트니트 장갑'],
     ['9157959912','신지모루 100W C타입 충전 케이블'], ['9779546993','앙피앙 주니어 기모 바지 1+1'],
     [picks[0], '애플 에어팟 프로 3 USB-C'], [picks[1], '드롱기 마그니피카 에보 커피머신'],
-    [picks[2], '삼성 갤럭시 워치 8'], [shorts[0], '풀리오 종아리 마사지기 V3'], [shorts[1], '홈리아 더스트제로 H9'],
-    [shorts[2], '케어팟 가열식 가습기 X50V'], [shorts[3], '홈플래닛 초음파 가습기 4L'],
-    [shorts[4], '한경희 스텐 초음파 가습기'], [shorts[5], '5-in-1 무선 스피커'], [shorts[6], '반려동물 털 제거 브러시'],
+    [picks[2], '삼성 갤럭시 워치 8'], ...shortTitles,
     [recommended[0], '로보락 S10 MaxV Ultra 로봇청소기'], [recommended[1], '아누아 PDRN 보습 세럼 30ml 2개'],
     [recommended[2], '시프이컴 PTC 우드 미니 온풍기'], [recommended[3], '애플워치 SE 3 미드나이트 40mm'],
     [recommended[4], '미닉스 더플렌더 Max 음식물처리기'], [recommended[5], '브루노 카본 히터 800W'],
@@ -207,6 +222,7 @@
   }
 
   function badge(p) {
+    if (p.expired) return '<span class="price-badge ended">특가 종료</span>';
     if (!safe(p) || p.estimate) return '';
     let label, tone;
     if (p.recordLow) {
@@ -351,7 +367,7 @@
         ${cost(p, !short)}${buyingInfo(p)}${comparison}${condition(p)}
         ${caution ? `<span class="buyer-note">${esc(caution)}</span>` : ''}
       </button>
-      ${short ? '' : heart(p)}
+      ${short ? shortVideo(p) : heart(p)}
       ${purchaseLink(p,'card-buy')}
       ${p.url ? trust(p) + cardNotice(p) : ''}
     </article>`;
@@ -707,7 +723,16 @@
     const dropList = group === '가격 하락';
     sortBy.querySelector('[value="recommended"]').textContent = dropList ? '하락액순' : '추천순';
     const sort = dropList && sortBy.value === 'recommended' ? byFall : sorts[sortBy.value];
-    if (sort) list.sort(sort);
+    // Keep expired offers accessible for old links without ranking them as live deals.
+    const ended = list.filter(p => p.expired).length;
+    if (ended || sort) list.sort((a,b) => Number(a.expired) - Number(b.expired) || (sort ? sort(a,b) : 0));
+    const summary = $('#expiry-summary');
+    summary.hidden = !ended || !['오늘의집', '토스'].includes(group);
+    if (!summary.hidden) {
+      summary.textContent = ended === list.length
+        ? `특가 ${number(ended)}개가 모두 종료됐어요. 현재 가격은 판매처에서 확인하세요.`
+        : `종료된 특가 ${number(ended)}개는 목록 끝에 모았어요.`;
+    }
     results = list;
     $('#catalog-title').textContent = scope?.title || (group === '전체' ? (limited ? range.textContent : '전체 상품') : group);
     $('#count').textContent = number(list.length);
@@ -992,7 +1017,7 @@
       <div class="detail-scroll">
         <div class="detail-art">${image(p, true)}</div>
         <div class="detail-info">
-          <div class="card-info">${store} ${rating(p)}</div>
+          <div class="card-info">${store} ${rating(p)}${shortVideo(p)}</div>
           <h2 id="detail-title">${esc(p.name)}</h2>
           ${cost(p)}${buyingInfo(p,true)}
           ${priceContext(p)}

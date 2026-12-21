@@ -1,4 +1,4 @@
-"""Build a public, data-only overlay. Only the dedicated branch is writable here."""
+"""Publish a data-only overlay and its status report on the dedicated branch."""
 import argparse
 import base64
 import hashlib
@@ -8,7 +8,7 @@ import os
 import re
 import subprocess
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from partner_rows import clean, extract, LINKS
@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[2]
 REPO = 'abcabc751-bit/coupang-radar'
 OWNER = 257247341
 TARGET = '/contents/partner-feed.json'
+STATUS = '/contents/STATUS.md'
 BRANCH = 'catalog-feed'
+KST = timezone(timedelta(hours=9))
+MARKETS = {'coupang': '쿠팡', 'naver': '네이버', 'ali': '알리익스프레스',
+           'toss': '토스', 'ohou': '오늘의집', 'klook': '클룩'}
 
 
 def api(path, payload=None, missing=False):
@@ -62,7 +66,7 @@ def trusted(item):
             item.get('author_association') == 'OWNER' and not item.get('pull_request'))
 
 
-def submissions():
+def submissions(handoffs=None):
     for issue in records('/issues?state=open&creator=abcabc751-bit&sort=created&direction=asc'):
         if not trusted(issue):
             continue
@@ -70,6 +74,11 @@ def submissions():
         yield number, issue.get('body') or ''
         for comment in records(f'/issues/{number}/comments?sort=created&direction=asc'):
             if trusted(comment):
+                if handoffs is not None:
+                    updated = kst(comment.get('updated_at'))
+                    cid = comment.get('id')
+                    if updated and type(cid) is int and cid > 0:
+                        handoffs.append((updated, number, cid))
                 yield number, comment.get('body') or ''
     # A publisher can also commit a complete partner file instead of posting a comment.
     for name in sorted(LINKS):
@@ -88,16 +97,17 @@ def stamp(row):
     return datetime.fromisoformat(value).timestamp() if value else 0
 
 
+def market_rows(primary, store):
+    rows = primary.get('items' if store == 'coupang' else store, [])
+    return rows['items'] if isinstance(rows, dict) else rows
+
+
 def compile_feed(primary, sources, previous=None):
     if not primary.get('items') or not primary.get('naver'):
         raise ValueError('Missing core feed, preserving previous snapshot')
     main, backup, selected, warnings = {}, {}, {}, []
     for store in sorted(LINKS):
-        field = 'items' if store == 'coupang' else store
-        rows = primary.get(field, [])
-        if isinstance(rows, dict):
-            rows = rows['items']
-        for row in rows:
+        for row in market_rows(primary, store):
             key = str(row.get('id') or row.get('product_id'))
             if key in main:
                 raise ValueError('Duplicate primary ID')
@@ -155,6 +165,60 @@ def encode(feed):
     return (json.dumps(feed, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n').encode()
 
 
+def kst(value):
+    try:
+        dt = datetime.fromisoformat(value)
+        return dt.astimezone(KST) if dt.tzinfo else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def render_status(primary, result, warnings, revision, now, handoffs=()):
+    """Use only counts, normalized dates and a validated commit ID in public Markdown."""
+    if not re.fullmatch('[0-9a-f]{40}', revision):
+        raise ValueError('Invalid main revision')
+    base = 'https://github.com/' + REPO
+    updated = kst(primary.get('updated_at'))
+    when = updated.strftime('%Y-%m-%d %H:%M:%S KST') if updated else '시각 미확인'
+    counts = {key: len(market_rows(primary, key)) for key in MARKETS}
+    deadlines = [kst(r.get('deal_ends_at')) for r in market_rows(primary, 'ohou')]
+    ended = sum(d is not None and d <= now for d in deadlines)
+    unknown = deadlines.count(None)
+    active = len(deadlines) - ended - unknown
+    rows = ['# 최저가당 상품 동기화 현황', '',
+            f'- 확인한 main 커밋 [{revision[:7]}]({base}/commit/{revision})',
+            f'- 상품 데이터 갱신 시각 {when}',
+            f'- 보완 목록 {len(result["offers"]):,}건 · 백업 {len(result["backup"]):,}건 · 검증 경고 {len(warnings):,}건']
+    if handoffs:
+        at, number, cid = max(handoffs)
+        rows.append(f'- 최근 소유자 댓글 [이슈 #{number:d}]({base}/issues/{number:d}#issuecomment-{cid:d})'
+                    f' · {at:%Y-%m-%d %H:%M:%S} KST')
+    rows.extend(['', '## data.json 기준 상품 수', '', '| 판매처 | 상품 수 |', '|---|---:|'])
+    rows.extend(f'| {name} | {counts[key]:,} |' for key, name in MARKETS.items())
+    rows.extend([f'| **합계** | **{sum(counts.values()):,}** |', '',
+                 f'오늘의집 특가 기한은 동기화 당시 기준으로 종료 전 {active:,}건, 종료 {ended:,}건, 미확인 {unknown:,}건입니다.',
+                 '', '운영 배포 결과는 GitHub Actions의 Pages 실행 내역에 표시됩니다.', '',
+                 f'[GitHub Actions]({base}/actions) · [쇼츠 상품](https://cheojeogadang.kr/#shorts) · '
+                 f'[기록 이력]({base}/commits/{BRANCH}/STATUS.md)', ''])
+    return '\n'.join(rows).encode()
+
+
+def publish_file(path, raw, current, message):
+    if path not in (TARGET, STATUS):
+        raise ValueError('Unexpected output path')
+    if current and base64.b64decode(current['content']) == raw:
+        return
+    payload = {'message': message, 'branch': BRANCH, 'content': base64.b64encode(raw).decode()}
+    if current:
+        payload['sha'] = current['sha']
+    written = api(path, payload)
+    if written['content']['path'] != path.split('/')[-1]:
+        raise RuntimeError('Unexpected output path')
+    verified = api(path + '?ref=' + written['commit']['sha'])
+    if base64.b64decode(verified['content']) != raw:
+        raise RuntimeError('Published file differs from the checked content')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--publish', action='store_true')
@@ -165,12 +229,14 @@ def main():
     current = api(TARGET + '?ref=' + BRANCH, missing=True)
     previous = json.loads(base64.b64decode(current['content'])) if current else None
     primary = json.loads((ROOT / 'data.json').read_text('utf-8-sig'))
-    result, accepted, warnings = compile_feed(primary, submissions(), previous)
+    handoffs = []
+    result, accepted, warnings = compile_feed(primary, submissions(handoffs), previous)
     # Point to a previously published Git blob. Do not duplicate the raw feed.
     digest = hashlib.sha256(encode(primary)).hexdigest()
     confirmed = (previous or {}).get('confirmed', {})
-    if digest != confirmed.get('digest'):
+    if args.publish or digest != confirmed.get('digest'):
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    if digest != confirmed.get('digest'):
         for field in ('items', 'naver'):
             if not all(row.get('product_id') or row.get('id') for row in primary[field]):
                 raise ValueError('Incomplete core dataset, preserving prior revision')
@@ -182,17 +248,13 @@ def main():
     if len(raw) > 950_000:
         raise ValueError('Overlay too large, previous version retained')
     changed = result != previous
-    if changed and args.publish:
-        payload = {'message': '검증된 제휴 상품 목록 자동 갱신', 'branch': BRANCH,
-                   'content': base64.b64encode(raw).decode()}
-        if current:
-            payload['sha'] = current['sha']
-        written = api(TARGET, payload)
-        if written['content']['path'] != TARGET.split('/')[-1]:
-            raise RuntimeError('Unexpected output path')
-        verified = api(TARGET + '?ref=' + written['commit']['sha'])
-        if base64.b64decode(verified['content']) != raw:
-            raise RuntimeError('Published feed differs from the checked content')
+    if args.publish:
+        if changed:
+            publish_file(TARGET, raw, current, '검증된 제휴 상품 목록 자동 갱신')
+        # A main code push or elapsed deadline can change only the report.
+        report = render_status(primary, result, warnings, revision, datetime.now(KST), handoffs)
+        existing = api(STATUS + '?ref=' + BRANCH, missing=True)
+        publish_file(STATUS, report, existing, '상품 동기화 현황 자동 기록')
     status = 'Updated' if changed and args.publish else 'Dry run' if not args.publish else 'No changes'
     summary = (f"{status} | valid input rows {accepted} | new items {len(result['offers'])} | "
                f"backup {len(result['backup'])} | warnings {len(warnings)}")

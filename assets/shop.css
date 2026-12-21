@@ -163,6 +163,11 @@ h2{font-size:32px;font-weight:790;line-height:1.24;letter-spacing:-.048em}
 .rail .product-title{font-size:16px}
 #shorts h2{display:flex;align-items:center;gap:.32em}
 #shorts h2 .icon{width:1em;height:1em;color:#f13041}
+.short-video{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:1.2;font-weight:700;white-space:nowrap;color:#182333;padding:8px 10px;border-radius:20px;min-height:36px;background:#fff}
+.rail .short-video{position:absolute;z-index:1;top:8px;left:8px;box-shadow:0 2px 9px #17253824}
+.detail-info .short-video{background:#f3f5f9}
+.detail-info .card-info:has(.short-video){flex-wrap:wrap;gap:4px 9px}
+.short-video:hover,.short-video:focus-visible{color:#ae142b;background:#fff0f3}
 #short-view{font-size:14px;font-weight:650;color:#345175;min-height:40px;margin-left:auto}
 #shorts .rail-buttons{margin-left:0}
 #short-list.expanded{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px;overflow:visible;margin:0;padding:0}
@@ -572,6 +577,9 @@ dialog #toast{position:absolute;bottom:105px}
 .shop-card .product-title{margin-top:5px}
 .price-badge{position:absolute;top:10px;left:10px;max-width:calc(100% - 60px);z-index:1;color:white;background:#0060ee;padding:5px 9px;border-radius:8px;font-size:13px;font-weight:720;line-height:1.35;letter-spacing:-.02em}
 .price-badge.discount{background:#dc304a}
+.price-badge.ended{background:#474f60}
+#expiry-summary{color:#52627a;font-size:14px;margin:-5px 0 16px}
+.shop-card:has(.ended) .thumb img{opacity:.72}
 .card-buy{justify-content:center;gap:6px;min-height:46px;margin:14px 0 0;border-radius:12px;background:#eaf3ff;color:#0057d6;font-size:16px;font-weight:720;line-height:1.35;padding:7px 10px;text-align:center}
 .card-buy .icon{width:16px;height:16px;stroke-width:2}
 .buy-trust,.action-trust{font-size:12px;line-height:1.45;color:#627084;text-align:center}
