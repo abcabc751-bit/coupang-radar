@@ -69,6 +69,9 @@ def clean(row, section):
         "https://" + CDN[store] + r"/(?:[\w-]+/)*[\w.-]+\.(?:png|jpe?g|webp|avif|gif)(?:\?type=[\w-]+)?",
         image, re.ASCII))
     result.update(image_url=image, affiliate_url=link)
+    if store == 'coupang' and row.get('affiliate_target') is not None:
+        require(row['affiliate_target'] in ('search', 'product'))
+        result['affiliate_target'] = row['affiliate_target']
     require(row.get("updated_at") or row.get("collected_at"))
     for key in ("updated_at", "collected_at", "deal_ends_at"):
         if row.get(key) is not None:

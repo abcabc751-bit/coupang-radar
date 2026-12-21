@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from partner_rows import LINKS
+
 ROOT = Path(__file__).resolve().parents[2]
 HOST = 'cheojeogadang.kr'
 CODE = ('index.html', 'assets/catalog.js', 'assets/shop.js', 'assets/visitor_tracker.js')
@@ -87,6 +89,7 @@ def check_feed(raw, revision, report, warnings, errors):
             errors.append('Published data.json predates the checked-out feed.')
 
     seen = set()
+    affiliate_summary = ''
     report.extend(['', '| Feed | Rows | Missing prices | Missing photos | Duplicate IDs | Invalid rows | Bad links |',
                    '|---|---:|---:|---:|---:|---:|---:|'])
     for platform in DOMAINS:
@@ -99,6 +102,7 @@ def check_feed(raw, revision, report, warnings, errors):
         if not rows and platform != 'klook':
             errors.append(f'{platform} feed is missing or empty.')
         counts = Counter()
+        shortcuts = set()
         for row in rows:
             if not isinstance(row, dict):
                 counts['invalid'] += 1
@@ -126,6 +130,14 @@ def check_feed(raw, revision, report, warnings, errors):
             link = row.get('affiliate_url') or row.get(legacy.get(platform, 'url')) or row.get('url')
             if not valid_link(link, platform):
                 counts['link'] += 1
+            if platform == 'coupang':
+                affiliate = row.get('affiliate_url')
+                if isinstance(affiliate, str) and re.fullmatch('https://' + LINKS['coupang'], affiliate, re.ASCII):
+                    shortcuts.add(affiliate)
+                    counts['affiliate'] += 1
+                    target = row.get('affiliate_target')
+                    if target in ('product', 'search'):
+                        counts[target] += 1
         report.append(f"| {platform} | {len(rows)} | {counts['price']} | {counts['photo']} | "
                       f"{counts['dup']} | {counts['invalid']} | {counts['link']} |")
         if counts['dup'] or counts['invalid'] or counts['link']:
@@ -134,7 +146,17 @@ def check_feed(raw, revision, report, warnings, errors):
             errors.append(f'{platform} has no valid prices.')
         elif counts['price'] or counts['photo']:
             warnings.append(f'{platform} has incomplete price or photo data.')
+        if platform == 'coupang':
+            unclassified = counts['affiliate'] - counts['product'] - counts['search']
+            affiliate_summary = (f"Coupang affiliate links: {counts['affiliate']}/{len(rows)} "
+                                 f"(product: {counts['product']}, search: {counts['search']}, unknown: {unclassified})")
+            if len(shortcuts) < len(rows):
+                warnings.append('Coupang affiliate links are missing, malformed or duplicated.')
+            if counts['search']:
+                warnings.append(f"{counts['search']} Coupang links lead to search results.")
     report.append(f'\nUnique feed IDs: {len(seen)} (excludes static Ali snapshots).')
+    if affiliate_summary:
+        report.append(affiliate_summary)
 
 
 def check_code(pages, errors):

@@ -180,13 +180,18 @@
   const comparable = p => safe(p) && p.lowest && p.highest > p.lowest && p.price >= p.lowest && p.price <= p.highest;
   function buyText(p) {
     const store = storeName[p.platform];
+    if (p.affiliateTarget === 'search') return '쿠팡 검색 결과 보기';
     if (!p.price || p.expired || p.suspect || p.stale) return store + '에서 가격 확인';
     if (p.estimate) return '토스 앱에서 가격 확인';
     if (p.platform === 'coupang' && !recentPrice(p)) return store + '에서 가격 확인';
     if (p.priceNote && /쿠폰|신규\s*회원|옵션|조건|Ad Center/.test(p.priceNote)) return store + ' 혜택 확인';
     return store + '에서 보기';
   }
-  const trust = p => `<span class="buy-trust">가입 없이 ${storeName[p.platform]}로 직행 · 최종가 확인</span>`;
+  function trust(p) {
+    const text = p.affiliateTarget === 'search' ? '검색 결과에서 상품과 옵션을 확인하세요' :
+      p.platform === 'coupang' ? '쿠팡에서 옵션과 최종가 확인' : '가입 없이 ' + storeName[p.platform] + '로 직행 · 최종가 확인';
+    return `<span class="buy-trust">${text}</span>`;
+  }
   function purchaseLink(p, css) {
     if (!p.url) return '';
     const text = buyText(p);
@@ -248,7 +253,7 @@
   }
   function selectOffers() {
     const everyday = p => foodTest(p) || groups['생필품'](p) || groups['주방·리빙'](p);
-    const candidates = all.filter(p => p.platform === 'coupang' && eligible(p) &&
+    const candidates = all.filter(p => p.platform === 'coupang' && p.affiliateTarget !== 'search' && eligible(p) &&
       p.price < 10000 && recentPrice(p) && !p.priceNote && (dailyPicks.has(p.id) || everyday(p)));
     const curated = [...dailyPicks.keys()];
     const priority = p => curated.includes(p.id) ? curated.indexOf(p.id) : curated.length;
@@ -739,8 +744,13 @@
       ['특가 종료', p.expiresAt && !p.expired ? time(p.expiresAt) + ' KST' : '']
     ].filter(([, value]) => value);
     const notice = partnerNotice(p.platform);
-    const warning = p.suspect ? '가격 변동이 커서 판매처에서 최종 가격을 확인해야 합니다.' : p.priceNote;
+    const delayedPrice = p.platform === 'coupang' && !$('#delay-note').hidden && date && safe(p);
+    const warning = p.suspect ? '가격 변동이 커서 판매처에서 최종 가격을 확인해야 합니다.' :
+      p.priceNote || (delayedPrice ? '가격 갱신이 늦어져 ' + date + '에 확인한 금액을 표시합니다. 쿠팡에서 최종가를 확인하세요.' : '');
     const purchase = purchaseLink(p,'primary');
+    const purchaseHint = p.affiliateTarget === 'search' ? '검색 결과에서 상품명과 옵션을 확인한 뒤 구매하세요.' :
+      p.platform === 'coupang' && !p.affiliateTarget ? '쿠팡 검색 결과가 열릴 수 있어요. 상품명과 최종가를 확인하세요.' :
+      '최저가당 가입 없이 판매처로 바로 연결 · 결제 전 최종 가격을 확인하세요.';
     document.body.append($('#toast'));
     detail.innerHTML = `<button class="icon-btn dialog-close" data-close aria-label="상품 상세 닫기" autofocus>${icon('close')}</button>
       <div class="detail-scroll">
@@ -757,7 +767,7 @@
           <p class="notice">${esc(notice)}</p>
         </div>
       </div>
-      <div class="actions">${heart(p)}<button id="share" aria-label="상품 링크 복사" data-link="${esc(p.id)}">${icon('link')}</button>${purchase}${purchase ? '<span class="action-trust">최저가당 가입 없이 판매처로 바로 연결 · 결제 전 최종 가격을 확인하세요.</span>' : ''}</div>`;
+      <div class="actions">${heart(p)}<button id="share" aria-label="상품 링크 복사" data-link="${esc(p.id)}">${icon('link')}</button>${purchase}${purchase ? '<span class="action-trust">' + purchaseHint + '</span>' : ''}</div>`;
     if (!detail.open) {
       if (recentIds[0] !== p.id) saveRecent([p.id,...recentIds.filter(id => id !== p.id)]);
       detail.showModal();
@@ -923,7 +933,8 @@
     if (!cached) fetching = true;
     try {
       const {updatedAt, items, flashIds = []} = await window.loadCatalog({cached});
-      const revision = JSON.stringify([updatedAt, items, flashIds, dayOf(Date.now())]);
+      const delayed = Date.now() - Date.parse(updatedAt) > 30 * 60000;
+      const revision = JSON.stringify([updatedAt, items, flashIds, dayOf(Date.now()), delayed]);
       if (!cached) $('#loading-error').hidden = true;
       clearTimeout(expiryTimer);
       const ends = items.filter(p => p.expiresAt && !p.expired).map(p => p.expiresAt);
@@ -931,7 +942,6 @@
       const midnight = Date.parse(dayOf(Date.now()) + 'T00:00:00+09:00') + 86400000;
       const delay = Math.min(midnight, ...ends) - Date.now();
       expiryTimer = setTimeout(() => refresh(true), Math.max(0, delay));
-      const delayed = Date.now() - Date.parse(updatedAt) > 30 * 60000;
       $('.update').classList.toggle('delayed', delayed);
       $('#delay-note').hidden = !delayed;
       if (revision === updated) return;

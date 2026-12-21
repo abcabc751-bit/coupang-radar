@@ -37,6 +37,10 @@ async function check() {
     SUSPECT:{suspect_price_change:true}, STALE:{source_as_of:'stale'},
     FIRST:{price_history_len:0}, NOTLOW:{lowest_price_krw:1200},
     FLAT:{highest_price_krw:1500}, NOHIGH:{highest_price_krw:null},
+    SEARCH:{affiliate_url:'https://link.coupang.com/a/abc123',affiliate_target:'search'},
+    PRODUCT:{affiliate_url:'https://link.coupang.com/a/def123',affiliate_target:'product'},
+    UNVERIFIED:{affiliate_url:'https://link.coupang.com/a/ghi123'},
+    REJECTED:{affiliate_url:'https://invalid.example/a/xyz123',affiliate_target:'search'},
     PATH:{category:'식품 > 음료 > 차'}, GROUP:{category:'식품 > 음료 > 차', main_category:'커피·차'}
   })) primary.items.push({...sample,product_id:id,...fields});
   const prices = new Map((await load()).items.map(p=>[p.id,p]));
@@ -45,6 +49,9 @@ async function check() {
   assert(prices.get('MATCH').recordLow);
   assert.equal(prices.get('PATH').foodGroup,'차');
   assert.equal(prices.get('GROUP').foodGroup,'커피·차');
+  assert.equal(prices.get('SEARCH').affiliateTarget,'search');
+  assert.equal(prices.get('PRODUCT').affiliateTarget,'product');
+  for (const id of ['UNVERIFIED','REJECTED']) assert.equal(prices.get(id).affiliateTarget,null);
   for (const id of ['MISMATCH','GUESSED','SUSPECT','STALE']) assert.equal(prices.get(id).savings,0);
   for (const id of ['FIRST','NOTLOW','SUSPECT','STALE','FLAT','NOHIGH']) assert(!prices.get(id).recordLow);
   primaryDown=true;

@@ -15,6 +15,14 @@ BASE = dict(id="sku-12", title="세트 1+1", source_platform="toss", category="�
 
 
 class PartnerRows(unittest.TestCase):
+    def test_coupang_destinations(self):
+        item = dict(BASE, source_platform="coupang", image_url="https://thumbnail.coupangcdn.com/p/pic.jpg",
+                    affiliate_url="https://link.coupang.com/a/abc123")
+        for target in ("search", "product"):
+            row = dict(item, affiliate_target=target)
+            self.assertEqual(extract(block([row])), ([row], []))
+        self.assertEqual(extract(block([dict(item, affiliate_target="unknown")]))[0], [])
+
     def test_accepted_formats(self):
         for data in ([BASE], {"items": [BASE]}, {"toss": [BASE]}):
             self.assertEqual(extract(block(data)), ([BASE], []))

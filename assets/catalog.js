@@ -237,7 +237,11 @@
     const reviews = Number.isInteger(count) && count >= 0 ? count : null;
     const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url
       : isAli ? row.tracking_link || row.url : row.url;
-    const url = secureLink(row.affiliate_url, platform) || secureLink(oldLink, platform) || fallback?.url || null;
+    const affiliate = secureLink(row.affiliate_url, platform);
+    const url = affiliate || secureLink(oldLink, platform) || fallback?.url || null;
+    // A short URL alone does not identify the destination as product detail or search.
+    const affiliateTarget = cp && affiliate && ['search','product'].includes(row.affiliate_target)
+      ? row.affiliate_target : null;
     const image = photo(row.image) || photo(row.image_url) || fallback?.image || null;
     const [category, ...parts] = String(row.category || fallback?.category || '').split('>');
     const subcategory = row.subcategory || parts.join(' · ') || fallback?.subcategory || '';
@@ -250,7 +254,7 @@
     if (stale) priceNote = '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.';
     if (expired) priceNote = '특가가 종료됐습니다. 현재 가격은 판매처에서 확인하세요.';
     const item = {
-      id, platform, name, image, url,
+      id, platform, name, image, url, affiliateTarget,
       alias: nv && row.no ? 'nv' + row.no : fallback?.alias || '',
       price, reference, previous: compare ? positive(row.price_prev) : null,
       estimate, source, expiresAt, expired, referenceType, savings,
