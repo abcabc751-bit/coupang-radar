@@ -16,7 +16,7 @@ class Page(HTMLParser):
         super().__init__()
         self.url = urljoin(SITE, path.relative_to(ROOT).as_posix().removesuffix('index.html'))
         self.links, self.types = set(), set()
-        self.cards, self.schemas = [], []
+        self.cards, self.schemas, self.ids = [], [], {}
         self.card = None
         self.in_name = self.in_schema = False
         self.feed(path.read_text(encoding='utf-8'))
@@ -29,6 +29,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get('id'):
+            self.ids[attrs['id']] = attrs
         classes = attrs.get('class', '').split()
         if tag == 'script':
             self.in_schema = attrs.get('type') == 'application/ld+json'
@@ -64,10 +66,53 @@ class Page(HTMLParser):
 
 class SearchMarkupTests(unittest.TestCase):
     def test_dataset(self):
-        dataset = Page(ROOT / 'index.html').schema('Dataset')
+        page = Page(ROOT / 'index.html')
+        dataset = page.schema('Dataset')
         self.assertTrue(50 <= len(dataset['description'].strip()) <= 5000)
         self.assertEqual(dataset['creator']['@type'], 'Organization')
         self.assertTrue(dataset['creator']['name'].strip())
+        # A bare license URL is the format Google's Dataset guide recommends.
+        self.assertIsInstance(dataset['license'], str)
+        target = urlsplit(dataset['license'])
+        geo = Page(ROOT / 'geo/index.html')
+        self.assertEqual(urljoin(SITE, target.path), geo.url)
+        self.assertTrue(target.fragment)
+        self.assertIn(target.fragment, geo.ids)
+        self.assertEqual(dataset['dateModified'], '2026-12-22')
+
+    def test_no_merchant_product_markup(self):
+        # Realtime stock, shipping fee, return policy and GTIN/brand are not
+        # verified per product, so Product/Offer/Merchant listing markup cannot
+        # be filled truthfully. Keep it off every page (lists use ItemList)
+        # instead of inventing ratings, reviews or availability.
+        merchant_types = {'Product', 'Offer', 'AggregateOffer', 'AggregateRating', 'Review'}
+        for path in sorted(ROOT.rglob('*.html')):
+            with self.subTest(page=path.relative_to(ROOT).as_posix()):
+                self.assertFalse(Page(path).types & merchant_types)
+
+    def test_home_top_deal(self):
+        path = ROOT / 'index.html'
+        page = Page(path)
+        html = path.read_text(encoding='utf-8')
+        # The single focused card is the first thing in the first screen.
+        self.assertLess(html.index('id="top-deal"'), html.index('class="proof-bar"'))
+        self.assertLess(html.index('class="proof-bar"'), html.index('class="highlights"'))
+        section = page.ids.get('top-deal')
+        self.assertIsNotNone(section)
+        self.assertEqual(section.get('aria-labelledby'), 'top-name')
+        self.assertIn('hidden', section)
+        buy = page.ids.get('top-buy')
+        self.assertEqual(buy.get('data-cr-click'), '1')
+        self.assertEqual(buy.get('data-cr-platform'), 'coupang')
+        self.assertEqual(buy.get('data-cr-placement'), 'home_top1')
+        self.assertEqual(buy.get('target'), '_blank')
+        self.assertIn('sponsored', buy.get('rel', ''))
+        self.assertNotIn('href', buy)
+        self.assertEqual(page.ids.get('top-more', {}).get('href'), '#drop-rank')
+        shop = (ROOT / 'assets/shop.js').read_text(encoding='utf-8')
+        for hook in ("const section = $('#top-deal')", 'buy.href = p.url',
+                     "p.affiliateTarget === 'product'", "$('#top-more').href = ranked.length > 1"):
+            self.assertIn(hook, shop)
 
     def test_deal_lists(self):
         for path in ROOT.glob('deals/*/index.html'):
