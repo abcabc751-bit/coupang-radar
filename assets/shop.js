@@ -50,7 +50,7 @@
   const groups = {
     '전체': () => true,
     '기록 최저가': p => safe(p) && p.recordLow,
-    '가격 하락': p => safe(p) && p.previous > p.price,
+    '가격 하락': p => recentPrice(p) && fall(p) > 0,
     '디지털·가전': p => /디지털|가전|가젯|컴퓨터|전기|워치|조명|난방|가습/.test(p.category),
     '주방·리빙': p => /주방|욕실|리빙|살림|수납|가구|생활|커피|세탁|침구/.test(p.category + p.subcategory),
     '생필품': p => /생필품|세제|화장지|생활용품|샴푸|물티슈|티슈|생수|치약|치솔|칫솔/.test(p.category + p.name),
@@ -167,6 +167,7 @@
   // Keep package costs separate from weight/volume and from the seller's reference price.
   const perPiece = p => p.eachPrice && p.packCount > 1 ? p.eachUnit + '당 ' + won(p.eachPrice) : '';
   const fall = p => safe(p) && p.previous > p.price ? p.previous - p.price : 0;
+  const byFall = (a,b) => fall(b) - fall(a) || sorts.reviews(a,b) || a.price - b.price;
   function buyerNote(p) {
     if (p.affiliateTarget === 'search') return '검색 결과에서 같은 옵션을 골라야 해요.';
     if (!p.price || p.expired || p.stale || p.suspect) return '';
@@ -199,10 +200,10 @@
   function buyingInfo(p, detailView = false) {
     const unit = p.unit ? `<strong class="unit-price">${esc(p.unit)}</strong>` : '';
     const piece = perPiece(p);
-    const each = piece && detailView && piece !== p.unit ? `<strong class="unit-price">${esc(piece)}</strong>` : '';
-    const savings = summary(p) || (fall(p) && recentPrice(p)
-      ? `<span class="saving">직전가 대비 <strong>${won(fall(p))}</strong> 하락</span>` : '');
-    return unit || savings ? `<span class="buying-info">${unit}${each}${savings}</span>` : '';
+    const each = piece && p.unitKey !== p.eachUnit ? `<span class="piece-price">${esc(piece)}</span>` : '';
+    const savings = !detailView && fall(p) && recentPrice(p)
+      ? `<span class="saving">직전가보다 <strong>${won(fall(p))}</strong> 하락</span>` : summary(p);
+    return unit || each || savings ? `<span class="buying-info">${unit}${each}${savings}</span>` : '';
   }
 
   function badge(p) {
@@ -214,14 +215,33 @@
     } else if (p.discount && saving(p)) {
       label = (today(p) ? '오늘 ' : '') + '−' + p.discount + '%';
       tone = 'discount';
-    } else if (p.reviews >= 1000 && p.rating >= 4.5) {
-      label = '리뷰 ' + number(p.reviews) + (p.reviewsCapped ? '+' : '') + ' 베스트';
-      tone = 'best';
     }
     return label ? `<span class="price-badge ${tone}">${label}</span>` : '';
   }
 
   const comparable = p => safe(p) && p.lowest && p.highest > p.lowest && p.price >= p.lowest && p.price <= p.highest;
+  // Compare the same item against two different baselines. The last price
+  // change in the collector can predate the previous observation.
+  function priceContext(p) {
+    if (!safe(p) || p.estimate) return '';
+    const rows = [];
+    const recent = recentPrice(p);
+    if (recent && p.previous && p.previous !== p.price) {
+      const delta = p.price - p.previous;
+      rows.push(['직전 확인가', p.previous, won(Math.abs(delta)) + (delta < 0 ? ' 하락' : ' 상승'), delta < 0]);
+    }
+    if (comparable(p)) {
+      const gap = p.price - p.lowest;
+      const note = !recent ? '추적 기간 기준' : gap ? won(gap) + ' 높아요' :
+        p.recordLow ? '현재가가 기록 최저가예요' : '확인가와 같아요';
+      rows.push(['기록 최저가', p.lowest, note, recent && !gap]);
+    }
+    if (!rows.length) return '';
+    return `<div class="price-context" role="group" aria-label="확인한 상품가 비교">
+      ${rows.map(([label,amount,difference,positive]) =>
+        `<div><span>${label} <b>${won(amount)}</b></span><strong class="${positive ? 'lower' : ''}">${difference}</strong></div>`).join('')}
+    </div>`;
+  }
   function buyText(p) {
     const store = storeName[p.platform];
     if (p.affiliateTarget === 'search') return '쿠팡 검색 결과 보기';
@@ -229,12 +249,11 @@
     if (p.estimate) return '토스 앱에서 가격 확인';
     if (p.platform === 'coupang' && !recentPrice(p)) return store + '에서 가격 확인';
     if (p.priceNote && /쿠폰|신규\s*회원|옵션|조건|Ad Center/.test(p.priceNote)) return store + ' 혜택 확인';
-    if (p.affiliateTarget === 'product' && saving(p)) return won(p.savings) + ' 절약 · 쿠팡 보기';
     return store + '에서 보기';
   }
   function trust(p) {
     const text = p.affiliateTarget === 'search' ? '검색 결과에서 상품과 옵션을 확인하세요' :
-      p.platform === 'coupang' ? '쿠팡에서 옵션과 최종가 확인' : '가입 없이 ' + storeName[p.platform] + '로 직행 · 최종가 확인';
+      p.shipping ? esc(p.shipping) + ' · 최종가 확인' : '배송비·쿠폰은 판매처에서 확인';
     return `<span class="buy-trust">${text}</span>`;
   }
   function purchaseLink(p, css) {
@@ -247,22 +266,23 @@
 
   const staples = [
     ['9396277466','토레타 48개', /토레타.*340ml.*48개/i],
-    ['188227098','코멧 유아 물티슈', /코멧.*물티슈/],
-    ['7123842679','마마 똠냠라면 30개', /마마.*라면.*30개/],
     ['9775933350','햇반 잡곡밥 16개', /햇반.*16개/],
-    ['6945178392','샘표 찹쌀통팥죽 4개', /샘표.*팥죽.*4개/],
-    ['8087630748','환타 오렌지 24개', /환타.*오렌지.*24개/]
+    ['9468023817','해피홈 캡슐세제 50개', /해피홈.*캡슐세제.*50개/],
+    ['8087630748','환타 오렌지 24개', /환타.*오렌지.*24개/],
+    ['7123842679','마마 똠냠라면 30개', /마마.*라면.*30개/],
+    ['6945178392','샘표 찹쌀통팥죽 4개', /샘표.*팥죽.*4개/]
   ];
   // The editorial order is fixed, but an item must still qualify on every refresh.
   function dailyOffers() {
     const pool = all.filter(p => p.platform === 'coupang' && p.affiliateTarget === 'product' &&
-      eligible(p) && !p.priceNote && recentPrice(p) && p.price >= 10000 && p.price < 30000);
+      eligible(p) && !p.priceNote && recentPrice(p) && p.price >= 10000 && p.price < 30000 &&
+      p.previous >= p.price && p.packCount > 1 && p.eachPrice);
     const curated = staples.flatMap(([id, label, match]) => {
       const p = pool.find(row => row.id === id && match.test(row.name));
       return p ? [{p, label}] : [];
     });
     const extra = pool.filter(p => (foodTest(p) || /세제|화장지|물티슈|샴푸|치약/.test(p.name)) &&
-      !curated.some(x => x.p === p)).sort((a,b) => Number(!!b.unit) - Number(!!a.unit) || sorts.reviews(a,b));
+      !curated.some(x => x.p === p)).sort((a,b) => Number(b.recordLow) - Number(a.recordLow) || sorts.price(a,b));
     return curated.concat(extra.map(p => ({p,label:title(p)}))).slice(0,3);
   }
   let showRecords = false;
@@ -270,7 +290,7 @@
   function renderRanks() {
     const pool = all.filter(p => eligible(p) && p.platform === 'coupang' &&
       p.affiliateTarget === 'product' && recentPrice(p) && fall(p) > 0);
-    const ranked = pool.sort((a,b) => fall(b) - fall(a) || sorts.reviews(a,b) || a.price - b.price).slice(0,3);
+    const ranked = pool.sort(byFall).slice(0,3);
     $('#watch-count').textContent = number(all.filter(p => p.platform === 'coupang').length);
     $('#drop-count').textContent = number(all.filter(groups['가격 하락']).length);
     $('#guarded').textContent = number(all.filter(p => p.suspect).length);
@@ -280,25 +300,25 @@
     $('#last-check').textContent = last ? (dayOf(last) === dayOf(Date.now()) ? time(last).slice(-5) : time(last)) : '대기 중';
     if (last) $('#last-check').dateTime = new Date(last).toISOString();
     const daily = dailyOffers();
+    $('#top3').hidden = !daily.length && !ranked.length;
     const records = (showRecords && ranked.length > 0) || !daily.length;
     const count = records ? ranked.length : daily.length;
-    $('#rank-title').innerHTML = (records ? '가격 하락' : '생활 특가') + (count ? ` <em>TOP ${count}</em>` : '');
+    $('#rank-title').innerHTML = records ? '가격 하락' + (count ? ` <em>TOP ${count}</em>` : '')
+      : `장보기 추천 <em>${count}선</em>`;
     $('#rank-basis').textContent = records ? (count ? '쿠팡 상품 직행 · 직전 확인가 대비 하락액순' : '현재 조건에 맞는 상품이 없어요.')
-      : '1~2만원대 장보기 추천 · 낱개 가격까지 확인하세요';
+      : '1~2만원대 묶음 상품 · 낱개 가격으로 비교하세요';
     $('#rank-switch').hidden = !daily.length || !ranked.length;
-    $('#rank-switch').innerHTML = (records ? '생활 특가' : '가격 하락') + ' TOP ' + (records ? daily.length : ranked.length) + icon('right');
+    $('#rank-switch').innerHTML = (records ? `장보기 추천 ${daily.length}선` : `가격 하락 TOP ${ranked.length}`) + icon('right');
     $('#daily-top').hidden = $('.rank-trust').hidden = records;
-    $('#record-top').hidden = $('.all-lows').hidden = !records;
+    $('#record-top').hidden = $('.all-lows').hidden = !records || !ranked.length;
     const top = records ? ranked.map(p => ({p, label:title(p)})) : daily;
     const panel = records ? $('#record-top') : $('#daily-top');
     (records ? $('#daily-top') : $('#record-top')).replaceChildren();
     panel.innerHTML = top.map(({p,label},i) => {
-      const reviews = p.rating && p.reviews ? '리뷰 ' + number(p.reviews) + (p.reviewsCapped ? '+' : '') : '';
-      const benefit = records ? won(fall(p)) + ' 하락' : perPiece(p) || p.unit ||
-        (fall(p) ? won(fall(p)) + ' 하락' : p.recordLow ? '기록 최저가' : reviews);
+      const benefit = records ? won(fall(p)) + ' 하락' : perPiece(p);
       return `<article class="card rank-item">
         <button class="product" data-item="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기" aria-haspopup="dialog">
-          <span class="thumb">${image(p,true)}<span class="rank">${i+1}</span></span>
+          <span class="thumb">${image(p,true)}${records ? `<span class="rank">${i+1}</span>` : ''}</span>
           <span class="rank-info">
             <span class="product-title">${esc(label)}</span>
             <span class="cost"><span>${number(p.price)}<small>원</small></span></span>
@@ -316,7 +336,8 @@
   function card(p, type = '', i = 0) {
     const short = type === 'short';
     const showLow = comparable(p) && p.price > p.lowest;
-    const comparison = showLow ? `<span class="low-compare">기록 최저가 ${won(p.lowest)}</span>` : '';
+    const comparison = showLow ? `<span class="low-compare">${recentPrice(p)
+      ? '기록 최저가보다 ' + won(p.price - p.lowest) + ' 높음' : '기록 최저가 ' + won(p.lowest)}</span>` : '';
     const caution = buyerNote(p);
     const contained = short && p.platform === 'coupang';
     const scene = p.platform === 'naver' && !['12286413318','12574486748','13746026729'].includes(p.id);
@@ -327,7 +348,7 @@
         </span>
         <span class="card-info">${storeName[p.platform]} ${rating(p)}</span>
         <span class="product-title">${esc(title(p))}</span>
-        ${buyingInfo(p)}${cost(p, !short)}${comparison}${condition(p)}
+        ${cost(p, !short)}${buyingInfo(p)}${comparison}${condition(p)}
         ${caution ? `<span class="buyer-note">${esc(caution)}</span>` : ''}
       </button>
       ${short ? '' : heart(p)}
@@ -518,8 +539,24 @@
       unitSelect.value = unitKey;
     }
     const note = $('#compare-note');
-    note.hidden = !byUnit;
-    if (byUnit) note.textContent = '상품 규격으로 계산하거나 판매처에서 제공한 단가를 같은 단위끼리 비교합니다.';
+    const guides = {
+      'compare-food':['cola', '콜라 용량별 비교'],
+      'compare-water':['water', '생수와 탄산수 비교'],
+      'compare-bulk':['home', '화장지·세제 비교'],
+      'compare-winter':['winter', '난방용품 고르는 법']
+    };
+    note.hidden = !scope && !byUnit;
+    const unitLabel = unitKey && (/^\d/.test(unitKey) ? unitKey : '1' + unitKey);
+    note.textContent = byUnit ? `${unitLabel}당 가격을 확인한 상품만 보여드려요.${group === 'compare-bulk' ? ' 길이·겹수와 농도도 확인하세요.' : ''}` :
+      sortBy.value === 'price' ? '상품가 기준이에요. 묶음 수량과 배송비도 확인하세요.' : '';
+    if (scope) {
+      const [slug, label] = guides[group];
+      const link = document.createElement('a');
+      link.href = '/compare/' + slug + '/';
+      link.textContent = label + ' →';
+      if (note.textContent) note.append(' ');
+      note.append(link);
+    }
     return byUnit ? rows.filter(p => p.unitKey === unitKey) : rows;
   }
   $('#compare-chips').onclick = e => {
@@ -667,7 +704,9 @@
       list = list.filter(p => safe(p) && p.price >= min && p.price < max);
     }
     list = comparisonList(list);
-    const sort = sorts[sortBy.value];
+    const dropList = group === '가격 하락';
+    sortBy.querySelector('[value="recommended"]').textContent = dropList ? '하락액순' : '추천순';
+    const sort = dropList && sortBy.value === 'recommended' ? byFall : sorts[sortBy.value];
     if (sort) list.sort(sort);
     results = list;
     $('#catalog-title').textContent = scope?.title || (group === '전체' ? (limited ? range.textContent : '전체 상품') : group);
@@ -750,6 +789,11 @@
     count.textContent = saved.size;
     $$('[data-save]').forEach(el => el.setAttribute('aria-pressed', saved.has(el.dataset.save)));
     if (drawer.open && drawerMode === 'saved') renderDrawer();
+    if (detail.open) {
+      const panel = detail.querySelector('.goal-panel');
+      const item = resolve(panel?.dataset.id);
+      if (item) panel.innerHTML = goalContents(item);
+    }
   }
   window.addEventListener('storage', e => {
     if (!e.key || e.key === savedKey) { saved = readSaved(); syncSaved(); }
@@ -764,29 +808,57 @@
     clearTimeout(timer);
     timer = setTimeout(() => el.classList.remove('show'), 2300);
   }
+  function saveItem(p) {
+    saved.set(p.id, {product_id:p.id, name:p.name, current_price:p.price, target_price:null, saved_at:new Date().toISOString()});
+  }
   function toggle(p) {
     if (saved.has(p.id)) {
       saved.delete(p.id);
       toast('찜 목록에서 삭제했습니다.');
     } else {
-      saved.set(p.id, { product_id:p.id, name:p.name, current_price:p.price, target_price:null, saved_at:new Date().toISOString() });
+      saveItem(p);
       toast('찜 목록에 담았습니다.');
     }
     syncSaved(true);
   }
-  function targetForm(p) {
+  function targetValue(p) {
     const goal = Number(saved.get(p.id)?.target_price);
-    const reached = goal > 0 && safe(p) && p.price <= goal;
-    const message = p.estimate ? '참고가 기준 도달' : '목표가 도달';
+    return Number.isSafeInteger(goal) && goal > 0 && goal <= 999999999 ? goal : null;
+  }
+  function goalStatus(p) {
+    const goal = targetValue(p);
+    if (!goal) return '';
+    const row = saved.get(p.id);
+    if (row.name && String(row.name).trim() !== p.name.trim()) return '상품명이 바뀌었어요. 구성을 다시 확인하세요.';
+    if (!safe(p) || !recentPrice(p)) return '최근 가격 확인 필요';
+    if (p.affiliateTarget === 'search') return '검색 결과에서 옵션과 가격을 확인하세요.';
+    if (p.estimate) return '토스 앱에서 실제 가격을 확인하세요.';
+    if (p.priceNote) return '판매처에서 적용 조건을 확인하세요.';
+    const gap = p.price - goal;
+    return gap > 0 ? '목표가까지 ' + won(gap) :
+      '목표가 도달' + (gap ? ' · ' + won(-gap) + ' 낮아요' : '');
+  }
+  function targetForm(p, inDetail = false) {
+    const goal = targetValue(p);
+    const message = goalStatus(p);
     return `<form class="target" data-goal="${esc(p.id)}">
-      <label>${reached ? '<b>' + message + '</b>' : '목표가'} <input type="number" step="1" min="1" max="999999999" inputmode="numeric" value="${goal || ''}" placeholder="희망 가격">원</label>
-      <button type="submit">저장</button></form>`;
+      ${!inDetail && message ? `<b>${message}</b>` : ''}
+      <label>목표가 <input type="number" step="1" min="1" max="999999999" inputmode="numeric" value="${goal || ''}"
+        placeholder="희망 가격" aria-label="${esc(title(p))} 목표가" ${goal ? '' : 'required'}>원</label>
+      <button type="submit">저장</button>${goal ? '<button type="button" data-clear-goal>해제</button>' : ''}
+    </form>`;
+  }
+  function goalContents(p) {
+    const goal = targetValue(p);
+    const label = goal ? goalStatus(p) : saved.has(p.id) ? '목표가 설정' : '찜하고 목표가 설정';
+    return `<summary><span>${label}</span>${icon('down')}</summary>
+      ${targetForm(p,true)}<small>이 브라우저에 저장돼요. 찜 목록에서 다시 확인하세요.</small>`;
   }
   function result(p, watch) {
     return `<article class="result">
       <button class="product" data-item="${esc(p.id)}">
         <span class="thumb">${image(p)}</span>
-        <span><span class="product-title">${esc(title(p))}</span>${cost(p, false)}${condition(p)}${cardNotice(p)}</span>
+        <span><span class="product-title">${esc(title(p))}</span>${cost(p, false)}${p.unit ? `<span class="result-unit">${esc(p.unit)}</span>` : ''}${condition(p)}${cardNotice(p)}</span>
       </button>${heart(p)}${watch ? targetForm(p) : ''}
     </article>`;
   }
@@ -843,6 +915,7 @@
       : '<strong>검색 결과가 없어요</strong>다른 상품명이나 브랜드로 검색해 보세요.';
     const list = watch ? rows : rows.slice(0, searchLimit);
     $('.drawer-body').innerHTML = `<p class="results-label" role="status">${heading}</p>` +
+      (watch && rows.length ? '<p class="saved-note">이 브라우저에 저장한 목표가와 최근 상품가를 비교해요. 배송비와 쿠폰은 별도예요.</p>' : '') +
       (rows.length ? list.map(p => result(p, watch)).join('') : `<div class="empty">${icon(watch ? 'heart' : 'search')}${empty}</div>`) +
       (rows.length > list.length ? '<button class="more" data-results>검색 결과 더 보기</button>' : '');
   }
@@ -863,14 +936,29 @@
   $('#recent').onclick = () => openDrawer('recent');
   input.oninput = () => { searchLimit = 12; renderDrawer(); $('.drawer-body').scrollTop = 0; };
   $('#search-form').onsubmit = e => { e.preventDefault(); input.blur(); renderDrawer(); };
-  drawer.addEventListener('submit', e => {
-    const id = e.target.dataset.goal;
-    if (!id || !saved.has(id)) return;
-    e.preventDefault();
-    const goal = e.target.querySelector('input').valueAsNumber;
-    saved.get(id).target_price = goal || null;
+  function setGoal(form, goal) {
+    const id = form.dataset.goal, item = resolve(id);
+    if (!item || (!goal && !saved.has(id))) return;
+    if (!saved.has(id)) saveItem(item);
+    const row = saved.get(id);
+    row.target_price = goal || null;
+    if (goal) row.name = item.name;
     toast(goal ? '목표가를 저장했습니다.' : '목표가를 해제했습니다.');
     syncSaved(true);
+    if (detail.open) {
+      const panel = detail.querySelector('.goal-panel');
+      panel.open = false;
+      panel.querySelector('summary').focus({preventScroll:true});
+    }
+  }
+  detail.addEventListener('toggle', e => {
+    const panel = e.target;
+    if (panel.open && panel.matches('.goal-panel')) panel.scrollIntoView({block:'nearest',behavior:'instant'});
+  }, true);
+  document.addEventListener('submit', e => {
+    if (!e.target.matches('.target[data-goal]')) return;
+    e.preventDefault();
+    setGoal(e.target, e.target.querySelector('input').valueAsNumber);
   });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !e.ctrlKey && !e.altKey && !e.metaKey && !detail.open && !drawer.open) {
@@ -882,12 +970,8 @@
   function openDetail(p) {
     const store = storeName[p.platform];
     const date = time(p.checkedAt);
-    const hasRange = comparable(p);
     const facts = [
       [p.referenceType, saving(p) ? won(p.reference) : ''],
-      ['직전가 대비 하락액', fall(p) ? won(fall(p)) : ''],
-      ['직전 확인가', p.previous && p.price !== p.previous ? won(p.previous) : ''],
-      ['기록 최저가', hasRange ? won(p.lowest) : ''],
       ['배송', p.shipping], ['참고가 출처', p.source],
       ['가격 기준일', p.platform === 'coupang' && p.priceDate ? sourceDay(p).replaceAll('-', '.') : ''],
       [p.estimate ? '참고가 기준일' : '가격 확인', date],
@@ -902,7 +986,7 @@
     const purchase = purchaseLink(p,'primary');
     const purchaseHint = p.affiliateTarget === 'search' ? '검색 결과에서 상품명과 옵션을 확인한 뒤 구매하세요.' :
       p.platform === 'coupang' && !p.affiliateTarget ? '쿠팡 검색 결과가 열릴 수 있어요. 상품명과 최종가를 확인하세요.' :
-      '최저가당 가입 없이 판매처로 이동해요. 배송비와 쿠폰 적용 후 결제 금액을 확인하세요.';
+      '배송비와 쿠폰 적용 후 최종 금액은 판매처에서 확인하세요.';
     document.body.append($('#toast'));
     detail.innerHTML = `<button class="icon-btn dialog-close" data-close aria-label="상품 상세 닫기" autofocus>${icon('close')}</button>
       <div class="detail-scroll">
@@ -910,10 +994,10 @@
         <div class="detail-info">
           <div class="card-info">${store} ${rating(p)}</div>
           <h2 id="detail-title">${esc(p.name)}</h2>
-          ${buyingInfo(p,true)}${cost(p)}
+          ${cost(p)}${buyingInfo(p,true)}
+          ${priceContext(p)}
+          <details class="goal-panel" data-id="${esc(p.id)}">${goalContents(p)}</details>
           ${caution ? `<p class="buyer-note">${esc(caution)}</p>` : ''}
-          ${hasRange ? `<p class="price-context">${icon('history')}${p.recordLow ? '현재가가 기록 최저가예요' :
-            p.price > p.lowest ? '기록 최저가보다 ' + won(p.price - p.lowest) + ' 높아요' : '추적 기간에 확인한 최저가 ' + won(p.lowest)}</p>` : ''}
           ${warning ? '<p class="warning">' + esc(warning) + '</p>' : ''}
           ${scene || p.description ? `<p class="description">${esc(scene || p.description)}</p>` : ''}
           <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -1016,6 +1100,8 @@
     }
     if (btn.hasAttribute('data-close')) {
       if (btn.closest('dialog') === detail) closeDetail(); else drawer.close();
+    } else if (btn.hasAttribute('data-clear-goal')) {
+      setGoal(btn.closest('.target'), null);
     } else if (btn.hasAttribute('data-clear-recent')) {
       saveRecent([]);
       $('#drawer [data-close]').focus({preventScroll:true});
