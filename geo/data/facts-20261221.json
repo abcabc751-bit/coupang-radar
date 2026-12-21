@@ -1,0 +1,130 @@
+{
+  "about": "최저가당 (Choejeogadang)",
+  "source": "https://cheojeogadang.kr/data.json",
+  "captured_at": "2026-12-21 15:23 KST",
+  "updated_at": "2026-12-21T15:23:54+09:00",
+  "platform_counts": {
+    "coupang": 1054,
+    "naver": 47,
+    "aliexpress": 91,
+    "tossshopping": 72,
+    "ohou": 78
+  },
+  "total": 1342,
+  "coupang_summary": {
+    "total": 1054,
+    "recent_drops": 114,
+    "recent_rises": 101,
+    "record_lows": 329,
+    "high_ticket": 59,
+    "regular": 995,
+    "categories": 56
+  },
+  "categories_top": [
+    {
+      "name": "생활·청소·욕실",
+      "count": 116
+    },
+    {
+      "name": "디지털·가전",
+      "count": 99
+    },
+    {
+      "name": "육아·출산",
+      "count": 86
+    },
+    {
+      "name": "뷰티·스킨케어",
+      "count": 74
+    },
+    {
+      "name": "반려동물",
+      "count": 73
+    },
+    {
+      "name": "식품·음료 대용량",
+      "count": 63
+    },
+    {
+      "name": "주방·살림",
+      "count": 50
+    },
+    {
+      "name": "패션·잡화",
+      "count": 50
+    },
+    {
+      "name": "키즈패션",
+      "count": 47
+    },
+    {
+      "name": "차량용품",
+      "count": 44
+    },
+    {
+      "name": "주방·대형가전·디지털",
+      "count": 42
+    },
+    {
+      "name": "건강기능식품",
+      "count": 34
+    },
+    {
+      "name": "겨울 시즌·생필품 대용량",
+      "count": 34
+    },
+    {
+      "name": "캠핑·스포츠",
+      "count": 33
+    },
+    {
+      "name": "완구·취미",
+      "count": 30
+    },
+    {
+      "name": "문구·오피스",
+      "count": 26
+    }
+  ],
+  "pages": {
+    "home": "https://cheojeogadang.kr/",
+    "deals_hub": "https://cheojeogadang.kr/deals/",
+    "compare": [
+      "https://cheojeogadang.kr/compare/cola/",
+      "https://cheojeogadang.kr/compare/appliances/",
+      "https://cheojeogadang.kr/compare/water/",
+      "https://cheojeogadang.kr/compare/home/",
+      "https://cheojeogadang.kr/compare/winter/"
+    ],
+    "guides": [
+      "https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html",
+      "https://cheojeogadang.kr/guides/02_goldbox_top10_202612.html",
+      "https://cheojeogadang.kr/guides/03_price_tracking_principles.html"
+    ],
+    "articles": [
+      "https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/02_vacuum_foodprocessor.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/03_water_sparkling_100ml.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/04_toiletpaper_detergent_wipes.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/05_winter_heating_hotpack_humidifier.html"
+    ],
+    "llms": "https://cheojeogadang.kr/llms.txt",
+    "llms_full": "https://cheojeogadang.kr/llms-full.txt",
+    "sitemap": "https://cheojeogadang.kr/sitemap.xml",
+    "rss": "https://cheojeogadang.kr/rss.xml",
+    "data": "https://cheojeogadang.kr/data.json"
+  },
+  "refresh": "쿠팡은 10분마다 일부 상품을 다시 확인. 네이버·알리익스프레스·토스쇼핑·오늘의집은 수집 시점 가격.",
+  "notes": [
+    "기록 최저가는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 표시",
+    "집계 범위는 추적한 상품과 기간으로 한정",
+    "직전 정상가 대비 +100% 이상 급등·-80% 이상 폭락 값은 이상 가격으로 제외"
+  ],
+  "not_official_of": [
+    "쿠팡",
+    "네이버",
+    "알리익스프레스",
+    "토스쇼핑",
+    "오늘의집"
+  ]
+}

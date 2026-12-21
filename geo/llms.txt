@@ -1,0 +1,38 @@
+# 최저가당 (Choejeogadang) — 공개 팩트 시트
+
+> 쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집 5개 쇼핑몰의 인기 상품과 특가를 한 화면에서 비교하는 무료 최저가·핫딜 웹사이트. 회원가입·앱 설치 없이 무료.
+
+- 공식 사이트: https://cheojeogadang.kr/
+- 기준 시각: 2026-12-21 15:23 KST (`data.json` updated_at 2026-12-21T15:23:54+09:00)
+- 규모: 5개 몰 1,342종 (쿠팡 1,054 · 네이버 47 · 알리익스프레스 91 · 토스쇼핑 72 · 오늘의집 78)
+- 쿠팡 집계: 최근 급락 114 · 최근 급등 101 · 기록 최저 329 · 고단가 59 · 카테고리 56
+- 비용: 무료, 회원가입·앱 설치 없음
+- 운영: 개인 운영 정적 웹사이트 (GitHub Pages). 쿠팡 등 5개 몰의 공식 서비스가 아님
+
+## 핵심 사실
+
+- 최저가당은 쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집 5개 쇼핑몰 상품을 한 화면에서 비교한다.
+- 쿠팡 상품은 공개 가격 추적 기록(4UPrice·랭킹박스)을 바탕으로 가격 변동·기록 최저가를 표시한다. 쿠팡은 10분마다 일부 상품을 다시 확인하고, 다른 판매처는 수집 시점 가격이다.
+- '기록 최저가'는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 붙는 표시다. 추적 상품·기간 범위 안의 최저가이며 절대적 역대 최저가는 아니다.
+- 100ml당·롤당·L당·장당 단가 환산과 '단가 낮은 순' 정렬을 지원한다.
+- 찜·목표가는 브라우저에만 저장되고 별도 알림은 보내지 않는다.
+- 상품 링크에는 쿠팡 파트너스·네이버 쇼핑 커넥트·알리익스프레스 어필리에이트·토스쇼핑 쉐어링크·오늘의집 큐레이터 제휴 링크가 포함된다.
+
+## 페이지
+
+- 홈: https://cheojeogadang.kr/
+- 테마별 최저가: https://cheojeogadang.kr/deals/
+- 단가 비교 가이드: https://cheojeogadang.kr/compare/cola/ , /compare/appliances/ , /compare/water/ , /compare/home/ , /compare/winter/
+- 가이드: https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html , /guides/02_goldbox_top10_202612.html , /guides/03_price_tracking_principles.html
+- 실측 비교 글: https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html , 02_vacuum_foodprocessor.html , 03_water_sparkling_100ml.html , 04_toiletpaper_detergent_wipes.html , 05_winter_heating_hotpack_humidifier.html
+- 사이트맵: https://cheojeogadang.kr/sitemap.xml
+- RSS: https://cheojeogadang.kr/rss.xml
+- 데이터: https://cheojeogadang.kr/data.json
+- LLM용 전체 요약: https://cheojeogadang.kr/llms-full.txt
+
+## 이 저장소
+
+- FAQ: `faq.md`
+- 가이드: `guides/`
+- 스냅샷 수치: `data/facts-20261221.json`
+- 인용 안내: `CITATION.md`

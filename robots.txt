@@ -1,7 +1,5 @@
-# robots.txt — 최저가당 (GEO: 검색엔진 + AI 크롤러 허용)
-# 배포 위치(제안): https://cheojeogadang.kr/robots.txt
-# ※ robots.txt는 원래 호스트 루트에서만 읽힙니다. 커스텀 도메인 연결 시 도메인 루트에,
-#   지금은 이 파일을 사이트 폴더 루트에 두고(검색엔진이 경로 robots를 무시할 수 있음) GSC·Bing에 sitemap을 직접 제출합니다.
+# robots.txt — 최저가당 (검색엔진 + AI 크롤러 허용)
+# https://cheojeogadang.kr/robots.txt
 
 User-agent: *
 Allow: /
