@@ -76,10 +76,10 @@ def check_feed(raw, revision, report, warnings, errors):
     updated = stamp(feed)
     age = (datetime.now(timezone.utc) - updated).total_seconds()
     report.append(f'Feed age in minutes: {int(age / 60)}')
-    if age > 1800:
-        warnings.append('Price feed is more than 30 minutes old. Check the external collector.')
     if age > 14400:
         warnings.append('Price feed delay exceeds four hours. Check the collection schedule and account.')
+    elif age > 120 * 60:
+        warnings.append('Price feed is more than two hours old. Check the external collector.')
     if age < -300:
         warnings.append('Feed timestamp is in the future.')
     if revision:

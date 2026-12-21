@@ -933,7 +933,9 @@
     if (!cached) fetching = true;
     try {
       const {updatedAt, items, flashIds = []} = await window.loadCatalog({cached});
-      const delayed = Date.now() - Date.parse(updatedAt) > 30 * 60000;
+      // Ten-minute checks sample six items. Full sweeps can wait 90 minutes,
+      // plus the next sample and about 20 minutes to collect and publish.
+      const delayed = Date.now() - Date.parse(updatedAt) > 120 * 60000;
       const revision = JSON.stringify([updatedAt, items, flashIds, dayOf(Date.now()), delayed]);
       if (!cached) $('#loading-error').hidden = true;
       clearTimeout(expiryTimer);

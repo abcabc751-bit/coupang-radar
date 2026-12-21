@@ -60,6 +60,17 @@ async function check() {
   assert.equal(lookup(await load()).price,123);
   primary.toss = [];
   assert.equal(lookup(await load()),undefined);
+  primary.toss = [{...row, price_krw:null, price_source:'rankingbox.kr', price_as_of:'2026-12-20'}];
+  const unpriced = await load();
+  const missing = lookup(unpriced);
+  assert.equal(missing.checkedAt,null);
+  assert.equal(missing.source,'');
+  assert.equal(missing.priceNote,'');
+  assert.equal(missing.discount,null);
+  assert(!unpriced.flashIds.includes(row.id));
+  primary.toss = [{...row, price_as_of:'2026-12-19'}];
+  assert.equal(lookup(await load()).checkedAt,'2026-12-19');
+  primary.toss = [];
   supplement.backup = [];
   supplement.offers = [row];
   assert.equal(lookup(await load()).url,row.affiliate_url);

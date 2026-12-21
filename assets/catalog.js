@@ -247,11 +247,11 @@
     const subcategory = row.subcategory || parts.join(' · ') || fallback?.subcategory || '';
     const lowest = compare && row.price_history_len !== 0 ? positive(row.lowest_price_krw) : null;
     const highest = positive(row.highest_price_krw);
-    const source = estimate && ['rankingbox.kr','dealbago.com','jirum-alarm.com','humong.net'].includes(row.price_source)
+    const source = estimate && price && ['rankingbox.kr','dealbago.com','jirum-alarm.com','humong.net'].includes(row.price_source)
       ? row.price_source : '';
     let priceNote = row.priceNote || row.price_note || fallback?.priceNote || '';
-    if (estimate) priceNote = !price ? '가격은 토스 앱에서 확인하세요.' : '외부 가격 추적 서비스의 참고가입니다. 최종 가격은 토스 앱에서 확인하세요.';
-    if (stale) priceNote = '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.';
+    if (estimate) priceNote = price ? '외부 가격 추적 서비스의 참고가입니다. 최종 가격은 토스 앱에서 확인하세요.' : '';
+    if (stale && price) priceNote = '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.';
     if (expired) priceNote = '특가가 종료됐습니다. 현재 가격은 판매처에서 확인하세요.';
     const item = {
       id, platform, name, image, url, affiliateTarget,
@@ -274,7 +274,9 @@
       shipping: row.shipping || '', unit: row.unit_text || row.unit_note || '',
       priceNote,
       observedAt: row.updated_at || row.collected_at || row.checked_at || row.verified_at || null,
-      checkedAt: (estimate && row.price_as_of) || row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
+      // A Toss listing can be collected without observing a price.
+      checkedAt: estimate ? (price && row.price_as_of || null)
+        : row.updated_at || row.checked_at || row.verified_at || row.collected_at || null
     };
     item.hotDeal = row.is_hot_deal === true && (row.price_history_len !== 0 || savings > 0) && Boolean(canFeature(item));
     return item;
