@@ -3,7 +3,7 @@
 - 확인한 main 커밋 [5377818](https://github.com/abcabc751-bit/coupang-radar/commit/537781832b74c3deb92cb6c7b993f4e0c139d68f)
 - 상품 데이터 갱신 시각 2026-12-21 15:23:54 KST
 - 보완 목록 0건 · 백업 241건 · 검증 경고 0건
-- 최근 소유자 댓글 [이슈 #1](https://github.com/abcabc751-bit/coupang-radar/issues/1#issuecomment-7902963209) · 2026-12-21 14:48:18 KST
+- 최근 소유자 댓글 [이슈 #1](https://github.com/abcabc751-bit/coupang-radar/issues/1#issuecomment-7903765788) · 2026-12-21 15:29:38 KST
 
 ## data.json 기준 상품 수
 
