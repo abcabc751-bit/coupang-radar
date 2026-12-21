@@ -169,15 +169,22 @@
     const category = String(row.category || '');
     if (/가전|디지털|전자기기/.test(category) ||
         /옵션|택\s*\d|선택|랜덤|추정|정수기|가습기|머신|냉장고|전기|충전|전동|무선|디스펜서/.test(text)) return null;
+    const pack = cp && Number.isSafeInteger(price) ? packagePricing(text, category, price) : null;
     const provided = row.unit_text || row.unit_note;
     if (provided) {
       const quote = String(provided).trim().match(/^([1-9]\d{0,3})?\s*(ml|g|롤|매|개|팩|병|캔|봉|포|장)\s*당\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*원$/i);
       if (!quote) return null;
       const [, size = '1', unit, won] = quote;
       const key = (size !== '1' || /^(ml|g)$/i.test(unit) ? size : '') + unit.toLowerCase();
-      return unitQuote(key, Number(won.replaceAll(',', '')));
+      const quotePrice = unitQuote(key, Number(won.replaceAll(',', '')));
+      if (!quotePrice) return null;
+      if (pack && pack.key === key && Math.round(pack.amount) !== Math.round(quotePrice.amount)) return null;
+      return {...pack, ...quotePrice};
     }
-    if (!cp || !Number.isSafeInteger(price)) return null;
+    return pack;
+  }
+
+  function packagePricing(text, category, price) {
     if (/세트|혼합|증정|사은품|구성|이상|이하|약\s*\d|총\s*\d|[+~∼/]|[0-9]\s*[-,]\s*\d|\d+\s*종|박스|묶음|포트|용기|물병|텀블러|보관함/.test(text)) return null;
     const food = /^(식품|음료|과자|간식|생수|유제품)/.test(category.trim()) ||
       /생수|삼다수|백산수|탐사수|심층수|분유|두유|탄산수|음료|콜라|사이다|주스|컵라면|커피믹스|캡슐커피|견과|과자|초콜릿/.test(text);
@@ -212,22 +219,46 @@
       }
     }
     if (!/^[)\s]*$/.test(spec.slice(cursor)) || !countKey || count > 100000) return null;
-    if (!size) return parts.length <= 2 && count > 1 ? unitQuote(countKey, price / count) : null;
+    if (!size && (parts.length > 2 || count < 2)) return null;
     // "과자 200g 10개입" can mean 200g in total. Require multiplication
     // or an individual drink/coffee serving for these inner-pack counts.
     const innerPack = parts.some(p => p[2].endsWith('입') && Number(p[1]) > 1);
-    if (innerPack && !/[x×*]\s*\d+/.test(spec) &&
+    if (size && innerPack && !/[x×*]\s*\d+/.test(spec) &&
         !(key === '100ml' || (size <= 20 && /커피믹스|캡슐커피|콤부차/.test(text)))) return null;
-    return unitQuote(key, price * 100 / (count * size));
+    const quote = size ? unitQuote(key, price * 100 / (count * size)) : unitQuote(countKey, price / count);
+    // Package costs always use the actual selling price, never a rounded
+    // 100ml/100g quote. A roll or a sheet isn't a saleable pack.
+    const each = Math.round(price / count);
+    if (!quote || count < 2 || each < 1 || !/^(개|봉|병|캔|팩|포)$/.test(countKey) ||
+        parts.some(p => /^(롤|매입?|장)$/.test(p[2]))) return quote;
+    return {...quote, packCount:count, eachUnit:countKey, eachPrice:each};
   }
 
-  // Some old percentages stayed in the feed after a price change. Only
-  // retain a published rate if the current price and reference support it.
+  // A newly collected row may still quote a price from an earlier date.
+  // Check both dates in Korea and tolerate month/day-only sources at New Year.
+  function recentObservation(row, now) {
+    const day = ms => new Date(ms + 32400000).toISOString().slice(0, 10);
+    const recent = [day(now), day(now - 86400000)];
+    const checked = row.checked_at || row.verified_at || row.collected_at || row.updated_at;
+    const stamp = checked ? Date.parse(/^\d{4}-\d\d-\d\d$/.test(checked) ? checked + 'T00:00:00+09:00' : checked) : now;
+    if (!Number.isFinite(stamp) || stamp > now || !recent.includes(day(stamp))) return false;
+    const date = row.price_as_of || row.source_as_of;
+    if (!date) return Boolean(checked);
+    const parts = String(date).match(/^(?:(\d{4})[.-]\s*)?(\d{1,2})(?:[.-]|월)\s*(\d{1,2})[.일]?$/);
+    if (!parts) {
+      const ms = Date.parse(date);
+      return Number.isFinite(ms) && ms <= now && recent.includes(day(ms)) && day(ms) <= day(stamp);
+    }
+    const suffix = '-' + parts[2].padStart(2,'0') + '-' + parts[3].padStart(2,'0');
+    return recent.some(d => d <= day(stamp) && d.endsWith(suffix) && (parts[1] ? d.startsWith(parts[1]) : Boolean(checked)));
+  }
+
+  // Exact limits for percentages rounded to whole or fractional points.
   function discountRate(price, reference, published) {
-    if (!price || !reference || price >= reference) return null;
-    const calculated = 100 * (1 - price / reference);
-    return positive(published) && Math.abs(published - calculated) < 1
-      ? published : positive(Math.round(calculated * 10) / 10);
+    if (!price || !reference || price >= reference || !positive(published) || published >= 100) return null;
+    const tolerance = Number.isInteger(published) ? 0.5 : 0.05;
+    const rate = 100 * (reference - price) / reference;
+    return Math.abs(published - rate) <= tolerance + 1e-10 ? published : null;
   }
 
   const hosts = {
@@ -284,23 +315,25 @@
     const stale = expired || stalePrice(row);
     // Toss prices are third-party observations. Don't infer savings or records.
     const estimate = platform === 'toss';
-    const compare = !suspect && !expired && !estimate;
+    const compare = !suspect && !stale && !estimate;
     const listed = cp ? row.price_now : row.price ?? (isAli ? row.price_now : null);
     const original = cp ? row.price_ref : row.list_price ?? (isAli ? row.price_orig_krw : null);
     const price = expired ? null : positive(row.price_krw ?? listed);
     // The feed sometimes reconstructs a list price from a rounded percent.
     // This is not an observed reference and cannot support a savings amount.
-    const reference = compare && !/역산|추정/.test(row.price_ref_basis || '')
-      ? positive(row.original_price_krw ?? original) : null;
+    const recent = compare && Number.isSafeInteger(price) && recentObservation(row, now);
+    const basis = [row.price_ref_basis, row.price_ref_type].join(' ');
+    const candidate = row.original_price_krw ?? original;
+    const verified = recent && Number.isSafeInteger(candidate) && !/역산|추정|미확인|불명|예상|estimate|unknown/i.test(basis);
+    const discount = verified ? discountRate(price, candidate, row.discount_pct) : null;
+    const reference = discount ? candidate : null;
     // A reference price is not necessarily a list price or a historical mean.
     const referenceType = ['정가','평균가','최근 30일 최고가'].includes(row.price_ref_type)
       ? row.price_ref_type : platform === 'ohou' ? '정가' : '참고가';
-    const rawSaving = reference && price && reference > price ? reference - price : 0;
-    const consistent = !positive(row.discount_pct) ||
-      Math.abs(row.discount_pct - 100 * rawSaving / reference) < 1;
-    const savings = !stale && compare && consistent ? rawSaving : 0;
+    const savings = reference ? reference - price : 0;
     const count = row.review_count ?? row.reviews;
-    const reviews = Number.isInteger(count) && count >= 0 ? count : null;
+    const reviews = Number.isSafeInteger(count) && count >= 0 ? count : null;
+    const rating = positive(row.rating) && row.rating <= 5 ? row.rating : null;
     const oldLink = cp ? shortsLinks[id] || row.coupang_url : nv ? row.short_url
       : isAli ? row.tracking_link || row.url : row.url;
     const affiliate = secureLink(row.affiliate_url, platform);
@@ -328,17 +361,20 @@
       priceDate: row.price_as_of || row.source_as_of || row.verified_at || '',
       // Some collectors only supply the category path (e.g. 식품 > 음료 > 커피).
       foodGroup: row.main_category || (category.trim() === '식품' ? parts.at(-1)?.trim() : '') || '',
-      discount: consistent ? discountRate(price, reference, row.discount_pct) : null,
+      discount,
       lowest,
       // One observation can equal both extremes. Require a distinct comparison price.
       recordLow: !stale && row.is_record_low === true && lowest !== null && price === lowest && highest > price,
       highest,
       drop: compare && !stale && row.badge_type === 'drop' && row.last_change?.delta_krw < 0 ? -row.last_change.delta_krw : null,
-      suspect, stale, rating: positive(row.rating), reviews,
+      suspect, stale, rating, reviews,
       reviewsCapped: cp && reviews === 9999,
       category, subcategory, brand: row.brand || '',
       description: fallback?.description || describe({name, unit_text: unit && row.unit_text ? unit.text : ''}, id),
       shipping: row.shipping || '', unit: unit?.text || null, unitKey: unit?.key || null, unitPrice: unit?.amount ?? null,
+      packCount: recent ? unit?.packCount ?? null : null,
+      eachUnit: recent ? unit?.eachUnit ?? null : null,
+      eachPrice: recent ? unit?.eachPrice ?? null : null,
       priceNote,
       observedAt: row.updated_at || row.collected_at || row.checked_at || row.verified_at || null,
       // A Toss listing can be collected without observing a price.
@@ -427,7 +463,8 @@
   }
 
   async function latestFeed() {
-    const [live] = await Promise.all([readFeed('./data.json?t=' + Date.now()), syncPartners()]);
+    const feedPath = location.pathname?.startsWith('/compare/') ? '/data.json?t=' : './data.json?t=';
+    const [live] = await Promise.all([readFeed(feedPath + Date.now()), syncPartners()]);
     const confirmed = supplement?.confirmed;
     // The backup is an immutable revision, never a URL supplied in an issue.
     if (/^[0-9a-f]{40}$/.test(confirmed?.revision) &&

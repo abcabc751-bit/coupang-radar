@@ -632,7 +632,7 @@ dialog #toast{position:absolute;bottom:105px}
 @media(max-width:580px){
   .proof-bar{gap:11px;padding:14px 0 12px}
   #pulse{font-size:12px;gap:4px 11px;justify-content:flex-start}
-  #pulse .total-check{display:none}
+  #pulse .guard-count{display:none}
   #pulse .update{order:-2}
   #pulse #delay-note{order:2;margin:0;font-size:11px;padding:0 6px}
   #compare-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -773,9 +773,9 @@ dialog #toast{position:absolute;bottom:105px}
 #rank-switch,.all-lows{font-weight:640;color:#455570}
 #rank-switch .icon,.all-lows .icon{width:15px;height:15px}
 .all-lows{align-self:center;margin-top:5px;color:#075adc}
-#daily-top .rank-item{display:flex;align-items:center;gap:8px}
-#daily-top .product{min-width:0;flex:1}
-#daily-top .product-title{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#top3 .rank-item{display:flex;align-items:center;gap:8px}
+#top3 .product{min-width:0;flex:1}
+#top3 .product-title{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 #top3 .rank-buy{display:flex;align-items:center;justify-content:center;background:#065ee3;color:white;border-radius:11px;gap:4px;min-height:42px;font-size:14px;font-weight:680;line-height:1.25;white-space:nowrap;padding:7px 11px}
 #top3 .rank-buy .icon{display:block;width:15px;height:15px;color:inherit;stroke-width:2}
 .buying-info{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;line-height:1.4;margin:0 0 6px}
@@ -795,7 +795,10 @@ dialog #toast{position:absolute;bottom:105px}
   #rank-switch:hover,.compare-sort button:hover{box-shadow:inset 0 0 0 1px #8197ac}
 }
 @media(max-width:980px){
-  #daily-top .rank-item{flex-direction:column;align-items:stretch}
+  #top3 .rank-item{flex-direction:column;align-items:stretch}
+  #top3 .rank-item .product{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+  #top3 .rank-item .product-title{white-space:normal;min-height:2.72em;-webkit-line-clamp:2}
+  #top3 .rank-drop{min-height:1.5em}
   .highlights #picks{order:-1}
 }
 @media(max-width:760px){
@@ -814,4 +817,61 @@ dialog #toast{position:absolute;bottom:105px}
 @media(max-width:370px){
   #top3 .rank-buy{font-size:12px}
   .compare-sort button{font-size:12px;padding:6px 8px}
+}
+
+/* Price context and shopping guides */
+#pulse{column-gap:12px}
+#rank-switch{min-height:35px;border-radius:12px;background:#eaf3ff;color:#0057cb;padding:5px 9px}
+#top3 .rank-drop{font-variant-numeric:tabular-nums}
+#record-top .rank-drop{color:#065dd8}
+#rank-basis{line-height:1.46}
+.price-policy{margin:14px auto 0;color:#506079;font-size:13px;text-align:center;line-height:1.55}
+.price-policy p>span:first-child{white-space:nowrap}
+.price-policy .partner-line{margin-top:3px;font-size:inherit;color:inherit}
+.price-policy a{text-decoration:underline;text-underline-offset:2px;white-space:nowrap;font-weight:650}
+.buyer-note{color:#556478;font-size:13px;line-height:1.45;margin-top:5px;letter-spacing:-.02em}
+.detail-info .buyer-note{margin-top:11px;color:#74400f;background:#fff5e8;border-radius:10px;padding:10px 13px;font-size:14px}
+.shop-card .rating,.hero-trust .rating{gap:3px;flex-wrap:wrap}
+.shop-card .card-info{gap:6px;flex-wrap:wrap}
+#feature-sub{line-height:1.35}
+.reading-list{margin:0 0 36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.reading-list a{display:block;padding:19px 16px 21px;min-width:0;background:linear-gradient(135deg,#eef5ff,#f7faff);border-radius:16px;line-height:1.4}
+.reading-list b{display:block;color:#064fbf;font-size:17px}
+.reading-list b::after{content:"↗";margin-left:5px}
+.reading-list span{display:block;color:#435574;margin-top:8px;font-size:14px}
+.reading-list a:hover{box-shadow:inset 0 0 0 1px #83b2ff}
+#guide>h2{margin-bottom:17px}
+@media(max-width:1150px){
+  .reading-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rank-head h2{font-size:20px}
+}
+@media(max-width:760px){
+  .price-policy{font-size:12px;text-align:left}
+  .price-policy p>span:first-child{white-space:normal}
+  .price-policy .partner-line{margin-top:6px}
+  .reading-list{grid-template-columns:1fr 1fr;gap:8px}
+  .reading-list a{padding:15px 13px}
+  .reading-list b{font-size:15px}
+  .reading-list span{font-size:13px}
+  .reading-list a:last-child{grid-column:1/-1}
+  .buyer-note{font-size:12px}
+  #pulse{column-gap:9px}
+  #rank-switch{font-size:12px;gap:0}
+  #rank-basis{margin-top:5px}
+}
+@media(max-width:580px){
+  #feature-sub{width:62%;font-size:clamp(12px,3.32vw,15px)}
+  .hero-trust{gap:6px}
+  .hero-trust .rating span{font-size:11px}
+  .shop-card .rating,.shop-card .rating span{font-size:11.5px}
+}
+@media(max-width:370px){
+  .rank-head h2{font-size:17px}
+  #pulse{font-size:11px;column-gap:6px}
+  #pulse .update{font-size:0}
+  #pulse .update b,#pulse .update time{font-size:11px}
+  #pulse .update b::before{content:"쿠팡 "}
+  #pulse .update b::after{content:"개 · "}
+  #rank-switch{font-size:11.5px;padding-inline:6px}
+  #rank-basis{font-size:11.5px}
 }

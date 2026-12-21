@@ -15,11 +15,15 @@ let now = Date.parse(row.deal_ends_at) - 1000;
 const primary = {updated_at:row.updated_at, naver:[{product_id:'NAVER',name:'Naver',price:20}], items: [{product_id:'BASE',name:'Base',price_now:10}]};
 const supplement = {schema:1, backup:[row], offers:[]};
 let offline = false, primaryDown = false;
+let requestedFeed;
 const browser = {
   window:{}, location:{hostname:'cheojeogadang.kr'}, URL, AbortController, setTimeout, clearTimeout,
   Date: class extends Date { static now() { return now; } },
   fetch: async (url, options) => {
-    if (url.startsWith('./data.json?')) return {ok:!primaryDown, json:async()=>primary};
+    if (/^\.?\/data\.json\?t=/.test(url)) {
+      requestedFeed = url;
+      return {ok:!primaryDown, json:async()=>primary};
+    }
     if (url.endsWith('/main/data.json')) return {ok:true, json:async()=>primary};
     if (url.endsWith('/data.json')) return {ok:true, json:async()=>({...primary,items:[{product_id:'BACKUP',name:'Saved'}]})};
     if (offline) throw Error('offline');
@@ -56,7 +60,7 @@ async function checkUnits(load) {
   ];
   const start = primary.items.length;
   const add = (name, price_now, extra) => primary.items.push({
-    name, price_now, product_id:'U'+primary.items.length, category:'식품', ...extra
+    name, price_now, product_id:'U'+primary.items.length, category:'식품', checked_at:row.updated_at, ...extra
   });
   for (const entry of cases) add(entry[0], entry[1], entry[5]);
   for (const [name, extra] of excluded) add(name, 12000, extra);
@@ -67,9 +71,17 @@ async function checkUnits(load) {
     assert(Math.abs(p.unitPrice - amount) < 1e-8,name);
     assert.equal(p.unit,text,name);
   });
+  const packet = p => [p.packCount,p.eachUnit,p.eachPrice];
+  const noPacket = [null,null,null];
+  for (const [i, expected] of [
+    [0,[12,'개',1393]], [1,[24,'병',529]], [2,[24,'개',538]], [3,[48,'개',291]],
+    [5,noPacket], [6,noPacket], [7,noPacket], [8,[50,'개',596]], [9,[12,'팩',1000]],
+    [10,noPacket], [11,noPacket]
+  ]) assert.deepEqual(packet(units.get('U'+(start+i))),expected,cases[i][0]);
   excluded.forEach(([name],i)=>{
     const p = units.get('U'+(start+cases.length+i));
     assert.deepEqual([p.unit,p.unitKey,p.unitPrice],[null,null,null],name);
+    assert.deepEqual(packet(p),noPacket,name);
   });
   primary.items.length = start;
   console.log('Unit pricing checks passed:', cases.length, 'quotes,', excluded.length, 'excluded.');
@@ -78,11 +90,26 @@ async function checkUnits(load) {
 async function check() {
   const load = browser.window.loadCatalog;
   await checkUnits(load);
+  assert.equal(requestedFeed,'./data.json?t='+now);
+  browser.location.pathname = '/compare/example/';
+  await load();
+  assert.equal(requestedFeed,'/data.json?t='+now);
+  browser.location.pathname = '/';
   const lookup = (catalog) => catalog.items.find(p=>p.id===row.id);
   const sample = {name:'Price', price_now:1500, price_ref:2000, price_ref_type:'평균가',
-    discount_pct:25, is_record_low:true, lowest_price_krw:1500, highest_price_krw:2000};
+    checked_at:row.updated_at, discount_pct:25, is_record_low:true, lowest_price_krw:1500, highest_price_krw:2000};
   for (const [id, fields] of Object.entries({
     MATCH:{}, MISMATCH:{discount_pct:72}, GUESSED:{price_ref_basis:'할인율에서 역산'},
+    WHOLE:{price_now:1510}, BAD_WHOLE:{price_now:1511},
+    TENTH:{price_now:1499,discount_pct:25.1}, BAD_TENTH:{discount_pct:25.1},
+    NO_REF:{price_ref:null,price_prev:3000}, NO_RATE:{discount_pct:null},
+    ZERO_RATE:{discount_pct:0}, BAD_REF:{price_ref_type:'미확인'},
+    NO_DATE:{checked_at:null}, FUTURE:{checked_at:'2026-12-21T09:00:00+09:00'},
+    YESTERDAY:{source_as_of:'12월 19일',name:'컵라면 90g 12봉',price_now:8990},
+    OLD:{source_as_of:'2026. 12. 18.',name:'컵라면 90g 12봉'},
+    OLD_CHECK:{checked_at:'2026-12-18T23:59:59+09:00'},
+    REVIEW:{rating:4.5,review_count:9999}, REVIEW_HIGH:{rating:5,review_count:10000},
+    BAD_REVIEW:{rating:5.1,review_count:1.5}, BAD_COUNT:{rating:0,review_count:-1},
     SUSPECT:{suspect_price_change:true}, STALE:{source_as_of:'stale'},
     FIRST:{price_history_len:0}, NOTLOW:{lowest_price_krw:1200},
     FLAT:{highest_price_krw:1500}, NOHIGH:{highest_price_krw:null},
@@ -96,12 +123,34 @@ async function check() {
   assert.equal(prices.get('MATCH').savings,500);
   assert.equal(prices.get('MATCH').referenceType,'평균가');
   assert(prices.get('MATCH').recordLow);
+  assert.equal(prices.get('WHOLE').discount,25);
+  assert.equal(prices.get('TENTH').discount,25.1);
+  assert.equal(prices.get('NO_REF').previous,3000);
+  assert.equal(prices.get('YESTERDAY').eachUnit,'봉');
+  assert.equal(prices.get('YESTERDAY').eachPrice,749);
+  assert.equal(prices.get('OLD').unit,'100g당 139원');
+  assert.equal(prices.get('OLD').eachPrice,null);
+  assert.equal(prices.get('REVIEW').reviews,9999);
+  assert.equal(prices.get('REVIEW').rating,4.5);
+  assert(prices.get('REVIEW').reviewsCapped);
+  assert(!prices.get('REVIEW_HIGH').reviewsCapped);
+  for (const id of ['BAD_REVIEW','BAD_COUNT']) {
+    assert.equal(prices.get(id).rating,null);
+    assert.equal(prices.get(id).reviews,null);
+  }
   assert.equal(prices.get('PATH').foodGroup,'차');
   assert.equal(prices.get('GROUP').foodGroup,'커피·차');
   assert.equal(prices.get('SEARCH').affiliateTarget,'search');
   assert.equal(prices.get('PRODUCT').affiliateTarget,'product');
   for (const id of ['UNVERIFIED','REJECTED']) assert.equal(prices.get(id).affiliateTarget,null);
-  for (const id of ['MISMATCH','GUESSED','SUSPECT','STALE']) assert.equal(prices.get(id).savings,0);
+  for (const id of ['MISMATCH','GUESSED','SUSPECT','STALE','BAD_WHOLE','BAD_TENTH',
+      'NO_REF','NO_RATE','ZERO_RATE','BAD_REF','NO_DATE','FUTURE','OLD','OLD_CHECK']) {
+    const p = prices.get(id);
+    assert.equal(p.savings,0,id);
+    assert.equal(p.discount,null,id);
+    assert.equal(p.reference,null,id);
+    assert(p.price > 0,id);
+  }
   for (const id of ['FIRST','NOTLOW','SUSPECT','STALE','FLAT','NOHIGH']) assert(!prices.get(id).recordLow);
   primaryDown=true;
   assert((await load()).items.some(p=>p.id==='BASE'));

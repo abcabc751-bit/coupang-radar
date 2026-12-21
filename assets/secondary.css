@@ -295,6 +295,51 @@ footer.site-foot { border-top: 1px solid var(--line); font-size: 13px; padding: 
   .hub-card:hover img, .thumb:hover img { transform: none }
 }
 
+/* The theme header points to a single, dated offer in the collection. */
+.theme-hero { padding-block: clamp(26px,3vw,42px) }
+.theme-hero .hero-photo[src^="/assets_naver/"] { aspect-ratio: 1; height: auto; top: 50%; translate: 0 -50%; border-radius: 16px; mix-blend-mode: normal }
+.theme-hero h1 { font-size: 17px; font-weight: 650; color: #40506b; margin: 0 0 16px; padding: 0 }
+.theme-hero h1::before { content: none }
+.theme-hero .pick-label { margin: 0 0 4px; color: #0054d0; font-weight: 740; font-size: 15px }
+.pick-label span { font-weight: 610 }
+.theme-hero h2 { margin-bottom: 12px; font-size: clamp(27px,3vw,40px) }
+.theme-hero .lead { font-weight: 600; color: #233550; margin-bottom: 3px }
+.pick-tip { font-size: 15px; color: #4e5f75; margin: 0 }
+.pick-action { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px }
+.pick-action strong { font-size: clamp(24px,2.3vw,32px); font-weight: 795; letter-spacing: -.05em }
+#pick-go { border-radius: 32px; border: none; background: var(--dark); color: #fff; cursor: pointer; min-height: 44px; padding: 8px 19px; font: inherit; font-weight: 670; letter-spacing: -.03em }
+#pick-go:hover { background: #0054cf }
+#pick-go:focus-visible, #theme-pick:focus { outline: 3px solid #005de1; outline-offset: 5px }
+.theme-hero.no-pick > :not(h1, .meta) { display: none }
+.theme-hero.no-pick h1 { font-size: 24px; margin: 0 }
+.theme-notice { display: grid; gap: 3px; margin: 15px 0 0; color: #536175; font-size: 13px; line-height: 1.5 }
+.theme-notice p { margin: 0 }
+.theme-notice + #items { margin-top: 34px }
+.price .orig::before { content: "참고가 "; font-size: .94em }
+@media (max-width: 780px) {
+  .theme-hero :is(h1,.pick-label,h2) { padding-right: 110px }
+  .theme-hero .hero-photo[src^="/assets_naver/"] { top: 23px; translate: none; border-radius: 12px }
+  .theme-hero h1 { font-size: 15px; margin-bottom: 12px }
+  .theme-hero h2 { font-size: 25px; min-height: 2.5em }
+  .theme-hero .hero-photo { top: 25px; width: 104px; height: 104px; right: 18px }
+  .pick-tip { font-size: 14px }
+  .theme-notice { font-size: 12px }
+  .theme-notice + #items { margin-top: 26px }
+}
+@media (max-width: 600px) {
+  .theme-hero { padding: 20px 17px }
+  .theme-hero :is(h1,.pick-label,h2) { padding-right: 85px }
+  .theme-hero .hero-photo { width: 82px; height: 88px; right: 13px; top: 21px }
+  .theme-hero h1 { font-size: 13px; margin-bottom: 13px }
+  .theme-hero .pick-label { font-size: 13px }
+  .theme-hero h2 { font-size: 21px; margin-bottom: 10px }
+  .pick-tip { font-size: 13px }
+  .pick-action { margin-top: 13px; gap: 7px 12px }
+  .pick-action strong { font-size: 22px }
+  #pick-go { font-size: 14px; padding-inline: 12px }
+  .theme-hero .meta { margin-top: 10px }
+}
+
 /* Motion is decorative. No content depends on transitions or scripting. */
 @keyframes page-enter {
   from { opacity: .12; transform: translateY(18px) }

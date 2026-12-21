@@ -37,11 +37,11 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/shop.css?v=17">
-<script defer src="assets/catalog.js?v=17"></script>
+<link rel="stylesheet" href="assets/shop.css?v=18">
+<script defer src="assets/catalog.js?v=18"></script>
 <link rel="stylesheet" href="assets/motion.css?v=14">
 <script defer src="assets/motion.js?v=14"></script>
-<script defer src="assets/shop.js?v=17"></script>
+<script defer src="assets/shop.js?v=18"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -262,10 +262,10 @@
 <main class="wrap">
   <div class="proof-bar">
     <div id="pulse" role="status" aria-live="polite">
-      <span class="update" hidden>최근 확인 <time id="last-check"></time></span>
-      <span class="total-check">전체 갱신 <time data-updated-at></time></span>
+      <span class="update" hidden>쿠팡 <b id="watch-count">—</b>개 · <time id="last-check"></time> 확인</span>
+      <a href="#drops">가격 하락 <b id="drop-count">—</b>개</a>
       <span id="delay-note" hidden>전체 갱신 지연</span>
-      <span>이상 가격 <b id="guarded">—</b>건 제외</span>
+      <span class="guard-count">이상 가격 <b id="guarded">—</b>건 제외</span>
       <a href="#lows" title="공개 가격 추적 기간 내 최저가 상품">기록 최저가 <b id="low-count">—</b>개</a>
     </div>
     <div id="compare-chips" role="group" aria-label="품목별 가격 비교">
@@ -321,7 +321,7 @@
   <section id="picks" aria-labelledby="rank-title">
     <div class="rank-head">
       <h2 id="rank-title">생활 특가 <em>TOP 3</em></h2>
-      <button id="rank-switch" aria-controls="daily-top record-top">기록 최저가 <svg class="icon"><use href="#right"/></svg></button>
+      <button id="rank-switch" aria-controls="daily-top record-top">가격 하락 TOP 3 <svg class="icon"><use href="#right"/></svg></button>
     </div>
     <p id="rank-basis">1~2만원대 음료·식품·생필품</p>
     <div id="top3" aria-busy="true">
@@ -329,10 +329,13 @@
       <div id="record-top" hidden></div>
     </div>
     <span class="rank-trust">구매 전 쿠팡에서 옵션과 최종가를 확인하세요.</span>
-    <a class="all-lows" href="#lows" hidden>기록 최저가 전체 보기 <svg class="icon"><use href="#right"/></svg></a>
+    <a class="all-lows" href="#drops" hidden>가격 하락 상품 전체 보기 <svg class="icon"><use href="#right"/></svg></a>
   </section>
   </div>
-  <p class="partner-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6q0 6-8 10-8-4-8-10V6l8-3Zm-4 9 3 3 5-6"/></svg><span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
+  <div class="price-policy">
+    <p>쿠팡은 10분마다 일부 상품을 확인합니다. 다른 판매처는 수집 시점 가격입니다. <span>전체 갱신 <time data-updated-at></time></span></p>
+    <p class="partner-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6q0 6-8 10-8-4-8-10V6l8-3Zm-4 9 3 3 5-6"/></svg><span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 네이버·알리·토스·오늘의집 제휴 링크도 포함합니다. <a href="#partners">제휴 안내</a></span></p>
+  </div>
   <div id="loading-error" role="alert" hidden>가격 정보를 불러오지 못했습니다. <button id="retry">다시 시도</button></div>
   <noscript>가격 확인과 상품 검색에는 자바스크립트가 필요합니다. <a href="/deals/">테마별 최저가 보기</a></noscript>
 
@@ -408,7 +411,15 @@
   </section>
 
   <section class="area guide" id="guide">
-    <div class="section-head"><h2>최저가당이 고르는 기준</h2><a class="more-link" href="/deals/">테마별 특가 <svg class="icon"><use href="#right"/></svg></a></div>
+    <div class="section-head"><h2>사기 전에 비교해요</h2><a class="more-link" href="/deals/">테마별 특가 <svg class="icon"><use href="#right"/></svg></a></div>
+    <nav class="reading-list" aria-label="상품 비교 가이드">
+      <a href="/compare/cola/"><b>콜라 한 캔</b><span>코카콜라와 펩시, 용량이 다를 때</span></a>
+      <a href="/compare/water/"><b>생수와 탄산수</b><span>작은 병과 큰 병을 100ml로 비교</span></a>
+      <a href="/compare/home/"><b>화장지·세제·물티슈</b><span>한 롤의 길이와 한 팩의 매수</span></a>
+      <a href="/compare/appliances/"><b>청소기와 음식물처리기</b><span>사용 공간과 소모품 확인하기</span></a>
+      <a href="/compare/winter/"><b>난방과 가습</b><span>사용 장소별로 고르는 겨울 용품</span></a>
+    </nav>
+    <h2>최저가당이 고르는 기준</h2>
     <div class="rules">
       <a href="guides/03_price_tracking_principles.html"><span>01</span><h3>가격 기록부터 확인해요</h3><p>쿠팡 상품의 현재가를 이전 가격과 비교해 추적 기간 중 가장 낮은 가격을 찾습니다.</p>가격 추적 방법 <svg class="icon"><use href="#external"/></svg></a>
       <a href="guides/01_coupang_essentials_lowest_price.html"><span>02</span><h3>할인 기준을 함께 보여줘요</h3><p>할인율을 계산한 참고가를 함께 적고, 가격이 비정상적으로 변한 상품은 할인 추천에서 뺍니다.</p>생필품 가격 비교법 <svg class="icon"><use href="#external"/></svg></a>
@@ -429,7 +440,7 @@
       <a class="logo" href="#home"><img width="27" height="27" src="assets/mark.svg" alt="">최저가당</a>
       <nav aria-label="하단 메뉴"><a href="/deals/">테마별 최저가</a><a href="#naver">네이버 특가</a><a href="#toss">토스쇼핑</a><a href="#ohou">오늘의집</a><a href="#guide">쇼핑 가이드</a><a href="rss.xml">RSS</a></nav>
     </div>
-    <div class="disclosure">
+    <div class="disclosure" id="partners">
       <p data-notice="coupang">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p data-notice="naver">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
       <p data-notice="ali">알리익스프레스 어필리에이트 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>

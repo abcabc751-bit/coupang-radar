@@ -1,6 +1,16 @@
 // Keep the published sponsored href usable before the feed loads or if it is offline.
 (() => {
   'use strict';
+  // Reuse the existing card and its tracked merchant link for the theme pick.
+  const jump = document.getElementById('pick-go');
+  const pick = document.getElementById('theme-pick');
+  if (jump && pick) {
+    jump.hidden = false;
+    jump.addEventListener('click', () => {
+      pick.focus({preventScroll:true});
+      pick.scrollIntoView({block:'center', behavior:'instant'});
+    });
+  }
   const anchors = [...document.querySelectorAll('a[data-cp-id][data-cr-platform="coupang"]')];
   if (!anchors.length) return;
   const shortLink = /^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9_-]{5,64}$/;
@@ -24,7 +34,8 @@
     const {price_now: price, price_ref: reference, discount_pct: discount} = row;
     if (!Number.isSafeInteger(price) || !Number.isSafeInteger(reference) || price <= 0 ||
         price >= reference || !Number.isFinite(discount) || discount <= 0 || discount >= 100 ||
-        Math.abs((1 - price / reference) * 100 - discount) > 0.051) return 0;
+        Math.abs((1 - price / reference) * 100 - discount) >
+          (Number.isInteger(discount) ? 0.5 : 0.05) + 1e-8) return 0;
     const label = selector => card.querySelector('.price ' + selector)?.textContent.trim();
     if (label('.now') !== price.toLocaleString('ko-KR') + '원' ||
         label('.orig') !== reference.toLocaleString('ko-KR') + '원' ||
@@ -58,6 +69,10 @@
         if (row.coupang_url && String(row.coupang_url).split('?')[0] !== 'https://www.coupang.com/vp/products/' + id) continue;
         const card = a.closest('[data-product-id]');
         if (card && card.dataset.productId !== id) continue;
+        if (card && card === pick && (row.affiliate_target !== 'product' ||
+            row.suspect_price_change || row.stale || row.is_stale || row.source_as_of === 'stale')) {
+          document.querySelector('.theme-hero')?.classList.add('no-pick');
+        }
         const changed = a.href !== row.affiliate_url;
         a.href = row.affiliate_url;
         if (row.affiliate_target === 'search') {

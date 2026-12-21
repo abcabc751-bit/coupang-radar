@@ -1,0 +1,51 @@
+@font-face{font-family:Pretendard;src:url(fonts/PretendardVariable.woff2) format("woff2");font-display:swap;font-weight:45 920}
+*{box-sizing:border-box}
+body{margin:0;color:#132039;background:#fff;font:500 16px/1.62 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #4183eb;outline-offset:3px}
+header,main{width:min(980px,90%);margin:auto}
+header,.logo,nav,li,.buy{display:flex;align-items:center}
+header{height:76px;justify-content:space-between;font-weight:680;border-bottom:1px solid #e4e9f3}
+.logo{font-size:24px;font-weight:850;gap:7px}
+.logo img{width:32px}
+nav{margin:24px 0 34px;gap:8px;flex-wrap:wrap}
+nav a{font-size:15px;font-weight:650;padding:9px 16px;background:#f3f6fa;border-radius:12px}
+nav a[aria-current],nav a:hover{background:#172237;color:white}
+h1,h2,p,ul{margin:0}
+h1,h2{line-height:1.28;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(29px,4.3vw,45px);margin:10px 0 18px;font-weight:820}
+.intro{max-width:820px}
+.intro small{font-size:15px;font-weight:720;color:#0059df}
+.intro p{font-size:19px;color:#405574}
+aside{margin:26px 0 22px;background:linear-gradient(115deg,#e7f1ff,#f1f7ff);padding:26px 32px;border-radius:20px}
+aside h2{font-size:21px;color:#064fae;margin-bottom:8px}
+.notices,.basis,.muted,.note,.pack{line-height:1.5;font-size:14px;color:#566780}
+.notices{margin:16px 0;font-size:13px}
+#observed{font-weight:680;margin-bottom:4px}
+section{margin:44px 0}
+section h2{font-size:26px;margin-bottom:6px}
+section>p{color:#475a73}
+ul{padding:0;margin-top:17px;border-top:2px solid #192944;list-style:none}
+li{padding:21px 0;gap:23px;border-bottom:1px solid #e1e6ee}
+.info,.value{display:grid;gap:3px}
+.info,.details{flex:1}
+.details{font-weight:690;font-size:17px}
+.details:hover,footer a:hover{color:#0057d4;text-decoration:underline}
+.value{min-width:210px;text-align:right;font-variant-numeric:tabular-nums}
+.amount{font-size:20px;line-height:1.35}
+.units{color:#00715e;font-weight:680;font-size:15px}
+.note{color:#814414}
+.buy{color:white;background:#095bdd;font-weight:685;min-height:46px;border-radius:12px;justify-content:center;width:165px;font-size:15px}
+.buy:hover{background:#0043b4}
+footer{margin:42px 0}
+footer a{color:#0059df;font-weight:700;margin-right:16px}
+@media(max-width:790px){
+  header{height:62px}.logo{font-size:21px}.logo img{width:27px}
+  nav{gap:6px;margin:18px 0 25px}nav a{padding:8px 11px;font-size:13px}
+  .intro p{font-size:16px}aside{padding:20px;margin:21px 0}aside h2{font-size:19px}
+  section{margin:34px 0}section h2{font-size:22px}
+  li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px}
+  .info{grid-column:1/-1}.value{min-width:0;text-align:left}.buy{font-size:14px;width:auto;padding:8px 11px}
+  .notices,.basis,.muted,.note,.pack,.units{font-size:13px}
+}
+@media(max-width:360px){li{grid-template-columns:1fr}}
