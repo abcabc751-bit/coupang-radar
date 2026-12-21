@@ -242,6 +242,7 @@
     const [category, ...parts] = String(row.category || fallback?.category || '').split('>');
     const subcategory = row.subcategory || parts.join(' · ') || fallback?.subcategory || '';
     const lowest = compare && row.price_history_len !== 0 ? positive(row.lowest_price_krw) : null;
+    const highest = positive(row.highest_price_krw);
     const source = estimate && ['rankingbox.kr','dealbago.com','jirum-alarm.com','humong.net'].includes(row.price_source)
       ? row.price_source : '';
     let priceNote = row.priceNote || row.price_note || fallback?.priceNote || '';
@@ -254,11 +255,13 @@
       price, reference, previous: compare ? positive(row.price_prev) : null,
       estimate, source, expiresAt, expired, referenceType, savings,
       priceDate: row.price_as_of || row.source_as_of || row.verified_at || '',
-      foodGroup: row.main_category || '',
+      // Some collectors only supply the category path (e.g. 식품 > 음료 > 커피).
+      foodGroup: row.main_category || (category.trim() === '식품' ? parts.at(-1)?.trim() : '') || '',
       discount: consistent ? discountRate(price, reference, row.discount_pct) : null,
       lowest,
-      recordLow: !stale && row.is_record_low === true && lowest !== null && price === lowest,
-      highest: positive(row.highest_price_krw),
+      // One observation can equal both extremes. Require a distinct comparison price.
+      recordLow: !stale && row.is_record_low === true && lowest !== null && price === lowest && highest > price,
+      highest,
       drop: compare && !stale && row.badge_type === 'drop' && row.last_change?.delta_krw < 0 ? -row.last_change.delta_krw : null,
       suspect, stale, rating: positive(row.rating), reviews,
       reviewsCapped: cp && reviews === 9999,

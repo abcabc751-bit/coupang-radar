@@ -35,14 +35,18 @@ async function check() {
   for (const [id, fields] of Object.entries({
     MATCH:{}, MISMATCH:{discount_pct:72}, GUESSED:{price_ref_basis:'할인율에서 역산'},
     SUSPECT:{suspect_price_change:true}, STALE:{source_as_of:'stale'},
-    FIRST:{price_history_len:0}, NOTLOW:{lowest_price_krw:1200}
+    FIRST:{price_history_len:0}, NOTLOW:{lowest_price_krw:1200},
+    FLAT:{highest_price_krw:1500}, NOHIGH:{highest_price_krw:null},
+    PATH:{category:'식품 > 음료 > 차'}, GROUP:{category:'식품 > 음료 > 차', main_category:'커피·차'}
   })) primary.items.push({...sample,product_id:id,...fields});
   const prices = new Map((await load()).items.map(p=>[p.id,p]));
   assert.equal(prices.get('MATCH').savings,500);
   assert.equal(prices.get('MATCH').referenceType,'평균가');
   assert(prices.get('MATCH').recordLow);
+  assert.equal(prices.get('PATH').foodGroup,'차');
+  assert.equal(prices.get('GROUP').foodGroup,'커피·차');
   for (const id of ['MISMATCH','GUESSED','SUSPECT','STALE']) assert.equal(prices.get(id).savings,0);
-  for (const id of ['FIRST','NOTLOW','SUSPECT','STALE']) assert(!prices.get(id).recordLow);
+  for (const id of ['FIRST','NOTLOW','SUSPECT','STALE','FLAT','NOHIGH']) assert(!prices.get(id).recordLow);
   primaryDown=true;
   assert((await load()).items.some(p=>p.id==='BASE'));
   primaryDown=false;

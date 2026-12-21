@@ -89,10 +89,14 @@
     fade.finished.catch(()=>{}).then(()=>layer.remove());
   }
   function arrive(direction, count, next) {
+    const countChanged = total !== count;
     total = count;
     advance = next;
     bar.style.setProperty('--position',String(Number($('#current').textContent) / total));
-    if (entered && !direction) return;
+    if (entered && !direction) {
+      if (countChanged) resetTimer();
+      return;
+    }
     const first = !entered;
     entered = true;
     resetTimer();
