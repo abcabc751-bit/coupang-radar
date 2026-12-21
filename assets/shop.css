@@ -60,7 +60,7 @@ img{display:block;max-width:100%}
 .deal-label .icon:last-child{width:15px;stroke-width:2.4}
 #feature-title,#feature-sub{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .feature .record{font:700 14px/1.2 var(--font);letter-spacing:-.025em;background:#fff;color:#0056dc;padding:6px 9px;border-radius:8px;align-self:center}
-h1{font-size:clamp(38px,4vw,55px);line-height:1.18;font-weight:815;letter-spacing:-.055em}
+#feature-title{font-size:clamp(38px,4vw,55px);line-height:1.18;font-weight:815;letter-spacing:-.055em}
 #feature-sub{font-size:clamp(18px,1.6vw,22px);color:#515e72;line-height:1.45;margin-top:8px;font-weight:530}
 #feature-price{margin:22px 0 23px;min-height:42px}
 .cost{display:flex;align-items:baseline;gap:9px;font:760 21px/1.3 var(--num);letter-spacing:-.05em;font-variant-numeric:tabular-nums;flex-wrap:wrap}
@@ -347,7 +347,7 @@ dialog #toast{position:absolute;bottom:105px}
   .stage{padding-bottom:37px}
   .deal-label{font-size:14px;gap:3px;margin-bottom:9px}
   .deal-label .icon{width:17px}
-  h1{font-size:4.7vw}
+  #feature-title{font-size:4.7vw}
   #feature-sub{font-size:16px}
   #feature-price{min-height:30px;margin:14px 0 17px}
   .feature .cost{font-size:23px;gap:8px}
@@ -421,7 +421,7 @@ dialog #toast{position:absolute;bottom:105px}
   .feature{--indent:6.5%;height:clamp(394px,110vw,470px);background-size:158% 76%;background-position:90% bottom;background-color:#eaf2ff}
   .feature::before{content:"";position:absolute;inset:0 0 auto;height:57%;background:linear-gradient(#e9f2ff 48%,#e9f2ff00);z-index:-1}
   .stage{align-items:start;padding-top:24px}
-  h1{font-size:clamp(28px,8.3vw,37px);font-weight:810}
+  #feature-title{font-size:clamp(28px,8.3vw,37px);font-weight:810}
   .deal-label{margin-bottom:6px}
   #feature-sub{font-size:16px;line-height:1.35;margin-top:4px}
   #feature-price{margin:13px 0 16px}
@@ -550,7 +550,7 @@ dialog #toast{position:absolute;bottom:105px}
 @media(min-width:981px){
   .highlights .feature{height:100%;min-height:448px;--indent:5.6%}
   .highlights .stage{padding-bottom:42px}
-  .highlights h1{font-size:clamp(30px,3vw,42px)}
+  #feature-title{font-size:clamp(30px,3vw,42px)}
   #feature-sub{font-size:clamp(16px,1.45vw,20px)}
   .highlights .feature-art{width:48%;right:1%}
   .highlights #feature-img{width:90%}
@@ -624,7 +624,7 @@ dialog #toast{position:absolute;bottom:105px}
   .rank-trust{margin-top:12px}
   .highlights .feature{height:342px}
   .highlights .stage{padding-bottom:50px}
-  .highlights h1{font-size:34px}
+  #feature-title{font-size:34px}
   #feature-price{margin:13px 0 15px}
   .shop-card .saving{font-size:13px}
   .rail .card-buy{font-size:14px}
@@ -639,7 +639,7 @@ dialog #toast{position:absolute;bottom:105px}
   #top3 .product-title{font-size:14px}
   #top3 .cost{font-size:18px}
   .highlights .feature{height:304px}
-  .highlights h1{font-size:30px}
+  #feature-title{font-size:30px}
   #feature-info{font-size:14px}
   .hero-trust{font-size:12px}
   .partner-line{font-size:12px;align-items:flex-start}
@@ -680,7 +680,7 @@ dialog #toast{position:absolute;bottom:105px}
   .highlights .feature{height:clamp(260px,69vw,315px);--indent:5.5%;border-radius:20px;background-size:124% 100%}
   .highlights .stage{padding-top:18px}
   .highlights .feature-copy{width:100%;display:flex;flex-direction:column;align-items:flex-start}
-  .highlights h1{font-size:clamp(21px,5.95vw,30px);width:62%}
+  #feature-title{font-size:clamp(21px,5.95vw,30px);width:62%}
   .highlights .feature-art{width:42%;height:63%;top:9%;right:1%}
   .highlights #feature-img{width:97%;height:89%}
   .highlights .token{top:8%;right:4%;width:11%}
@@ -913,4 +913,82 @@ dialog #toast{position:absolute;bottom:105px}
   #rank-basis{font-size:11.5px}
   .price-context{font-size:12.5px}
   .target button{padding-inline:8px}
+}
+
+/* One current price drop, with the same order as the list under it. */
+#top-deal{
+  display:grid;grid-template-columns:51% 49%;grid-template-rows:auto auto auto;
+  align-content:center;position:relative;isolation:isolate;overflow:hidden;
+  margin:24px 0 6px;padding:clamp(40px,4.4vw,64px) 5.5%;border-radius:30px;
+  min-height:clamp(450px,60svh,580px);background:linear-gradient(114deg,#eef5ff 21%,#e3efff 62%,#d6e7ff);
+}
+#top-deal::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 43% 62% at 75% 66%,#fff 22%,transparent 97%)}
+.top-stamp,.top-stamp span,.top-now,.top-change,#top-buy,#top-more{display:flex;align-items:center}
+.top-stamp{gap:15px;flex-wrap:wrap;font-size:14px;font-weight:560;color:#51637a}
+.top-stamp span{padding:7px 13px;gap:6px;background:#fff;color:#075bda;font-size:15px;line-height:1.4;font-weight:760;border-radius:30px}
+.top-stamp svg{width:19px;height:19px;stroke-width:2.4}
+.top-copy{margin:22px 0 27px;min-width:0}
+#top-name,#top-spec{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#top-name{font-size:clamp(30px,3.05vw,44px);font-weight:800;line-height:1.21;letter-spacing:-.05em;text-wrap:balance}
+#top-spec{margin-top:9px;font-size:17px;color:#43536c;line-height:1.5}
+.top-now{gap:12px;flex-wrap:wrap;margin-top:22px}
+#top-price{font-size:clamp(34px,3.3vw,48px);font-weight:820;line-height:1.15;letter-spacing:-.05em}
+#top-low{font-size:14px;font-weight:740;padding:4px 9px;color:#0055ce;border-radius:8px;background:#fff}
+.top-change{flex-wrap:wrap;column-gap:5px;font-size:17px;color:#52627b;margin-top:7px}
+#top-difference{margin-left:6px;font-weight:740;color:#c43230}
+#top-unit{margin-top:4px;font-size:17px;font-weight:660;color:#24476d}
+.top-photo{position:absolute;width:46%;right:3.5%;top:5%;bottom:5%;display:grid;place-items:center;mix-blend-mode:multiply}
+.top-photo img{position:absolute;object-fit:contain;height:100%;width:100%;user-select:none}
+.top-photo .icon{width:30%;height:30%;color:#9ab8e4}
+.top-action{width:min(340px,100%)}
+.top-action p{text-align:center;color:#526582;font-size:12px}
+@media(min-width:981px){
+  #top-deal{min-height:clamp(450px,100svh - 270px,680px)}
+}
+#top-buy,#top-more{justify-content:center;gap:10px;font-weight:720}
+#top-buy{min-height:58px;padding:10px 12px;border-radius:16px;background:#045fe8;color:white;font-size:19px;box-shadow:0 8px 18px #0754d61f}
+#top-more{margin-top:9px;min-height:40px;color:#40587a;font-size:15px;gap:5px;font-weight:620}
+#top-more .icon{width:17px}
+.top-stamp,.top-copy,.top-action{grid-column:1}
+@media(hover:hover){
+  #top-buy:hover{background:#004ec6;transform:translateY(-2px)}
+  #top-more:hover{color:#0056cd;text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:960px){
+  #top-deal{grid-template-columns:53% 47%;padding-inline:4.5%}
+  .top-stamp{font-size:13px;gap:9px}
+  .top-stamp span{font-size:14px;padding:7px 10px}
+  #top-spec,.top-change,#top-unit{font-size:15px}
+  .top-photo{right:2%;width:44%}
+}
+@media(max-width:700px){
+  #top-deal{display:flex;flex-direction:column;min-height:0;padding:18px 5% 9px;border-radius:22px;margin:14px 0 0;background:linear-gradient(155deg,#daeaff,#f0f6ff 65%)}
+  #top-deal::before{background:radial-gradient(ellipse 66% 32% at 50% 28%,#fff 24%,transparent 95%)}
+  .top-photo{position:relative;inset:auto;width:100%;height:clamp(135px,28svh,275px);margin:0}
+  .top-stamp{justify-content:space-between;gap:5px}
+  .top-copy{margin:4px 0 17px}
+  #top-name{font-size:clamp(21px,5.8vw,27px);text-wrap:pretty}
+  #top-spec{margin-top:5px;font-size:14px}
+  .top-now{margin-top:13px;gap:7px}
+  #top-price{font-size:31px}
+  .top-change{margin-top:3px;font-size:15px}
+  #top-unit{margin-top:1px;font-size:14px}
+  .top-action{width:100%}
+  #top-buy{min-height:51px;font-size:17px;border-radius:14px}
+  #top-more{margin-top:4px;font-size:14px}
+}
+@media(max-width:360px),(max-width:700px) and (max-height:710px){
+  #top-deal{margin-top:9px;padding-top:11px;padding-bottom:4px}
+  .top-stamp{font-size:12px}
+  .top-stamp span{font-size:12px;gap:4px;padding:5px 8px}
+  .top-stamp svg{width:16px;height:16px}
+  .top-photo{height:clamp(112px,23svh,170px)}
+  #top-spec{-webkit-line-clamp:1;font-size:13px}
+  .top-now{margin-top:8px}
+  #top-price{font-size:27px}
+  .top-change{font-size:13px}
+  #top-difference{margin-left:1px}
+  .top-copy{margin-bottom:12px}
+  #top-buy{min-height:45px;font-size:16px}
+  #top-more{margin-top:1px}
 }

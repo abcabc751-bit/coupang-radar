@@ -16,6 +16,7 @@
  *   - 봇/크롤러(navigator.webdriver, 대표 봇 UA, HeadlessChrome)와 ?noself=1(저장됨)은 방문·클릭·보조 모두 제외.
  *   - 메인 카운터(방문·클릭)는 기존 키를 그대로 사용하고, 아래 보조 카운터를 함께 hit한다.
  *       플랫폼별 클릭: coupang-radar-click-coupang / -naver / -ali / -toss / -ohou / -klook
+ *       홈 첫 상품 바로가기 클릭: coupang-radar-click-home_top1 (기존 클릭의 부분집합)
  *       유입경로별 방문(방문 30분 쿨다운 시 1회): coupang-radar-src-youtube / -naver / -google / -daum / -direct / -other
  *       쇼츠 직결 진입: coupang-radar-item-landing  (?item= 또는 #item-{id}, 30분 쿨다운)
  *   - 같은 브라우저 방문은 30분 쿨다운(방문 1회·유입경로 1회). 클릭은 800ms 디바운스.
@@ -31,6 +32,7 @@
     NAMESPACE: 'abcabc751-bit.github.io',
     VISIT_KEY: 'coupang-radar-visit',
     CLICK_KEY: 'coupang-radar-click',
+    HOME_TOP1_KEY: 'coupang-radar-click-home_top1',
     CLICK_KEYS: {
       coupang: 'coupang-radar-click-coupang',
       naver: 'coupang-radar-click-naver',
@@ -351,24 +353,29 @@
   function normalizePlatform(p) {
     return typeof p === 'string' && Object.prototype.hasOwnProperty.call(CFG.CLICK_KEYS, p) ? p : 'coupang';
   }
-  function sendClick(platform) {
+  function sendClick(click) {
     fire('hit', CFG.CLICK_KEY);                 /* 기존 메인 클릭 카운터 유지 */
-    var aux = CFG.CLICK_KEYS[platform];
+    var aux = CFG.CLICK_KEYS[click.platform];
     if (aux) fire('hit', aux);
+    if (click.homeTop1) fire('hit', CFG.HOME_TOP1_KEY);
   }
-  function trackClick(platform) {
+  function trackClick(platform, placement) {
     try {
       if (isBot() || isNoSelf()) return false;
-      platform = normalizePlatform(platform);
       if (ipState.checked && ipState.excluded) return false;
       var now = Date.now();
       if (now - lastClickTs < CFG.CLICK_DEBOUNCE_MS) return false;
       lastClickTs = now;
+      /* 유입 ref와 분리하고, IP 확인 중에도 클릭별 위치만 보관한다. */
+      var click = {
+        platform: normalizePlatform(platform),
+        homeTop1: platform === 'coupang' && placement === 'home_top1'
+      };
       if (ipState.checked) {
-        sendClick(platform);
+        sendClick(click);
       } else {
         /* IP 확인이 아직 끝나지 않음 → 콜백에서 제외 IP가 아닐 때만 전송 */
-        pendingClicks.push(platform);
+        pendingClicks.push(click);
         getClientIp();
       }
       return true;
@@ -406,7 +413,7 @@
       if (!a) return;
       var plat = platformOf(a);
       if (!plat) return;
-      trackClick(plat);
+      trackClick(plat, a.getAttribute('data-cr-placement'));
     } catch (e) {}
   }
 

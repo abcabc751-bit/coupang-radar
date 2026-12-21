@@ -302,11 +302,64 @@
     return curated.concat(extra.map(p => ({p,label:title(p)}))).slice(0,3);
   }
   let showRecords = false;
-  $('#rank-switch').onclick = () => { showRecords = !showRecords; renderRanks(); };
-  function renderRanks() {
+  let ranked = [], rankedToday = false;
+  function rankDrops(delayed) {
     const pool = all.filter(p => eligible(p) && p.platform === 'coupang' &&
-      p.affiliateTarget === 'product' && recentPrice(p) && fall(p) > 0);
-    const ranked = pool.sort(byFall).slice(0,3);
+      p.affiliateTarget === 'product' && !p.priceNote && !p.estimate && recentPrice(p) &&
+      Date.parse(p.checkedAt) <= Date.now() && fall(p) > 0).sort(byFall);
+    const current = delayed ? [] : pool.filter(p => today(p) && dayOf(p.checkedAt) === dayOf(Date.now()));
+    rankedToday = current.length > 0;
+    ranked = (rankedToday ? current : pool).slice(0,3);
+  }
+  const topImage = $('#top-image');
+  topImage.onerror = () => {
+    topImage.hidden = true;
+    topImage.nextElementSibling.removeAttribute('hidden');
+  };
+  function renderTopDeal() {
+    const section = $('#top-deal'), buy = $('#top-buy');
+    section.hidden = !rankedToday;
+    if (!rankedToday) {
+      buy.removeAttribute('href');
+      return;
+    }
+    const p = ranked[0];
+    // This comparison uses the previous observation, never the seller's list price.
+    const difference = fall(p);
+    const pct = +(100 * difference / p.previous).toFixed(1);
+    const [name, ...options] = p.name.split(/,\s+/);
+    const tv = name.match(/^(.{3,32} (?:UHD|QLED|OLED|LED) TV) /i);
+    $('#top-name').textContent = tv ? tv[1] : name;
+    $('#top-name').title = p.name;
+    $('#top-spec').textContent = options.join(' · ');
+    $('#top-spec').hidden = !options.length;
+    $('#top-time').textContent = '쿠팡 ' + time(p.checkedAt).slice(-5) + ' 확인';
+    $('#top-time').dateTime = p.checkedAt;
+    $('#top-price').textContent = won(p.price);
+    $('#top-low').hidden = !p.recordLow;
+    $('#top-before').textContent = won(p.previous);
+    $('#top-difference').textContent = won(difference) + ' 하락' + (pct ? ' (' + pct + '%)' : '');
+    const unit = perPiece(p) || p.unit;
+    $('#top-unit').hidden = !unit;
+    $('#top-unit').textContent = unit || '';
+    if (topImage.getAttribute('src') !== p.image) {
+      topImage.hidden = false;
+      topImage.nextElementSibling.setAttribute('hidden','');
+      topImage.src = p.image;
+    }
+    buy.href = p.url;
+    const action = won(p.price) + ' 쿠팡에서 보기';
+    $('#top-buy span').textContent = action;
+    buy.setAttribute('aria-label', p.name + ' · ' + action + ' (새 창)');
+    $('#top-more span').textContent = ranked.length > 1 ? '오늘 가격 하락 TOP ' + ranked.length + ' 보기' : '가격이 내린 상품 더 보기';
+    $('#top-more').href = ranked.length > 1 ? '#drop-rank' : '#drops';
+  }
+  $('#rank-switch').onclick = () => {
+    showRecords = !showRecords;
+    if (!showRecords && location.hash === '#drop-rank') history.replaceState(history.state, '', '#picks');
+    renderRanks();
+  };
+  function renderRanks() {
     $('#watch-count').textContent = number(all.filter(p => p.platform === 'coupang').length);
     $('#drop-count').textContent = number(all.filter(groups['가격 하락']).length);
     $('#guarded').textContent = number(all.filter(p => p.suspect).length);
@@ -321,7 +374,7 @@
     const count = records ? ranked.length : daily.length;
     $('#rank-title').innerHTML = records ? '가격 하락' + (count ? ` <em>TOP ${count}</em>` : '')
       : `장보기 추천 <em>${count}선</em>`;
-    $('#rank-basis').textContent = records ? (count ? '쿠팡 상품 직행 · 직전 확인가 대비 하락액순' : '현재 조건에 맞는 상품이 없어요.')
+    $('#rank-basis').textContent = records ? (count ? (rankedToday ? '오늘 확인한 쿠팡 상품' : '쿠팡 상품 직행') + ' · 직전 확인가 대비 하락액순' : '현재 조건에 맞는 상품이 없어요.')
       : '1~2만원대 묶음 상품 · 낱개 가격으로 비교하세요';
     $('#rank-switch').hidden = !daily.length || !ranked.length;
     $('#rank-switch').innerHTML = (records ? `장보기 추천 ${daily.length}선` : `가격 하락 TOP ${ranked.length}`) + icon('right');
@@ -1153,6 +1206,15 @@
   // Old section URLs are still in use in guides and shared bookmarks.
   function sectionLink() {
     const hash = location.hash.slice(1);
+    if (hash === 'drop-rank') {
+      showRecords = true;
+      renderRanks();
+      if (!currentItem()) {
+        $('#picks').scrollIntoView({behavior:'instant'});
+        $('#rank-title').focus({preventScroll:true});
+      }
+      return;
+    }
     if (comparisons.has(hash)) {
       filter(hash);
       if (!currentItem()) startOfResults();
@@ -1172,7 +1234,13 @@
     const id = Object.hasOwn(categories,hash) ? 'catalog' : Object.hasOwn(old,hash) ? old[hash] : hash;
     if (id && !currentItem()) document.getElementById(id)?.scrollIntoView({behavior:'instant'});
   }
-  $$('a[href="#food"],a[href="#drops"],a[href="#lows"],a[href="#essentials"],a[href="#under10k"]').forEach(link => {
+  $('.navbar a[href="#picks"]').addEventListener('click', e => {
+    if (showRecords && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      showRecords = false;
+      renderRanks();
+    }
+  });
+  $$('#top-more,a[href="#food"],a[href="#drops"],a[href="#lows"],a[href="#essentials"],a[href="#under10k"]').forEach(link => {
     link.addEventListener('click', e => {
       if (location.hash !== link.hash || !all.length || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
@@ -1205,14 +1273,15 @@
       const {updatedAt, items, flashIds = []} = await window.loadCatalog({cached});
       // Ten-minute checks sample six items. Full sweeps can wait 90 minutes,
       // plus the next sample and about 20 minutes to collect and publish.
-      const delayed = Date.now() - Date.parse(updatedAt) > 120 * 60000;
+      const freshUntil = Date.parse(updatedAt) + 120 * 60000;
+      const delayed = !Number.isFinite(freshUntil) || Date.now() >= freshUntil;
       const revision = JSON.stringify([updatedAt, items, flashIds, dayOf(Date.now()), delayed]);
       if (!cached) $('#loading-error').hidden = true;
       clearTimeout(expiryTimer);
       const ends = items.filter(p => p.expiresAt && !p.expired).map(p => p.expiresAt);
       // Recompute today's badges at midnight even when the collector is offline.
       const midnight = Date.parse(dayOf(Date.now()) + 'T00:00:00+09:00') + 86400000;
-      const delay = Math.min(midnight, ...ends) - Date.now();
+      const delay = Math.min(midnight, delayed ? Infinity : freshUntil, ...ends) - Date.now();
       expiryTimer = setTimeout(() => refresh(true), Math.max(0, delay));
       $('.update').classList.toggle('delayed', delayed);
       $('#delay-note').hidden = !delayed;
@@ -1235,6 +1304,8 @@
       $('.update').hidden = false;
       renderAisles();
       renderFlash(flashIds);
+      rankDrops(delayed);
+      renderTopDeal();
       slides = selectOffers();
       renderHero(slide);
       renderRanks();

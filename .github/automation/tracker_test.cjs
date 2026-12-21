@@ -18,11 +18,13 @@ const domains = {
   klook: ['klook.com', 'www.klook.com']
 };
 
-function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAgent = 'Mock' } = {}) {
+function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAgent = 'Mock', pendingIp = false } = {}) {
   const calls = [];
   const listeners = {};
   let now = 1_800_000_000_000;
-  const cache = new Map([['cr_client_ip', JSON.stringify({ ip })]]);
+  let resolveIp;
+  const cache = new Map();
+  if (!pendingIp) cache.set('cr_client_ip', JSON.stringify({ ip }));
   const storage = {
     getItem: key => cache.get(key) ?? null,
     setItem: (key, value) => cache.set(key, value),
@@ -34,19 +36,29 @@ function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAge
     navigator: { webdriver, userAgent },
     document: { readyState: 'loading', addEventListener(type, handler) { listeners[type] = handler; } },
     addEventListener() {},
+    setTimeout() { return 1; },
+    clearTimeout() {},
     async fetch(url) {
+      if (url === 'https://api.ipify.org?format=json') {
+        return new Promise(resolve => { resolveIp = resolve; });
+      }
       calls.push(url);
       return { ok: true, json: async () => ({ value: 1 }) };
     }
   };
   source.runInNewContext({ window, document: window.document, Date: { now: () => now } });
-  function click(host, platform) {
+  function click(host, platform, placement) {
     const attrs = { href: 'https://' + host + '/product' };
     if (platform) Object.assign(attrs, { 'data-cr-click': '1', 'data-cr-platform': platform });
+    if (placement) attrs['data-cr-placement'] = placement;
     const anchor = { getAttribute: key => attrs[key] ?? null, hasAttribute: key => key in attrs };
     listeners.click?.({ target: { nodeType: 1, closest: () => anchor } });
   }
-  return { calls, tracker: window.CRVisitorTracker, click, advance(ms) { now += ms; } };
+  async function finishIpCheck() {
+    resolveIp({ ok: true, json: async () => ({ ip }) });
+    await new Promise(setImmediate);
+  }
+  return { calls, tracker: window.CRVisitorTracker, click, finishIpCheck, advance(ms) { now += ms; } };
 }
 
 for (const [platform, hosts] of Object.entries(domains)) {
@@ -82,15 +94,47 @@ const visitor = session();
 visitTwice(visitor.tracker);
 assert.deepEqual(visitor.calls, [base + 'visit', base + 'src-youtube', base + 'item-landing']);
 
+const ordinary = [base + 'click', base + 'click-coupang'];
+const featured = [...ordinary, base + 'click-home_top1'];
+const home = session();
+home.click('example.invalid', null, 'home_top1');
+home.click('link.coupang.com', 'coupang', 'home_top1');
+home.advance(799);
+home.click('link.coupang.com', 'coupang', 'home_top1');
+assert.deepEqual(home.calls, featured);
+home.advance(1);
+home.click('link.coupang.com', 'coupang');
+home.advance(800);
+home.click('link.coupang.com', 'coupang', 'unknown');
+home.advance(800);
+home.click('naver.me', 'naver', 'home_top1');
+assert.deepEqual(home.calls, [...featured, ...ordinary, ...ordinary, base + 'click', base + 'click-naver']);
+assert.equal(home.tracker.detectSource(), 'youtube');
+
 const excluded = ['34.216.77.246', '54.245.185.117', '44.249.152.228'];
 for (const options of [{ noself: true }, { webdriver: true }, { userAgent: 'Googlebot' },
   ...excluded.map(ip => ({ ip }))]) {
   const page = session(options);
+  page.click('link.coupang.com', 'coupang', 'home_top1');
   page.click('sharelink.toss.shopping');
   page.tracker.trackClick('ohou');
   visitTwice(page.tracker);
   assert.deepEqual(page.calls, [], 'exclusion ' + JSON.stringify(options));
 }
 
-console.log('Tracker checks passed offline for ' + Object.keys(domains).length + ' platforms, ' +
-  Object.values(domains).flat().length + ' hosts, click debounce, visit cooldowns and exclusions.');
+async function checkQueuedClicks() {
+  for (const ip of ['192.0.2.20', ...excluded]) {
+    const page = session({ ip, pendingIp: true });
+    page.click('link.coupang.com', 'coupang', 'home_top1');
+    page.advance(800);
+    page.click('link.coupang.com', 'coupang');
+    assert.deepEqual(page.calls, []);
+    await page.finishIpCheck();
+    assert.deepEqual(page.calls, excluded.includes(ip) ? [] : [...featured, ...ordinary]);
+  }
+}
+
+checkQueuedClicks().then(() => {
+  console.log('Tracker checks passed offline for ' + Object.keys(domains).length + ' platforms, ' +
+    Object.values(domains).flat().length + ' hosts, home_top1, queued clicks, debounce, visit cooldowns and exclusions.');
+}).catch(error => { console.error(error); process.exitCode = 1; });

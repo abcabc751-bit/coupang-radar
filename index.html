@@ -37,11 +37,11 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/shop.css?v=21">
+<link rel="stylesheet" href="assets/shop.css?v=22">
 <script defer src="assets/catalog.js?v=18"></script>
 <link rel="stylesheet" href="assets/motion.css?v=14">
 <script defer src="assets/motion.js?v=14"></script>
-<script defer src="assets/shop.js?v=20"></script>
+<script defer src="assets/shop.js?v=21"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -271,6 +271,30 @@
   </div>
 </header>
 <main class="wrap">
+  <section id="top-deal" aria-labelledby="top-name" hidden>
+    <div class="top-stamp">
+      <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l7 7 4-4 7 9m0-7v7h-7"/></svg>오늘의 가격 하락 1위</span>
+      <time id="top-time"></time>
+    </div>
+    <div class="top-photo" aria-hidden="true">
+      <img id="top-image" alt="" fetchpriority="high" referrerpolicy="no-referrer">
+      <svg class="icon" hidden><use href="#box"/></svg>
+    </div>
+    <div class="top-copy">
+      <h1 id="top-name"></h1>
+      <p id="top-spec"></p>
+      <div class="top-now"><strong id="top-price"></strong><span id="top-low" hidden>기록 최저가</span></div>
+      <p class="top-change">직전 <s id="top-before"></s> <strong id="top-difference"></strong></p>
+      <p id="top-unit" hidden></p>
+    </div>
+    <div class="top-action">
+      <a id="top-buy" target="_blank" rel="noopener sponsored nofollow" data-cr-click="1" data-cr-platform="coupang" data-cr-placement="home_top1">
+        <span></span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <a id="top-more" href="#drop-rank"><span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      <p>제휴 링크로 구매 시 수수료를 받습니다.</p>
+    </div>
+  </section>
   <div class="proof-bar">
     <div id="pulse" role="status" aria-live="polite">
       <span class="update" hidden>쿠팡 <b id="watch-count">—</b>개 · <time id="last-check"></time> 확인</span>
@@ -298,7 +322,7 @@
     <div class="stage" aria-live="off" aria-atomic="true">
       <div class="feature-copy">
         <a href="#under10k" class="deal-label"><svg class="icon"><use href="#bolt"/></svg><span id="feature-label">1만원 미만</span><svg class="icon"><use href="#right"/></svg></a>
-        <h1 id="feature-title">오늘의 추천 상품</h1>
+        <h2 id="feature-title">오늘의 추천 상품</h2>
         <p id="feature-sub">가격을 확인하고 있어요</p>
         <div id="feature-price"></div>
         <div class="hero-links">
@@ -331,7 +355,7 @@
   </section>
   <section id="picks" aria-labelledby="rank-title">
     <div class="rank-head">
-      <h2 id="rank-title" aria-live="polite" aria-atomic="true">장보기 추천 <em>3선</em></h2>
+      <h2 id="rank-title" tabindex="-1" aria-live="polite" aria-atomic="true">장보기 추천 <em>3선</em></h2>
       <button id="rank-switch" aria-controls="daily-top record-top">가격 하락 TOP 3 <svg class="icon"><use href="#right"/></svg></button>
     </div>
     <p id="rank-basis">1~2만원대 묶음 상품 · 낱개 가격으로 비교하세요</p>
@@ -495,6 +519,6 @@
 <dialog id="detail" aria-labelledby="detail-title"></dialog>
 <a href="#home" id="to-top" aria-label="맨 위로 이동"><svg viewBox="0 0 48 48" class="meter" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/></svg><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="assets/visitor_tracker.js"></script>
+<script src="assets/visitor_tracker.js?v=2"></script>
 </body>
 </html>
