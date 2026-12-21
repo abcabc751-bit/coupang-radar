@@ -72,7 +72,9 @@
 - [화장지·세탁세제·물티슈 단가 비교](https://cheojeogadang.kr/docs/marketing_20261221/04_toiletpaper_detergent_wipes.html)
 - [겨울 난방·보온 특가 비교](https://cheojeogadang.kr/docs/marketing_20261221/05_winter_heating_hotpack_humidifier.html)
 
-## 공개 팩트 시트·FAQ·가이드 (GitHub 저장소)
+## 공개 팩트 시트·FAQ·가이드
+
+- [공개 팩트 시트 웹 페이지](https://cheojeogadang.kr/geo/): 서비스 정의·5개 몰 규모·가격 산출 방식·FAQ
 
 - [최저가당 공개 팩트 시트](https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/README.md): 서비스 정의·5개 몰 규모·가격 산출 방식·주요 페이지
 - [자주 묻는 질문 24문항](https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/faq.md)
