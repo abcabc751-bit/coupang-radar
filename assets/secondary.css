@@ -168,6 +168,20 @@ h2 { margin: 0 0 22px; font-size: clamp(22px,2.3vw,30px); font-weight: 775 }
 .btn-ghost::after { content: "↗"; margin-left: 4px }
 .btn-primary:hover { background: var(--blue) }
 .btn-ghost:hover { color: var(--blue); background: var(--soft) }
+.actions .btn-detail { color: #536175; font-weight: 590; border-radius: 12px }
+.actions .btn-detail::after { content: "›"; font-size: 1.25em }
+.actions .btn-detail:hover { color: #0054cf }
+.actions .btn-partner {
+  min-height: 46px;
+  color: white;
+  background: #005de1;
+  border-radius: 12px;
+  font-weight: 710;
+  gap: 5px;
+  text-wrap: balance;
+}
+.actions .btn-partner::after { content: "↗"; font-family: sans-serif }
+.actions .btn-partner:hover { background: #004aba }
 
 /* Price tables and questions */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px }
@@ -266,6 +280,8 @@ footer.site-foot { border-top: 1px solid var(--line); font-size: 13px; padding: 
   .facts { font-size: 12px; gap: 3px; margin: 3px 0 8px }
   .btn { font-size: 12.5px; padding: 7px 5px }
   .btn-ghost { min-height: 38px }
+  .actions .btn-partner { min-height: 48px; padding: 5px }
+  .actions .btn-partner::after { content: none }
   .faq h3 { font-size: 16px }
   .faq p { font-size: 15px }
   .chip { font-size: 13px; padding: 8px 12px }

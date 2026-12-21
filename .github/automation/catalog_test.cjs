@@ -27,8 +27,57 @@ const browser = {
   }
 };
 vm.runInNewContext(fs.readFileSync('assets/catalog.js','utf8'), browser);
+async function checkUnits(load) {
+  const cases = [
+    // [name, price, key, unrounded unit cost, display, extra feed fields]
+    ['천연사이다 제로, 1.5L, 12개', 16710, '100ml', 16710/180, '100ml당 93원'],
+    ['생수 500㎖ × 24병', 12700, '100ml', 12700/120, '100ml당 106원'],
+    ['생수 500ml x 24', 12900, '100ml', 107.5, '100ml당 108원'],
+    ['두유, 48개, 190ml', 13990, '100ml', 13990*100/(48*190), '100ml당 153원'],
+    ['우고래빗 하루견과, 20g, 100개', 72900, '100g', 3645, '100g당 3,645원'],
+    ['자연다움 퀵 오트밀, 1.8kg, 1개', 8980, '100g', 8980/18, '100g당 499원'],
+    ['코멧 화장지, 1개, 16롤', 35900, '롤', 35900/16, '1롤당 2,244원'],
+    ['아기물티슈 80매 × 10팩', 15000, '매', 18.75, '1매당 19원'],
+    ['하루견과 50개', 29790, '개', 595.8, '1개당 596원'],
+    ['주스 12팩', 12000, '팩', 1000, '1팩당 1,000원'],
+    ['공급 단가', 18000, '10ml', 1500, '10ml당 1,500원', {unit_text:'10ml당 1,500원'}],
+    ['공급 단가', 12000, '개', 600, '1개당 600원', {unit_note:'1개당 600원'}]
+  ];
+  const excluded = [
+    ['포장 수 미상 사발면 85g'], ['샘플 1개'], ['생수 0ml 24개'], ['생수 500ml 1.5병'],
+    ['세트 생수 500ml 12개'], ['주스 200ml 10개 + 300ml 20개'], ['사이다 500ml 6개 12개'],
+    ['초콜릿 145g 3개, 145g, 3개'], ['무라벨 생수 옵션 선택 500ml 24개'],
+    ['생수 300~500ml 24병'], ['과자 12개', {price_note:'구성별 가격 상이'}],
+    ['과자 200g 10개입'], ['생수 2x500ml 24개'], ['기저귀 30매 2팩 3팩'],
+    ['생수 정수기 2L 2개'], ['커피머신 1.5L, 2개'], ['종이컵 185ml 100개', {category:'주방·살림'}],
+    ['생수 2L 24개', {suspect_price_change:true}], ['생수 2L 24개', {source_as_of:'stale'}],
+    ['생수 2L 24개', {price_now:0}], ['생수 2L 24개', {deal_ends_at:'2025-01-01'}],
+    ['생수 2L 24개', {unit_note:'약 100ml당 200원'}], ['복합', {unit_text:'0개당 300원'}]
+  ];
+  const start = primary.items.length;
+  const add = (name, price_now, extra) => primary.items.push({
+    name, price_now, product_id:'U'+primary.items.length, category:'식품', ...extra
+  });
+  for (const entry of cases) add(entry[0], entry[1], entry[5]);
+  for (const [name, extra] of excluded) add(name, 12000, extra);
+  const units = new Map((await load()).items.map(p=>[p.id,p]));
+  cases.forEach(([name,,key,amount,text],i)=>{
+    const p = units.get('U'+(start+i));
+    assert.equal(p.unitKey,key,name);
+    assert(Math.abs(p.unitPrice - amount) < 1e-8,name);
+    assert.equal(p.unit,text,name);
+  });
+  excluded.forEach(([name],i)=>{
+    const p = units.get('U'+(start+cases.length+i));
+    assert.deepEqual([p.unit,p.unitKey,p.unitPrice],[null,null,null],name);
+  });
+  primary.items.length = start;
+  console.log('Unit pricing checks passed:', cases.length, 'quotes,', excluded.length, 'excluded.');
+}
+
 async function check() {
   const load = browser.window.loadCatalog;
+  await checkUnits(load);
   const lookup = (catalog) => catalog.items.find(p=>p.id===row.id);
   const sample = {name:'Price', price_now:1500, price_ref:2000, price_ref_type:'평균가',
     discount_pct:25, is_record_low:true, lowest_price_krw:1500, highest_price_krw:2000};

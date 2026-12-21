@@ -155,6 +155,72 @@
 
   const positive = value => Number.isFinite(value) && value > 0 ? value : null;
 
+  function unitQuote(key, amount) {
+    const rounded = Math.round(amount);
+    if (!Number.isSafeInteger(rounded) || rounded < 1) return null;
+    const label = /^\d/.test(key) ? key : '1' + key;
+    return {key, amount, text: label + '당 ' + rounded.toLocaleString('ko-KR') + '원'};
+  }
+
+  // Compare only identical denominators. Never extrapolate from a rounded
+  // supplier quote (e.g. a 10ml quote is not a 100ml quote).
+  function unitPricing(row, name, price, cp) {
+    const text = name.normalize('NFKC').trim().toLowerCase();
+    const category = String(row.category || '');
+    if (/가전|디지털|전자기기/.test(category) ||
+        /옵션|택\s*\d|선택|랜덤|추정|정수기|가습기|머신|냉장고|전기|충전|전동|무선|디스펜서/.test(text)) return null;
+    const provided = row.unit_text || row.unit_note;
+    if (provided) {
+      const quote = String(provided).trim().match(/^([1-9]\d{0,3})?\s*(ml|g|롤|매|개|팩|병|캔|봉|포|장)\s*당\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*원$/i);
+      if (!quote) return null;
+      const [, size = '1', unit, won] = quote;
+      const key = (size !== '1' || /^(ml|g)$/i.test(unit) ? size : '') + unit.toLowerCase();
+      return unitQuote(key, Number(won.replaceAll(',', '')));
+    }
+    if (!cp || !Number.isSafeInteger(price)) return null;
+    if (/세트|혼합|증정|사은품|구성|이상|이하|약\s*\d|총\s*\d|[+~∼/]|[0-9]\s*[-,]\s*\d|\d+\s*종|박스|묶음|포트|용기|물병|텀블러|보관함/.test(text)) return null;
+    const food = /^(식품|음료|과자|간식|생수|유제품)/.test(category.trim()) ||
+      /생수|삼다수|백산수|탐사수|심층수|분유|두유|탄산수|음료|콜라|사이다|주스|컵라면|커피믹스|캡슐커피|견과|과자|초콜릿/.test(text);
+    const cleaner = /세제|섬유유연제|샴푸|바디워시|워셔액|세정액/.test(text);
+    const paper = /화장지|휴지|티슈|기저귀|키친타[올월]|지퍼백|위생백|쓰레기봉투|마스크|배변패드|생리대|물걸레포|색종이/.test(text);
+    if (!food && !cleaner && !paper) return null;
+
+    // Only read the complete trailing specification. In particular a weight
+    // alone ("사발면 85g") doesn't say how many portions the price covers.
+    const spec = text.replace(/([lg롤매장]\s*[x×*])\s*(\d+)$/, '$1$2개');
+    const parts = [...spec.matchAll(/(\d+(?:\.\d+)?)\s*(ml|kg|l|g|롤|매입?|개입?|팩|병|캔|봉|포|장|입)(?=$|[\s,x×*()])/g)];
+    if (!parts.length || parts.length > 3) return null;
+    let cursor = parts[0].index, size = 0, key = '', count = 1, countKey = '';
+    if (/[\d.]\s*[x×*]\s*$/.test(spec.slice(0, cursor))) return null;
+    for (const part of parts) {
+      if (!/^[\s,x×*()]*$/.test(spec.slice(cursor, part.index))) return null;
+      cursor = part.index + part[0].length;
+      const n = Number(part[1]), unit = part[2];
+      if (!n || n > 100000) return null;
+      if (/^(ml|kg|l|g)$/.test(unit)) {
+        if (size || paper) return null;
+        key = unit.endsWith('g') ? '100g' : '100ml';
+        size = n * (unit === 'kg' || unit === 'l' ? 1000 : 1);
+      } else {
+        if (!Number.isInteger(n) || n > 10000) return null;
+        const kind = unit.replace(/입$/, '') || '개';
+        // Inner sheets/rolls times outer packs are unambiguous. Repeated
+        // counts, such as "6개 12개", are not.
+        if (count > 1 && n > 1 && !(/^(롤|매|장)$/.test(countKey) && /^(팩|개)$/.test(kind))) return null;
+        if (!countKey || count === 1) countKey = kind;
+        count *= n;
+      }
+    }
+    if (!/^[)\s]*$/.test(spec.slice(cursor)) || !countKey || count > 100000) return null;
+    if (!size) return parts.length <= 2 && count > 1 ? unitQuote(countKey, price / count) : null;
+    // "과자 200g 10개입" can mean 200g in total. Require multiplication
+    // or an individual drink/coffee serving for these inner-pack counts.
+    const innerPack = parts.some(p => p[2].endsWith('입') && Number(p[1]) > 1);
+    if (innerPack && !/[x×*]\s*\d+/.test(spec) &&
+        !(key === '100ml' || (size <= 20 && /커피믹스|캡슐커피|콤부차/.test(text)))) return null;
+    return unitQuote(key, price * 100 / (count * size));
+  }
+
   // Some old percentages stayed in the feed after a price change. Only
   // retain a published rate if the current price and reference support it.
   function discountRate(price, reference, published) {
@@ -253,6 +319,7 @@
     if (estimate) priceNote = price ? '외부 가격 추적 서비스의 참고가입니다. 최종 가격은 토스 앱에서 확인하세요.' : '';
     if (stale && price) priceNote = '최근 가격을 확인하지 못해 이전에 확인한 가격을 표시합니다.';
     if (expired) priceNote = '특가가 종료됐습니다. 현재 가격은 판매처에서 확인하세요.';
+    const unit = price && compare && !stale && !priceNote ? unitPricing(row, name, price, cp) : null;
     const item = {
       id, platform, name, image, url, affiliateTarget,
       alias: nv && row.no ? 'nv' + row.no : fallback?.alias || '',
@@ -270,8 +337,8 @@
       suspect, stale, rating: positive(row.rating), reviews,
       reviewsCapped: cp && reviews === 9999,
       category, subcategory, brand: row.brand || '',
-      description: fallback?.description || describe({name, unit_text: row.unit_text}, id),
-      shipping: row.shipping || '', unit: row.unit_text || row.unit_note || '',
+      description: fallback?.description || describe({name, unit_text: unit && row.unit_text ? unit.text : ''}, id),
+      shipping: row.shipping || '', unit: unit?.text || null, unitKey: unit?.key || null, unitPrice: unit?.amount ?? null,
       priceNote,
       observedAt: row.updated_at || row.collected_at || row.checked_at || row.verified_at || null,
       // A Toss listing can be collected without observing a price.

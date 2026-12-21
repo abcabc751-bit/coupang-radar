@@ -478,18 +478,21 @@ dialog #toast{position:absolute;bottom:105px}
 }
 
 /* Price checks and direct category shortcuts */
-.proof-bar,.quick-deals,#pulse,.quick-deals a,.rank-head,.hero-links,#feature-btn,.partner-line,.card-buy{display:flex;align-items:center}
+.proof-bar,#compare-chips,#pulse,.rank-head,.hero-links,#feature-btn,.partner-line,.card-buy{display:flex;align-items:center}
 .proof-bar{justify-content:space-between;gap:12px;padding:19px 0}
 #pulse{padding-left:5px;flex-wrap:wrap;gap:5px 16px;font-size:14px;font-weight:550;color:#535f70;line-height:1.5}
 #pulse>*{white-space:nowrap}
 #pulse time,#pulse b{font-variant-numeric:tabular-nums;color:#1a273a;font-weight:720}
 #pulse a,#pulse a b,.rank-head em{color:#005de8}
 #pulse #delay-note{margin:0 -5px 0 -10px;padding:2px 6px;color:#8e4c00;background:#fff2d8;border-radius:6px;font-size:12px;font-weight:660}
-.quick-deals{gap:8px;flex:none}
-.quick-deals a{gap:5px;justify-content:center;color:#075adc;background:#eaf3ff;padding:10px 13px;border-radius:13px;font-weight:710;font-size:15px;line-height:1.3;white-space:nowrap}
-.quick-deals a+a{color:#007965;background:#e2f8f0}
-.quick-deals .icon{width:20px;height:20px;stroke-width:2}
-.quick-deals a[href="#under10k"]{background:#172237;color:white}
+#compare-chips{gap:8px;flex:none}
+#compare-chips button{gap:5px;justify-content:center;color:#075adc;background:#eaf3ff;padding:10px 13px;border-radius:13px;font-weight:710;font-size:15px;line-height:1.3;white-space:nowrap}
+#compare-chips [data-compare=water]{color:#006895;background:#e4f6ff}
+#compare-chips [data-compare=bulk]{color:#00725b;background:#e2f8f0}
+#compare-chips [data-compare=winter]{color:#aa451e;background:#fff0e7}
+#compare-chips button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px currentColor}
+#compare-chips .icon{width:20px;height:20px;stroke-width:2}
+
 
 /* Editorial carousel and measured lows */
 .highlights{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(363px,1fr);gap:20px}
@@ -499,11 +502,12 @@ dialog #toast{position:absolute;bottom:105px}
 .rank-head{justify-content:space-between;gap:5px}
 .rank-head h2{font-size:clamp(21px,1.9vw,26px)}
 .rank-head em{font:800 .97em/1.1 var(--num);letter-spacing:-.045em;white-space:nowrap}
-.rank-head a{font-size:14px;white-space:nowrap;gap:2px}
+#rank-switch,.all-lows{font-size:14px;white-space:nowrap;gap:2px}
 #rank-basis,.rank-trust{font-size:13px;color:#657184}
 #rank-basis{margin:3px 0 7px}
 .rank-trust{text-align:center;margin-top:5px}
-#top3{flex:1;display:grid;grid-template-rows:repeat(3,1fr)}
+#top3{flex:1;display:flex}
+#top3>div{width:100%;display:grid;grid-template-rows:repeat(3,1fr)}
 #top3 .rank-item+.rank-item{border-top:1px solid var(--line)}
 #top3 .product{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:10px 0;height:100%}
 #top3 .thumb{flex:none;aspect-ratio:1;width:82px;border-radius:14px}
@@ -539,7 +543,7 @@ dialog #toast{position:absolute;bottom:105px}
   #pulse{font-size:13px;column-gap:12px}
   #pulse .update{font-size:inherit}
   .highlights #picks{padding-inline:19px}
-  .quick-deals a{font-size:14px;padding:10px}
+  #compare-chips button{font-size:14px;padding:10px}
   #top3 .product{gap:11px}
   #top3 .thumb{width:77px}
 }
@@ -569,7 +573,7 @@ dialog #toast{position:absolute;bottom:105px}
 #food-filters button{padding:7px 14px;border-radius:20px;background:var(--paper);font-size:14px;font-weight:620;color:#4e5765}
 #food-filters button[aria-pressed=true]{background:var(--ink);color:white}
 @media(hover:hover){
-  .quick-deals a:hover{transform:translateY(-2px);filter:saturate(1.2) brightness(.97)}
+  #compare-chips button:hover{transform:translateY(-2px);filter:saturate(1.2) brightness(.97)}
   #pulse a:hover,#feature-info:hover,.rank-item .product:hover .product-title{color:var(--primary);text-decoration:underline}
   .card-buy:hover{background:#005ee9;color:#fff}
   #food-filters button:hover{box-shadow:inset 0 0 0 1px #8197ac}
@@ -588,7 +592,7 @@ dialog #toast{position:absolute;bottom:105px}
   #pulse #delay-note{order:2}
   .highlights{display:flex;flex-direction:column;gap:17px}
   .highlights #picks{padding:19px 20px 14px;border-radius:20px}
-  #top3{grid-template-rows:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  #top3>div{grid-template-rows:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
   #top3 .rank-item+.rank-item{border:0}
   #top3 .product{display:block;padding:0;height:auto}
   #top3 .thumb{width:100%;aspect-ratio:1.86}
@@ -606,9 +610,9 @@ dialog #toast{position:absolute;bottom:105px}
 }
 @media(max-width:760px){
   #pulse{min-width:100%;justify-content:center}
-  .quick-deals{width:100%}
-  .quick-deals a{flex:1;min-height:40px}
-  .quick-deals a:last-child{flex:1.15}
+  #compare-chips{width:100%}
+  #compare-chips button{flex:auto;min-height:38px;padding:8px 4px;font-size:13px}
+
   .rank-head h2{font-size:21px}
   #top3 .thumb{aspect-ratio:1.4}
   #top3 .product-title{font-size:14px}
@@ -631,17 +635,18 @@ dialog #toast{position:absolute;bottom:105px}
   #pulse .total-check{display:none}
   #pulse .update{order:-2}
   #pulse #delay-note{order:2;margin:0;font-size:11px;padding:0 6px}
-  .quick-deals a{font-size:14px;border-radius:11px;padding:9px 4px;gap:4px}
-  .quick-deals .icon{width:17px;height:17px}
+  #compare-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #compare-chips button{font-size:14px;border-radius:11px;gap:5px}
+  #compare-chips .icon{width:17px;height:17px}
   .highlights{gap:14px}
   .highlights #picks{padding:15px 13px 11px;border-radius:19px}
   .rank-head h2{font-size:20px}
-  .rank-head a{font-size:12px}
+  #rank-switch,.all-lows{font-size:12px}
   .rank-head .icon{width:14px}
   #rank-basis,.rank-trust{font-size:12px}
   #rank-basis{margin:2px 0 10px}
   .rank-trust{margin-top:10px;font-size:11.5px}
-  #top3{gap:9px}
+  #top3>div{gap:9px}
   #top3 .thumb{aspect-ratio:1.04;border-radius:12px}
   #top3 img{padding:8%}
   #top3 .rank{font-size:12px;padding:4px 7px 5px}
@@ -676,10 +681,10 @@ dialog #toast{position:absolute;bottom:105px}
 }
 @media(max-width:370px){
   #pulse{font-size:11.5px;column-gap:8px}
-  .quick-deals a{font-size:13px}
+  #compare-chips button{font-size:13px}
   .highlights #picks{padding-inline:10px}
   .rank-head h2{font-size:18px}
-  #top3{gap:6px}
+  #top3>div{gap:6px}
   #top3 .cost{font-size:13px;column-gap:3px}
   .shop-card .card-buy{font-size:13px}
   .shop-card .card-buy .icon{display:none}
@@ -762,4 +767,51 @@ dialog #toast{position:absolute;bottom:105px}
   #catalog-title{font-size:19px}
   #count{margin-left:-4px}
   #catalog .sort{font-size:13px;gap:3px}
+}
+
+/* Compare like units, and keep each shopping link independent of the details button. */
+#rank-switch,.all-lows{font-weight:640;color:#455570}
+#rank-switch .icon,.all-lows .icon{width:15px;height:15px}
+.all-lows{align-self:center;margin-top:5px;color:#075adc}
+#daily-top .rank-item{display:flex;align-items:center;gap:8px}
+#daily-top .product{min-width:0;flex:1}
+#daily-top .product-title{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#top3 .rank-buy{display:flex;align-items:center;justify-content:center;background:#065ee3;color:white;border-radius:11px;gap:4px;min-height:42px;font-size:14px;font-weight:680;line-height:1.25;white-space:nowrap;padding:7px 11px}
+#top3 .rank-buy .icon{display:block;width:15px;height:15px;color:inherit;stroke-width:2}
+.buying-info{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;line-height:1.4;margin:0 0 6px}
+.buying-info .saving{margin:0}
+.unit-price{font-size:14px;font-weight:720;color:#006c57;background:#e6f8f2;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.detail-info .buying-info{margin:10px 0}
+.detail-info .buying-info>*{font-size:16px}
+.card-buy[data-cr-platform=coupang],#detail .primary[data-cr-platform=coupang]{background:#075ee4;color:#fff;text-wrap:balance}
+#compare-tools{margin:-5px 0 22px}
+.compare-sort{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.compare-sort button,#unit-select{padding:8px 13px;border-radius:12px;min-height:39px;font-weight:650;font-size:14px;background:var(--paper);color:#455570}
+.compare-sort button[aria-pressed=true]{background:#172237;color:white}
+#unit-select{appearance:auto;color:#0457ca;background:#e9f3ff;max-width:100%}
+#compare-note{font-size:13px;color:#536175;margin-top:10px}
+@media(hover:hover){
+  .card-buy[data-cr-platform=coupang]:hover,#top3 .rank-buy:hover,#detail .primary[data-cr-platform=coupang]:hover{background:#004dc5}
+  #rank-switch:hover,.compare-sort button:hover{box-shadow:inset 0 0 0 1px #8197ac}
+}
+@media(max-width:980px){
+  #daily-top .rank-item{flex-direction:column;align-items:stretch}
+  .highlights #picks{order:-1}
+}
+@media(max-width:760px){
+  /* Keep the return control clear of the right-hand column's buy buttons. */
+  body #to-top{top:12px;left:calc(var(--gutter) + 120px);bottom:auto;right:auto;z-index:6;width:36px;height:36px;box-shadow:0 2px 9px #0b254a14}
+  #to-top .icon{width:18px;height:18px}
+  #top3 .rank-buy{padding:7px 3px;font-size:13px;min-height:40px;gap:3px}
+  #top3 .rank-buy .icon{width:13px;height:13px}
+  .unit-price{font-size:12px}
+  #compare-tools{margin-bottom:15px}
+  .compare-sort{gap:5px}
+  .compare-sort button,#unit-select{font-size:13px;min-height:36px;padding:7px 10px;border-radius:10px}
+  #compare-note{font-size:12px;margin-top:8px}
+  #catalog .section-head{flex-wrap:wrap}
+}
+@media(max-width:370px){
+  #top3 .rank-buy{font-size:12px}
+  .compare-sort button{font-size:12px;padding:6px 8px}
 }
