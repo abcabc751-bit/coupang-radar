@@ -1,6 +1,6 @@
 # 최저가당 상품 동기화 현황
 
-- 확인한 main 커밋 [b517ff4](https://github.com/abcabc751-bit/coupang-radar/commit/b517ff4b26003db2825c9c18a7b08d6c671e5b23)
+- 확인한 main 커밋 [bca00a9](https://github.com/abcabc751-bit/coupang-radar/commit/bca00a94b1f2163d5d0a7aebaa74922210bd970e)
 - 상품 데이터 갱신 시각 2026-12-22 16:04:51 KST
 - 보완 목록 0건 · 백업 256건 · 검증 경고 0건
 - 최근 소유자 댓글 [이슈 #1](https://github.com/abcabc751-bit/coupang-radar/issues/1#issuecomment-7913092171) · 2026-12-21 22:10:08 KST
@@ -9,13 +9,13 @@
 
 | 판매처 | 상품 수 |
 |---|---:|
-| 쿠팡 | 1,591 |
+| 쿠팡 | 1,594 |
 | 네이버 | 47 |
 | 알리익스프레스 | 91 |
 | 토스 | 87 |
 | 오늘의집 | 78 |
 | 클룩 | 0 |
-| **합계** | **1,894** |
+| **합계** | **1,897** |
 
 오늘의집 특가 기한은 동기화 당시 기준으로 종료 전 0건, 종료 78건, 미확인 0건입니다.
 
