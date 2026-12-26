@@ -1,6 +1,6 @@
 # 판매처별 최저가 확인 팁 — 쿠폰·배송비·옵션까지 확인하는 순서
 
-기준: `data.json` `updated_at` 2026-12-22 16:04:51 KST · `generated_at` 2026-12-26 10:01:51 KST · 원문 사이트: https://cheojeogadang.kr/
+기준: `data.json` `updated_at` 2026-12-22 16:04:51 KST · `generated_at` 2026-12-27 07:42:06 KST · 원문 사이트: https://cheojeogadang.kr/
 
 최저가당에 표시된 가격은 상품별 마지막 확인가입니다. 실제 결제 금액은 판매처와 조건에 따라 달라질 수 있어, 아래 순서로 확인하면 좋습니다.
 
