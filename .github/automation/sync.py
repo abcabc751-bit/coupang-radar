@@ -219,6 +219,21 @@ def publish_file(path, raw, current, message):
         raise RuntimeError('Published file differs from the checked content')
 
 
+def sync_geo_facts():
+    """Keep llms.txt and geo/data/facts.json derived from data.json on every publish.
+
+    Reuses the workflow token; failures are reported as a warning so the catalog
+    overlay publish is never blocked by the GEO summary step.
+    """
+    try:
+        import geo_facts
+        facts = geo_facts.collect(geo_facts.load_primary())
+        changed = geo_facts.publish(geo_facts.generated(facts), facts['total'])
+        print('GEO facts: ' + (', '.join(changed) if changed else 'no changes'))
+    except Exception as error:  # noqa: BLE001 - catalog publishing must continue
+        print('::warning::GEO facts sync skipped: ' + type(error).__name__)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--publish', action='store_true')
@@ -255,6 +270,7 @@ def main():
         report = render_status(primary, result, warnings, revision, datetime.now(KST), handoffs)
         existing = api(STATUS + '?ref=' + BRANCH, missing=True)
         publish_file(STATUS, report, existing, '상품 동기화 현황 자동 기록')
+        sync_geo_facts()
     status = 'Updated' if changed and args.publish else 'Dry run' if not args.publish else 'No changes'
     summary = (f"{status} | valid input rows {accepted} | new items {len(result['offers'])} | "
                f"backup {len(result['backup'])} | warnings {len(warnings)}")

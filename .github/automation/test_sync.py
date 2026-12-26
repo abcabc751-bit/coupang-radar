@@ -114,8 +114,9 @@ class StatusTests(unittest.TestCase):
     @patch('sync.subprocess.check_output', return_value=revision)
     @patch('sync.submissions', return_value=[])
     @patch('sync.Path.read_text', return_value=json.dumps(PRIMARY))
+    @patch('sync.sync_geo_facts')
     @patch('sync.api')
-    def test_code_only_push_updates_report_once(self, remote, *_):
+    def test_code_only_push_updates_report_once(self, remote, geo, *_):
         feed = compile_feed(PRIMARY, [])[0]
         feed['confirmed'] = {'revision': 'a' * 40, 'updated_at': PRIMARY['updated_at'],
                              'digest': hashlib.sha256(encode(PRIMARY)).hexdigest()}
@@ -132,6 +133,7 @@ class StatusTests(unittest.TestCase):
         payload = requests[2].args[1]
         self.assertEqual(payload['branch'], BRANCH)
         self.assertEqual(base64.b64decode(payload['content']), base64.b64decode(report['content']))
+        self.assertEqual(geo.call_count, 2)
 
 
 if __name__ == '__main__':

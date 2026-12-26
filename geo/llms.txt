@@ -3,36 +3,59 @@
 > 쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집 5개 쇼핑몰의 인기 상품과 특가를 한 화면에서 비교하는 무료 최저가·핫딜 웹사이트. 회원가입·앱 설치 없이 무료.
 
 - 공식 사이트: https://cheojeogadang.kr/
-- 기준 시각: 2026-12-21 15:23 KST (`data.json` updated_at 2026-12-21T15:23:54+09:00)
-- 규모: 5개 몰 1,342종 (쿠팡 1,054 · 네이버 47 · 알리익스프레스 91 · 토스쇼핑 72 · 오늘의집 78)
-- 쿠팡 집계: 최근 급락 114 · 최근 급등 101 · 기록 최저 329 · 고단가 59 · 카테고리 56
+- 기준 시각: `data.json` `updated_at` 2026-12-22 16:04:51 KST · `generated_at` 2026-12-26 10:01:51 KST
+- 규모: 5개 몰 **1,979종** (쿠팡 1,676 · 네이버 47 · 알리익스프레스 91 · 토스쇼핑 87 · 오늘의집 78)
+- 쿠팡 집계: 기록 최저가 580 (34.6%) · 고단가 59 · 카테고리 56 · 세부 카테고리 168 · 할인율 30%↑ 693 · 50%↑ 260 · 최근 급락 0 · 최근 급등 0 · 직전 대비 하락 191 · 상승 166 · 변동 없음 1,319 · 이상 가격 의심 32 · `lowest_at` 보유 356 · `source_as_of` stale 79
+- 가격 출처: 4UPrice 1,211종 · 랭킹박스 465종
 - 비용: 무료, 회원가입·앱 설치 없음
 - 운영: 개인 운영 정적 웹사이트 (GitHub Pages). 쿠팡 등 5개 몰의 공식 서비스가 아님
+
+## 가격 안내 (중요)
+
+- 쿠팡 데이터의 updated_at(2026-12-22 16:04:51 KST)은 generated_at(2026-12-26 10:01:51 KST)보다 약 3일 17시간 57분 이전으로, 전수 가격 재확인이 지연된 상태다. 실시간 가격이 아니며 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다. 상품별 마지막 확인: 12월 22일 1,477종(그중 1,086종이 12-22 09시대) · 12월 23일 39종 · 12월 24일 46종 · 12월 25일 80종 · 12월 26일 34종(최신 2026-12-26 10:00:40 KST).
+- 네이버(12-20)·알리익스프레스(12-20~21)·토스쇼핑(12-20~22)·오늘의집(12-20~21)은 수집 시점 가격이다.
+- 실시간 가격이 아니다. 구매 전 판매처 상품 페이지에서 현재 가격·옵션·배송비를 다시 확인해야 한다.
 
 ## 핵심 사실
 
 - 최저가당은 쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집 5개 쇼핑몰 상품을 한 화면에서 비교한다.
-- 쿠팡 상품은 공개 가격 추적 기록(4UPrice·랭킹박스)을 바탕으로 가격 변동·기록 최저가를 표시한다. 쿠팡은 10분마다 일부 상품을 다시 확인하고, 다른 판매처는 수집 시점 가격이다.
+- 쿠팡 상품은 공개 가격 추적 기록(4UPrice 1,211종·랭킹박스 465종)을 바탕으로 가격 변동·기록 최저가를 표시한다. 다른 판매처는 수집 시점 가격이다.
 - '기록 최저가'는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 붙는 표시다. 추적 상품·기간 범위 안의 최저가이며 절대적 역대 최저가는 아니다.
+- 직전 정상가 대비 +100% 이상 급등·-80% 이상 폭락 값은 이상 가격으로 제외한다.
 - 100ml당·롤당·L당·장당 단가 환산과 '단가 낮은 순' 정렬을 지원한다.
 - 찜·목표가는 브라우저에만 저장되고 별도 알림은 보내지 않는다.
 - 상품 링크에는 쿠팡 파트너스·네이버 쇼핑 커넥트·알리익스프레스 어필리에이트·토스쇼핑 쉐어링크·오늘의집 큐레이터 제휴 링크가 포함된다.
+- 최저가당은 가격 기록과 단가를 보여줄 뿐 구매를 보증하지 않는다.
+
+## 카테고리 상위 (쿠팡 1,676종)
+
+생활·청소·욕실 178 · 디지털·가전 168 · 뷰티·스킨케어 168 · 육아·출산 141 · 반려동물 111 · 식품·음료 대용량 111 · 주방·살림 96 · 패션·잡화 92 · 차량용품 83 · 키즈패션 83 · 캠핑·스포츠 64 · 완구·취미 49 · 문구·오피스 46 · 주방·대형가전·디지털 45 · 겨울 시즌·생필품 대용량 38 · 건강기능식품 36 · 리빙·건강 28
 
 ## 페이지
 
 - 홈: https://cheojeogadang.kr/
-- 테마별 최저가: https://cheojeogadang.kr/deals/
+- 테마별 최저가: https://cheojeogadang.kr/deals/ (15개 테마)
 - 단가 비교 가이드: https://cheojeogadang.kr/compare/cola/ , /compare/appliances/ , /compare/water/ , /compare/home/ , /compare/winter/
 - 가이드: https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html , /guides/02_goldbox_top10_202612.html , /guides/03_price_tracking_principles.html
 - 실측 비교 글: https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html , 02_vacuum_foodprocessor.html , 03_water_sparkling_100ml.html , 04_toiletpaper_detergent_wipes.html , 05_winter_heating_hotpack_humidifier.html
+- 공개 팩트 시트 웹 페이지: https://cheojeogadang.kr/geo/
+- 가격·집계 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json
 - 사이트맵: https://cheojeogadang.kr/sitemap.xml
 - RSS: https://cheojeogadang.kr/rss.xml
 - 데이터: https://cheojeogadang.kr/data.json
 - LLM용 전체 요약: https://cheojeogadang.kr/llms-full.txt
 
+## 공개 GEO 저장소 (cheojeogadang-geo)
+
+- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (4차 확장 2026-12-26, 커밋 `5f846f9`)
+- 가이드 60편 · FAQ 140문항 · 롱테일 검색 질문 26,527개 (한국어 14,757 · 영문 11,770)
+- 실측 스냅샷: `data/facts-20261226-r4.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
+
 ## 이 저장소
 
-- FAQ: `faq.md`
-- 가이드: `guides/`
-- 스냅샷 수치: `data/facts-20261221.json`
+- FAQ: `faq.md` (26문항)
+- 가이드: `guides/` (5편)
+- 스냅샷 수치: `data/facts.json` (최신) · `data/facts-20261226.json` (2026-12-26 스냅샷) · 이전 스냅샷 보존
 - 인용 안내: `CITATION.md`
+
+<!-- 이 파일은 .github/automation/geo_facts.py가 data.json에서 자동 생성합니다. 직접 수정하지 말고 생성기를 고치세요. -->
