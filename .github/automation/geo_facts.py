@@ -5,7 +5,7 @@ derived only from data.json plus the fixed page lists below, so running the
 generator twice on the same data.json gives identical bytes.
 
     python3 -B .github/automation/geo_facts.py --write
-    python3 -B .github/automation/geo_facts.py --write --snapshot 20261226
+    python3 -B .github/automation/geo_facts.py --write --snapshot 20261227
     python3 -B .github/automation/geo_facts.py --publish   # CI: one commit to main
 
 --publish only runs inside the production workflow and writes a single commit
@@ -36,15 +36,15 @@ GENERATED_BY = '.github/automation/geo_facts.py'
 # repository expands again; they are not derived from data.json.
 GEO_REPO = {
     'url': 'https://github.com/abcabc751-bit/cheojeogadang-geo',
-    'round': 4,
-    'commit': '5f846f9',
-    'updated': '2026-12-26',
-    'guides': 60,
-    'faq_questions': 140,
-    'keywords_korean': 14757,
-    'keywords_english': 11770,
-    'keywords_total': 26527,
-    'facts_file': 'data/facts-20261226-r4.json',
+    'round': 5,
+    'commit': 'ed4470f',
+    'updated': '2026-12-27',
+    'guides': 90,
+    'faq_questions': 200,
+    'keywords_korean': 24577,
+    'keywords_english': 22682,
+    'keywords_total': 47259,
+    'facts_file': 'data/facts-20261227-r5.json',
 }
 
 DEALS = [
@@ -420,7 +420,7 @@ def categories_line(f):
 def geo_repo_lines(f):
     g = f['external_geo_repo']
     return [
-        f"- 공개 저장소: {g['url']} (4차 확장 {g['updated']}, 커밋 `{g['commit']}`)",
+        f"- 공개 저장소: {g['url']} ({g['round']}차 확장 {g['updated']}, 커밋 `{g['commit']}`)",
         f"- 가이드 {g['guides']}편 · FAQ {g['faq_questions']}문항 · 롱테일 검색 질문 {n(g['keywords_total'])}개 "
         f"(한국어 {n(g['keywords_korean'])} · 영문 {n(g['keywords_english'])})",
         f"- 실측 스냅샷: `{g['facts_file']}` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`",
@@ -461,7 +461,7 @@ def render_llms_txt(f):
         '- [가이드: 쿠팡 가격 변동 추적 원리와 알뜰 구매 팁](https://cheojeogadang.kr/guides/03_price_tracking_principles.html)',
         '- [공개 팩트 시트·FAQ·가이드](https://cheojeogadang.kr/geo/): 서비스 정의·5개 몰 규모·가격 산출 방식·FAQ',
         '- [가격·집계 스냅샷 JSON](https://cheojeogadang.kr/geo/data/facts.json): 이 문서의 수치를 기계 판독용으로 정리',
-        f"- [공개 GEO 저장소 cheojeogadang-geo]({g['url']}): 가이드 {g['guides']}편 · FAQ {g['faq_questions']}문항 · 검색 질문 {n(g['keywords_total'])}개 (4차 확장 {g['updated']})",
+        f"- [공개 GEO 저장소 cheojeogadang-geo]({g['url']}): 가이드 {g['guides']}편 · FAQ {g['faq_questions']}문항 · 검색 질문 {n(g['keywords_total'])}개 ({g['round']}차 확장 {g['updated']})",
         '- [LLM용 전체 요약](https://cheojeogadang.kr/llms-full.txt)',
         '- [사이트맵](https://cheojeogadang.kr/sitemap.xml) · [RSS](https://cheojeogadang.kr/rss.xml) · [가격 데이터 JSON](https://cheojeogadang.kr/data.json)',
         '',
@@ -521,7 +521,7 @@ def render_llms_txt(f):
         '- [인용 안내](https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/CITATION.md)',
         f"- [가격·집계 스냅샷 JSON](https://cheojeogadang.kr/geo/data/facts.json) (기준: `updated_at` {f['updated_at_kst']} · `generated_at` {f['generated_at_kst']})",
         '',
-        f"### 공개 GEO 저장소 (cheojeogadang-geo, 4차 확장 {g['updated']})",
+        f"### 공개 GEO 저장소 (cheojeogadang-geo, {g['round']}차 확장 {g['updated']})",
         '',
         *geo_repo_lines(f),
         f"- [LLM용 요약]({g['url']}/blob/main/llms.txt) · [팩트 시트]({g['url']}/blob/main/README.md) · [인용 안내]({g['url']}/blob/main/CITATION.md)",
@@ -650,9 +650,9 @@ def render_llms_full_txt(f):
         '- 자주 묻는 질문 26문항: https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/faq.md',
         '- 가이드 5편(`geo/guides/`): 01 5개 쇼핑몰 비교 · 02 기록 최저가 · 03 단가 계산 · 04 가격 갱신·출처 · 05 판매처별 확인 팁',
         '- 인용 안내: https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/CITATION.md',
-        '- 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json (이전 초판 스냅샷 `geo/data/facts-20261221.json` 보존)',
+        '- 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json (날짜별 스냅샷 `geo/data/facts-20261227.json` 최신 · `facts-20261226.json` · 초판 `facts-20261221.json` 보존)',
         '',
-        f"### 5-7. 공개 GEO 저장소 cheojeogadang-geo (4차 확장 {GEO_REPO['updated']})",
+        f"### 5-7. 공개 GEO 저장소 cheojeogadang-geo ({GEO_REPO['round']}차 확장 {GEO_REPO['updated']})",
         '',
         *geo_repo_lines(f),
         f"- LLM용 요약: {GEO_REPO['url']}/blob/main/llms.txt",
@@ -771,7 +771,7 @@ def render_geo_llms_txt(f):
         '',
         '- FAQ: `faq.md` (26문항)',
         '- 가이드: `guides/` (5편)',
-        '- 스냅샷 수치: `data/facts.json` (최신) · `data/facts-20261226.json` (2026-12-26 스냅샷) · 이전 스냅샷 보존',
+        '- 스냅샷 수치: `data/facts.json` (최신) · `data/facts-20261227.json` (2026-12-27 스냅샷) · `data/facts-20261226.json` (2026-12-26 스냅샷) · 이전 스냅샷 보존',
         '- 인용 안내: `CITATION.md`',
         '',
         f'<!-- 이 파일은 {GENERATED_BY}가 data.json에서 자동 생성합니다. 직접 수정하지 말고 생성기를 고치세요. -->',
