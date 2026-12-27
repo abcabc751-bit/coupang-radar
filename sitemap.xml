@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://cheojeogadang.kr/deals/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -131,4 +131,28 @@
   <url><loc>https://cheojeogadang.kr/docs/marketing_20261221/04_toiletpaper_detergent_wipes.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cheojeogadang.kr/docs/marketing_20261221/05_winter_heating_hotpack_humidifier.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cheojeogadang.kr/geo/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://cheojeogadang.kr/deals/today-biggest-drops/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cheojeogadang.kr/deals/under-10000/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cheojeogadang.kr/deals/record-low-winter/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cheojeogadang.kr/deals/coupang-vs-other-malls/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

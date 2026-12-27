@@ -74,7 +74,7 @@
 - RSS: https://cheojeogadang.kr/rss.xml
 - 데이터: https://cheojeogadang.kr/data.json
 
-### 5-2. 테마별 최저가 랜딩 페이지 15개 (각 페이지 가격은 2026-12-20 12:35 KST 스냅샷 기준)
+### 5-2. 테마별 최저가 랜딩 페이지 19개 (기존 15개 2026-12-20 12:35 KST 스냅샷 기준 · 신규 4개 2026-12-27 12:01 KST 스냅샷 기준)
 
 1. 겨울 가습기 최저가 비교 — https://cheojeogadang.kr/deals/winter-humidifier/
 2. 종아리·목·어깨 마사지기 최저가 비교 — https://cheojeogadang.kr/deals/massage-leg-neck/
@@ -91,6 +91,10 @@
 13. 주방 대형가전 최저가 — https://cheojeogadang.kr/deals/kitchen-appliances/
 14. 오늘의 기록 최저가 총정리 — https://cheojeogadang.kr/deals/record-low-best/
 15. 화장지 대용량 최저가 비교 — https://cheojeogadang.kr/deals/toilet-paper-deals/
+16. 오늘 가장 많이 내린 상품 TOP 20 (2026-12-27 기준) — https://cheojeogadang.kr/deals/today-biggest-drops/
+17. 1만원 미만 실속 생필품 24종 (2026-12-27 기준) — https://cheojeogadang.kr/deals/under-10000/
+18. 겨울·연말 기록 최저가 모음 20종 (2026-12-27 기준) — https://cheojeogadang.kr/deals/record-low-winter/
+19. 쿠팡 vs 네이버·알리·토스·오늘의집 5개 몰 비교 (2026-12-27 기준) — https://cheojeogadang.kr/deals/coupang-vs-other-malls/
 
 ### 5-3. 단가 비교 가이드 5개 (`/compare/`)
 
