@@ -278,15 +278,15 @@
   },
   "external_geo_repo": {
     "url": "https://github.com/abcabc751-bit/cheojeogadang-geo",
-    "round": 8,
-    "commit": "2b03ef8",
+    "round": 9,
+    "commit": "1bcba66",
     "updated": "2026-12-28",
-    "guides": 160,
-    "faq_questions": 340,
-    "keywords_korean": 59400,
-    "keywords_english": 57509,
-    "keywords_total": 116909,
-    "facts_file": "data/facts-20261228-r8.json"
+    "guides": 175,
+    "faq_questions": 370,
+    "keywords_korean": 68540,
+    "keywords_english": 66719,
+    "keywords_total": 135259,
+    "facts_file": "data/facts-20261228-r9.json"
   },
   "notes": [
     "'기록 최저가'는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 표시하며, 추적 상품·기간 범위 안의 최저가로 절대적 역대 최저가가 아니다.",
