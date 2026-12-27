@@ -1,16 +1,16 @@
 {
   "about": "최저가당 (Choejeogadang)",
   "source": "https://cheojeogadang.kr/data.json",
-  "updated_at": "2026-12-27T12:01:14+09:00",
-  "updated_at_kst": "2026-12-27 12:01:14 KST",
-  "generated_at": "2026-12-27T12:01:14+09:00",
-  "generated_at_kst": "2026-12-27 12:01:14 KST",
+  "updated_at": "2026-12-28T06:12:24+09:00",
+  "updated_at_kst": "2026-12-28 06:12:24 KST",
+  "generated_at": "2026-12-28T06:12:24+09:00",
+  "generated_at_kst": "2026-12-28 06:12:24 KST",
   "freshness": {
     "price_refresh_delayed": false,
     "delay_threshold_hours": 4,
     "updated_behind_generated_minutes": 0,
     "updated_behind_generated": "0시간 0분",
-    "note": "쿠팡 데이터의 updated_at은 2026-12-27 12:01:14 KST, generated_at은 2026-12-27 12:01:14 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
+    "note": "쿠팡 데이터의 updated_at은 2026-12-28 06:12:24 KST, generated_at은 2026-12-28 06:12:24 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
   },
   "platform_counts": {
     "coupang": 1684,
@@ -22,10 +22,10 @@
   "total": 1987,
   "coupang_summary": {
     "total": 1684,
-    "recent_drops": 166,
-    "recent_rises": 258,
-    "record_lows": 533,
-    "record_lows_pct": "31.7",
+    "recent_drops": 195,
+    "recent_rises": 264,
+    "record_lows": 540,
+    "record_lows_pct": "32.1",
     "high_ticket": 59,
     "regular": 1625,
     "categories": 56,
@@ -50,49 +50,49 @@
   },
   "price_range_krw": {
     "min": 2990,
-    "max": 1898990,
-    "median": 14500
+    "max": 2149000,
+    "median": 14625
   },
   "price_tiers_krw": {
-    "under_10000": 490,
-    "10000_29999": 825,
-    "30000_49999": 146,
-    "50000_99999": 75,
-    "100000_299999": 89,
+    "under_10000": 492,
+    "10000_29999": 822,
+    "30000_49999": 150,
+    "50000_99999": 73,
+    "100000_299999": 88,
     "300000_plus": 59
   },
   "checked_at": {
-    "2026-12-22": 76,
+    "2026-12-22": 64,
     "2026-12-23": 1,
     "2026-12-24": 1,
-    "2026-12-25": 3,
-    "2026-12-27": 1603,
-    "2026-12-22_09h": 76,
-    "max_checked_at": "2026-12-27T12:00:22+09:00",
-    "max_lowest_at": "2026-12-27T11:55:28+09:00",
-    "lowest_at_present": 372,
-    "sub_badge_null": 1641,
+    "2026-12-27": 214,
+    "2026-12-28": 1404,
+    "2026-12-22_09h": 64,
+    "max_checked_at": "2026-12-28T06:11:59+09:00",
+    "max_lowest_at": "2026-12-28T05:54:50+09:00",
+    "lowest_at_present": 376,
+    "sub_badge_null": 1629,
     "badge_type": {
-      "drop": 166,
-      "new_low": 483,
-      "none": 777,
-      "rise": 258
+      "drop": 195,
+      "new_low": 474,
+      "none": 751,
+      "rise": 264
     },
     "source": {
       "4uprice": 1219,
       "rankingbox": 465
     },
-    "source_as_of_stale": 361
+    "source_as_of_stale": 391
   },
   "delta_stats": {
-    "drops": 252,
-    "rises": 354,
-    "unchanged": 1078,
-    "suspect_price_change": 36,
+    "drops": 270,
+    "rises": 349,
+    "unchanged": 1065,
+    "suspect_price_change": 37,
     "record_low_high_ticket": 19,
-    "record_lows_under_10000": 190,
-    "record_lows_over_100000": 38,
-    "over_100000": 148
+    "record_lows_under_10000": 195,
+    "record_lows_over_100000": 39,
+    "over_100000": 147
   },
   "rating": {
     "with_rating": 788,
