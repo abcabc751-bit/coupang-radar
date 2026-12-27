@@ -64,10 +64,10 @@ DEALS = [
     ('주방 대형가전 최저가', 'https://cheojeogadang.kr/deals/kitchen-appliances/'),
     ('오늘의 기록 최저가 총정리', 'https://cheojeogadang.kr/deals/record-low-best/'),
     ('화장지 대용량 최저가 비교', 'https://cheojeogadang.kr/deals/toilet-paper-deals/'),
-    ('오늘 가장 많이 내린 상품 TOP 20 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/today-biggest-drops/'),
-    ('1만원 미만 실속 생필품 24종 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/under-10000/'),
-    ('겨울·연말 기록 최저가 모음 20종 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/record-low-winter/'),
-    ('쿠팡 vs 네이버·알리·토스·오늘의집 5개 몰 비교 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/coupang-vs-other-malls/'),
+    ('오늘 가장 많이 내린 상품 TOP 20 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/today-biggest-drops/'),
+    ('1만원 미만 실속 생필품 24종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/under-10000/'),
+    ('겨울·연말 기록 최저가 모음 20종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/record-low-winter/'),
+    ('쿠팡 vs 네이버·알리·토스·오늘의집 5개 몰 비교 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/coupang-vs-other-malls/'),
 ]
 DEAL_THEMES = DEALS[1:]
 
@@ -505,7 +505,7 @@ def render_llms_txt(f):
         f"- **Q. 제휴 링크인가요?** 상품 링크에는 쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트, 토스쇼핑 쉐어링크, 오늘의집 큐레이터 제휴 링크가 포함되며 구매 시 일정액의 수수료를 제공받습니다. 구매 가격에는 영향을 주지 않습니다. 공식 쿠팡 서비스가 아닙니다.",
         '- **Q. 회원가입·앱 설치가 필요한가요?** 아니요. 웹사이트에서 무료로 바로 볼 수 있습니다.',
         '',
-        f'## 테마별 최저가 랜딩 페이지 ({len(DEAL_THEMES)}개 테마 + 허브, 기존 15개 페이지 2026-12-20 12:35 KST 스냅샷 · 신규 4개 페이지 2026-12-27 12:01 KST 스냅샷)',
+        f'## 테마별 최저가 랜딩 페이지 ({len(DEAL_THEMES)}개 테마 + 허브, 기존 15개 페이지 2026-12-20 12:35 KST 스냅샷 · 신규 4개 페이지 2026-12-28 06:12 KST 스냅샷)',
         '',
     ]
     lines += [f'- [{label}]({url})' for label, url in DEALS]
@@ -628,7 +628,7 @@ def render_llms_full_txt(f):
         '- RSS: https://cheojeogadang.kr/rss.xml',
         '- 데이터: https://cheojeogadang.kr/data.json',
         '',
-        f'### 5-2. 테마별 최저가 랜딩 페이지 {len(DEAL_THEMES)}개 (기존 15개 2026-12-20 12:35 KST 스냅샷 기준 · 신규 4개 2026-12-27 12:01 KST 스냅샷 기준)',
+        f'### 5-2. 테마별 최저가 랜딩 페이지 {len(DEAL_THEMES)}개 (기존 15개 2026-12-20 12:35 KST 스냅샷 기준 · 신규 4개 2026-12-28 06:12 KST 스냅샷 기준)',
         '',
     ]
     lines += [f'{i}. {label} — {url}' for i, (label, url) in enumerate(DEALS[1:], 1)]
@@ -762,7 +762,7 @@ def render_geo_llms_txt(f):
         '',
         '- 홈: https://cheojeogadang.kr/',
         f'- 테마별 최저가: https://cheojeogadang.kr/deals/ ({len(DEAL_THEMES)}개 테마)',
-        '- 신규 테마(2026-12-27): https://cheojeogadang.kr/deals/today-biggest-drops/ , /deals/under-10000/ , /deals/record-low-winter/ , /deals/coupang-vs-other-malls/',
+        '- 신규 테마(2026-12-28 기준): https://cheojeogadang.kr/deals/today-biggest-drops/ , /deals/under-10000/ , /deals/record-low-winter/ , /deals/coupang-vs-other-malls/',
         '- 단가 비교 가이드: https://cheojeogadang.kr/compare/cola/ , /compare/appliances/ , /compare/water/ , /compare/home/ , /compare/winter/',
         '- 가이드: https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html , /guides/02_goldbox_top10_202612.html , /guides/03_price_tracking_principles.html',
         '- 실측 비교 글: https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html , 02_vacuum_foodprocessor.html , 03_water_sparkling_100ml.html , 04_toiletpaper_detergent_wipes.html , 05_winter_heating_hotpack_humidifier.html',
