@@ -1,7 +1,7 @@
 # 최저가당 상품 동기화 현황
 
-- 확인한 main 커밋 [854750a](https://github.com/abcabc751-bit/coupang-radar/commit/854750abb361c720e53e13349bc5e8c8598308bf)
-- 상품 데이터 갱신 시각 2026-12-27 10:48:48 KST
+- 확인한 main 커밋 [0e80654](https://github.com/abcabc751-bit/coupang-radar/commit/0e80654bb2d87349b5655597e208cb5605112e1f)
+- 상품 데이터 갱신 시각 2026-12-27 12:01:14 KST
 - 보완 목록 0건 · 백업 256건 · 검증 경고 0건
 - 최근 소유자 댓글 [이슈 #1](https://github.com/abcabc751-bit/coupang-radar/issues/1#issuecomment-7913092171) · 2026-12-21 22:10:08 KST
 
@@ -18,6 +18,7 @@
 | **합계** | **1,987** |
 
 오늘의집 특가 기한은 동기화 당시 기준으로 종료 전 0건, 종료 78건, 미확인 0건입니다.
+토스쇼핑 특가 기한은 동기화 당시 기준으로 종료 전 0건, 종료 40건, 기한 없음 47건입니다.
 
 운영 배포 결과는 GitHub Actions의 Pages 실행 내역에 표시됩니다.
 
