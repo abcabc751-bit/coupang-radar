@@ -243,7 +243,11 @@
       "https://cheojeogadang.kr/deals/health-supplements/",
       "https://cheojeogadang.kr/deals/kitchen-appliances/",
       "https://cheojeogadang.kr/deals/record-low-best/",
-      "https://cheojeogadang.kr/deals/toilet-paper-deals/"
+      "https://cheojeogadang.kr/deals/toilet-paper-deals/",
+      "https://cheojeogadang.kr/deals/today-biggest-drops/",
+      "https://cheojeogadang.kr/deals/under-10000/",
+      "https://cheojeogadang.kr/deals/record-low-winter/",
+      "https://cheojeogadang.kr/deals/coupang-vs-other-malls/"
     ],
     "compare": [
       "https://cheojeogadang.kr/compare/cola/",
@@ -274,15 +278,15 @@
   },
   "external_geo_repo": {
     "url": "https://github.com/abcabc751-bit/cheojeogadang-geo",
-    "round": 6,
-    "commit": "68ce61a",
+    "round": 7,
+    "commit": "cf162dd",
     "updated": "2026-12-27",
-    "guides": 105,
-    "faq_questions": 230,
-    "keywords_korean": 29336,
-    "keywords_english": 27132,
-    "keywords_total": 56468,
-    "facts_file": "data/facts-20261227-r6.json"
+    "guides": 140,
+    "faq_questions": 300,
+    "keywords_korean": 52374,
+    "keywords_english": 50437,
+    "keywords_total": 102811,
+    "facts_file": "data/facts-20261227-r7.json"
   },
   "notes": [
     "'기록 최저가'는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 표시하며, 추적 상품·기간 범위 안의 최저가로 절대적 역대 최저가가 아니다.",
