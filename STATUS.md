@@ -1,6 +1,6 @@
 # 최저가당 상품 동기화 현황
 
-- 확인한 main 커밋 [6aa22f3](https://github.com/abcabc751-bit/coupang-radar/commit/6aa22f383cdbe32953f92d516f85ca53d0cd3f29)
+- 확인한 main 커밋 [b6849ca](https://github.com/abcabc751-bit/coupang-radar/commit/b6849ca595cc64936060e1a0805fdbfe1c9c6fa0)
 - 상품 데이터 갱신 시각 2026-12-27 12:01:14 KST
 - 보완 목록 0건 · 백업 256건 · 검증 경고 0건
 - 최근 소유자 댓글 [이슈 #1](https://github.com/abcabc751-bit/coupang-radar/issues/1#issuecomment-7913092171) · 2026-12-21 22:10:08 KST
