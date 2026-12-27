@@ -36,15 +36,15 @@ GENERATED_BY = '.github/automation/geo_facts.py'
 # repository expands again; they are not derived from data.json.
 GEO_REPO = {
     'url': 'https://github.com/abcabc751-bit/cheojeogadang-geo',
-    'round': 7,
-    'commit': 'cf162dd',
-    'updated': '2026-12-27',
-    'guides': 140,
-    'faq_questions': 300,
-    'keywords_korean': 52374,
-    'keywords_english': 50437,
-    'keywords_total': 102811,
-    'facts_file': 'data/facts-20261227-r7.json',
+    'round': 8,
+    'commit': '2b03ef8',
+    'updated': '2026-12-28',
+    'guides': 160,
+    'faq_questions': 340,
+    'keywords_korean': 59400,
+    'keywords_english': 57509,
+    'keywords_total': 116909,
+    'facts_file': 'data/facts-20261228-r8.json',
 }
 
 DEALS = [
@@ -659,7 +659,7 @@ def render_llms_full_txt(f):
         '- 자주 묻는 질문 26문항: https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/faq.md',
         '- 가이드 5편(`geo/guides/`): 01 5개 쇼핑몰 비교 · 02 기록 최저가 · 03 단가 계산 · 04 가격 갱신·출처 · 05 판매처별 확인 팁',
         '- 인용 안내: https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/CITATION.md',
-        '- 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json (날짜별 스냅샷 `geo/data/facts-20261227.json` 최신 · `facts-20261226.json` · 초판 `facts-20261221.json` 보존)',
+        '- 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json (날짜별 스냅샷 `geo/data/facts-20261228.json` 최신 · `facts-20261227.json` · `facts-20261226.json` · 초판 `facts-20261221.json` 보존)',
         '',
         f"### 5-7. 공개 GEO 저장소 cheojeogadang-geo ({GEO_REPO['round']}차 확장 {GEO_REPO['updated']})",
         '',
@@ -781,7 +781,7 @@ def render_geo_llms_txt(f):
         '',
         '- FAQ: `faq.md` (26문항)',
         '- 가이드: `guides/` (5편)',
-        '- 스냅샷 수치: `data/facts.json` (최신) · `data/facts-20261227.json` (2026-12-27 스냅샷) · `data/facts-20261226.json` (2026-12-26 스냅샷) · 이전 스냅샷 보존',
+        '- 스냅샷 수치: `data/facts.json` (최신) · `data/facts-20261228.json` (2026-12-28 스냅샷) · `data/facts-20261227.json` (2026-12-27 스냅샷) · `data/facts-20261226.json` (2026-12-26 스냅샷) · 이전 스냅샷 보존',
         '- 인용 안내: `CITATION.md`',
         '',
         f'<!-- 이 파일은 {GENERATED_BY}가 data.json에서 자동 생성합니다. 직접 수정하지 말고 생성기를 고치세요. -->',
