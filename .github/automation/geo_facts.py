@@ -64,6 +64,10 @@ DEALS = [
     ('주방 대형가전 최저가', 'https://cheojeogadang.kr/deals/kitchen-appliances/'),
     ('오늘의 기록 최저가 총정리', 'https://cheojeogadang.kr/deals/record-low-best/'),
     ('화장지 대용량 최저가 비교', 'https://cheojeogadang.kr/deals/toilet-paper-deals/'),
+    ('오늘 가장 많이 내린 상품 TOP 20 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/today-biggest-drops/'),
+    ('1만원 미만 실속 생필품 24종 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/under-10000/'),
+    ('겨울·연말 기록 최저가 모음 20종 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/record-low-winter/'),
+    ('쿠팡 vs 네이버·알리·토스·오늘의집 5개 몰 비교 (2026-12-27 기준)', 'https://cheojeogadang.kr/deals/coupang-vs-other-malls/'),
 ]
 DEAL_THEMES = DEALS[1:]
 
@@ -455,7 +459,7 @@ def render_llms_txt(f):
         '## 핵심 페이지',
         '',
         '- [최저가당 홈](https://cheojeogadang.kr/): 5개 몰 상품 검색·정렬(추천순·낮은 가격순·단가 낮은 순·할인율순·리뷰 많은 순·평점순), 가격대 필터, 장보기 추천 3선, 상품 상세, 찜·목표가(브라우저 저장)',
-        '- [테마별 최저가 총정리](https://cheojeogadang.kr/deals/): 가습기·마사지기·무선청소기·음식물처리기·자취 생필품·육아·반려동물·게이밍·차량·건강기능식품·주방가전·네이버 특가 47종 등 15개 테마',
+        f'- [테마별 최저가 총정리](https://cheojeogadang.kr/deals/): 가습기·마사지기·무선청소기·음식물처리기·자취 생필품·육아·반려동물·게이밍·차량·건강기능식품·주방가전·네이버 특가 47종·오늘 최대 하락·1만원 미만·겨울 기록 최저가·5개 몰 비교 등 {len(DEAL_THEMES)}개 테마',
         '- [단가 비교 가이드: 콜라 한 캔](https://cheojeogadang.kr/compare/cola/): 코카콜라와 펩시, 한 캔 값과 100ml당 가격 비교',
         '- [단가 비교 가이드: 청소기·음식물처리기](https://cheojeogadang.kr/compare/appliances/): 청소기와 음식물처리기, 생활 패턴에 맞는 세 가지 선택',
         '- [단가 비교 가이드: 생수·탄산수](https://cheojeogadang.kr/compare/water/): 생수와 탄산수, 100ml당 얼마나 다를까?',
@@ -488,7 +492,7 @@ def render_llms_txt(f):
         '## 주요 기능',
         '',
         '- **검색·정렬·필터**: 5개 몰 상품을 이름으로 검색하고 추천순·낮은 가격순·단가 낮은 순·할인율순·리뷰 많은 순·평점순으로 정렬',
-        '- **단가 비교**: 100ml당·롤당·L당·장당 등 단위 가격 환산 정렬. 테마별 최저가 페이지 15개, 단가 비교 가이드 5개',
+        f'- **단가 비교**: 100ml당·롤당·L당·장당 등 단위 가격 환산 정렬. 테마별 최저가 페이지 {len(DEAL_THEMES)}개, 단가 비교 가이드 5개',
         '- **가격 기록**: 직전 확인가 대비 하락·상승, 추적 기간 최저가 대비 현재 위치, 기록 최저가 배지. 옵션 변경·수집 오류로 보이는 +100% 이상 급등·-80% 이상 폭락 값은 이상 가격으로 제외',
         '- **찜·목표가**: 상품 상세에서 목표가를 저장하면 다시 방문했을 때 최근 확인가와 목표가의 차이를 표시. 찜은 브라우저에만 저장되며 별도 알림은 보내지 않음',
         '- **상품 상세**: 큰 사진, 가격·할인율·평점·리뷰, 판정 근거, 핵심 정보 표, 판매처 이동 버튼',
@@ -501,7 +505,7 @@ def render_llms_txt(f):
         f"- **Q. 제휴 링크인가요?** 상품 링크에는 쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트, 토스쇼핑 쉐어링크, 오늘의집 큐레이터 제휴 링크가 포함되며 구매 시 일정액의 수수료를 제공받습니다. 구매 가격에는 영향을 주지 않습니다. 공식 쿠팡 서비스가 아닙니다.",
         '- **Q. 회원가입·앱 설치가 필요한가요?** 아니요. 웹사이트에서 무료로 바로 볼 수 있습니다.',
         '',
-        '## 테마별 최저가 랜딩 페이지 (15개 테마 + 허브, 각 페이지 가격은 2026-12-20 12:35 KST 스냅샷)',
+        f'## 테마별 최저가 랜딩 페이지 ({len(DEAL_THEMES)}개 테마 + 허브, 기존 15개 페이지 2026-12-20 12:35 KST 스냅샷 · 신규 4개 페이지 2026-12-27 12:01 KST 스냅샷)',
         '',
     ]
     lines += [f'- [{label}]({url})' for label, url in DEALS]
@@ -624,7 +628,7 @@ def render_llms_full_txt(f):
         '- RSS: https://cheojeogadang.kr/rss.xml',
         '- 데이터: https://cheojeogadang.kr/data.json',
         '',
-        '### 5-2. 테마별 최저가 랜딩 페이지 15개 (각 페이지 가격은 2026-12-20 12:35 KST 스냅샷 기준)',
+        f'### 5-2. 테마별 최저가 랜딩 페이지 {len(DEAL_THEMES)}개 (기존 15개 2026-12-20 12:35 KST 스냅샷 기준 · 신규 4개 2026-12-27 12:01 KST 스냅샷 기준)',
         '',
     ]
     lines += [f'{i}. {label} — {url}' for i, (label, url) in enumerate(DEALS[1:], 1)]
@@ -757,7 +761,8 @@ def render_geo_llms_txt(f):
         '## 페이지',
         '',
         '- 홈: https://cheojeogadang.kr/',
-        '- 테마별 최저가: https://cheojeogadang.kr/deals/ (15개 테마)',
+        f'- 테마별 최저가: https://cheojeogadang.kr/deals/ ({len(DEAL_THEMES)}개 테마)',
+        '- 신규 테마(2026-12-27): https://cheojeogadang.kr/deals/today-biggest-drops/ , /deals/under-10000/ , /deals/record-low-winter/ , /deals/coupang-vs-other-malls/',
         '- 단가 비교 가이드: https://cheojeogadang.kr/compare/cola/ , /compare/appliances/ , /compare/water/ , /compare/home/ , /compare/winter/',
         '- 가이드: https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html , /guides/02_goldbox_top10_202612.html , /guides/03_price_tracking_principles.html',
         '- 실측 비교 글: https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html , 02_vacuum_foodprocessor.html , 03_water_sparkling_100ml.html , 04_toiletpaper_detergent_wipes.html , 05_winter_heating_hotpack_humidifier.html',
