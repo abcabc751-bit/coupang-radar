@@ -36,15 +36,15 @@ GENERATED_BY = '.github/automation/geo_facts.py'
 # repository expands again; they are not derived from data.json.
 GEO_REPO = {
     'url': 'https://github.com/abcabc751-bit/cheojeogadang-geo',
-    'round': 8,
-    'commit': '2b03ef8',
+    'round': 9,
+    'commit': '1bcba66',
     'updated': '2026-12-28',
-    'guides': 160,
-    'faq_questions': 340,
-    'keywords_korean': 59400,
-    'keywords_english': 57509,
-    'keywords_total': 116909,
-    'facts_file': 'data/facts-20261228-r8.json',
+    'guides': 175,
+    'faq_questions': 370,
+    'keywords_korean': 68540,
+    'keywords_english': 66719,
+    'keywords_total': 135259,
+    'facts_file': 'data/facts-20261228-r9.json',
 }
 
 DEALS = [
