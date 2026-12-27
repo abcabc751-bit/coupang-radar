@@ -180,10 +180,12 @@ async function check() {
   assert.equal(lookup(result).price,123);
   assert.equal(lookup(result).recordLow,false);
   assert(result.flashIds.includes(row.id));
+  assert.equal(result.dealCounts.active_deals,1); assert.equal(result.dealCounts.expired_deals,0);
   now += 1000;
   result = await load({cached:true});
   assert.equal(lookup(result).price,null);
   assert(!result.flashIds.includes(row.id));
+  assert.equal(result.dealCounts.active_deals,0); assert.equal(result.dealCounts.expired_deals,1);
   supplement.confirmed = {updated_at:row.updated_at, revision:'a'.repeat(40)};
   primaryDown=true;
   assert((await load()).items.some(p=>p.id==='BACKUP'));

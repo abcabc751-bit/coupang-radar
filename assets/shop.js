@@ -87,6 +87,7 @@
     reviews: (a, b) => b.reviews - a.reviews
   };
   let all = [], index = new Map(), group = '전체', limit = pageSize, slide = 0;
+  let dealCounts = {active_deals: 0, expired_deals: 0};
   let saved = readSaved(), updated, fetching = false, drawerMode, searchLimit = 12;
   const resolve = id => index.get(String(id));
   const sorted = (ids, items) => {
@@ -541,7 +542,14 @@
     const shopLabels = {'네이버 특가':'네이버', '해외직구':'알리'};
     $('#category-tabs').innerHTML = visible.filter(name => !stores.includes(name))
       .map(name => `<button data-filter="${name}">${name}</button>`).join('');
-    $('#shop-tabs').innerHTML = stores.map(name => `<button data-filter="${name}">${shopLabels[name] || name}<span>${number(all.filter(groups[name]).length)}</span></button>`).join('');
+    // 종료된 특가는 탭 숫자에도 따로 표시해 '진행 중'처럼 보이지 않게 한다.
+    $('#shop-tabs').innerHTML = stores.map(name => {
+      const rows = all.filter(groups[name]);
+      const ended = rows.filter(p => p.expired).length;
+      return `<button data-filter="${name}" aria-label="${name} ${number(rows.length)}개${ended ? ', 종료된 특가 ' + number(ended) + '개' : ''}">${shopLabels[name] || name}<span>${number(rows.length)}${ended ? ' · 종료 ' + number(ended) : ''}</span></button>`;
+    }).join('');
+    $('#shop-tabs').dataset.activeDeals = String(dealCounts.active_deals);
+    $('#shop-tabs').dataset.expiredDeals = String(dealCounts.expired_deals);
     $('#inventory').textContent = number(all.length);
     $('#aisles').innerHTML = Object.keys(groups).slice(0, shortcuts.length).map((name, i) => {
       const count = all.filter(groups[name]).length;
@@ -778,14 +786,19 @@
     const sort = dropList && sortBy.value === 'recommended' ? byFall : sorts[sortBy.value];
     // Keep expired offers accessible for old links without ranking them as live deals.
     const ended = list.filter(p => p.expired).length;
+    const openDeals = list.filter(p => p.expiresAt && !p.expired).length;
     if (ended || sort) list.sort((a,b) => Number(a.expired) - Number(b.expired) || (sort ? sort(a,b) : 0));
     const summary = $('#expiry-summary');
-    summary.hidden = !ended || !['오늘의집', '토스'].includes(group);
+    summary.hidden = !ended;
     if (!summary.hidden) {
       summary.textContent = ended === list.length
         ? `특가 ${number(ended)}개가 모두 종료됐어요. 현재 가격은 판매처에서 확인하세요.`
-        : `종료된 특가 ${number(ended)}개는 목록 끝에 모았어요.`;
+        : openDeals
+          ? `진행 중인 특가 ${number(openDeals)}개 · 종료된 특가 ${number(ended)}개는 목록 끝에 모았어요.`
+          : `종료된 특가 ${number(ended)}개는 목록 끝에 모았어요.`;
     }
+    summary.dataset.activeDeals = String(openDeals);
+    summary.dataset.expiredDeals = String(ended);
     results = list;
     $('#catalog-title').textContent = scope?.title || (group === '전체' ? (limited ? range.textContent : '전체 상품') : group);
     $('#count').textContent = number(list.length);
@@ -1053,7 +1066,7 @@
       ['배송', p.shipping], ['참고가 출처', p.source],
       ['가격 기준일', p.platform === 'coupang' && p.priceDate ? sourceDay(p).replaceAll('-', '.') : ''],
       [p.estimate ? '참고가 기준일' : '가격 확인', date],
-      ['특가 종료', p.expiresAt && !p.expired ? time(p.expiresAt) + ' KST' : '']
+      ['특가 종료', p.expiresAt ? time(p.expiresAt) + ' KST' : '']
     ].filter(([, value]) => value);
     const notice = partnerNotice(p.platform);
     const caution = buyerNote(p);
@@ -1270,7 +1283,8 @@
     if (fetching && !cached) return;
     if (!cached) fetching = true;
     try {
-      const {updatedAt, items, flashIds = []} = await window.loadCatalog({cached});
+      const {updatedAt, items, flashIds = [], dealCounts: counts} = await window.loadCatalog({cached});
+      if (counts) dealCounts = counts;
       // Ten-minute checks sample six items. Full sweeps can wait 90 minutes,
       // plus the next sample and about 20 minutes to collect and publish.
       const freshUntil = Date.parse(updatedAt) + 120 * 60000;

@@ -173,6 +173,14 @@ def kst(value):
         return None
 
 
+def deadline_summary(rows, now):
+    """(진행 중, 종료, 기한 없음) — deal_ends_at 이 있는 행만 기한을 판정한다."""
+    deadlines = [kst(r.get('deal_ends_at')) for r in rows]
+    ended = sum(d is not None and d <= now for d in deadlines)
+    unknown = deadlines.count(None)
+    return len(deadlines) - ended - unknown, ended, unknown
+
+
 def render_status(primary, result, warnings, revision, now, handoffs=()):
     """Use only counts, normalized dates and a validated commit ID in public Markdown."""
     if not re.fullmatch('[0-9a-f]{40}', revision):
@@ -181,10 +189,8 @@ def render_status(primary, result, warnings, revision, now, handoffs=()):
     updated = kst(primary.get('updated_at'))
     when = updated.strftime('%Y-%m-%d %H:%M:%S KST') if updated else '시각 미확인'
     counts = {key: len(market_rows(primary, key)) for key in MARKETS}
-    deadlines = [kst(r.get('deal_ends_at')) for r in market_rows(primary, 'ohou')]
-    ended = sum(d is not None and d <= now for d in deadlines)
-    unknown = deadlines.count(None)
-    active = len(deadlines) - ended - unknown
+    active, ended, unknown = deadline_summary(market_rows(primary, 'ohou'), now)
+    t_active, t_ended, t_unknown = deadline_summary(market_rows(primary, 'toss'), now)
     rows = ['# 최저가당 상품 동기화 현황', '',
             f'- 확인한 main 커밋 [{revision[:7]}]({base}/commit/{revision})',
             f'- 상품 데이터 갱신 시각 {when}',
@@ -197,6 +203,7 @@ def render_status(primary, result, warnings, revision, now, handoffs=()):
     rows.extend(f'| {name} | {counts[key]:,} |' for key, name in MARKETS.items())
     rows.extend([f'| **합계** | **{sum(counts.values()):,}** |', '',
                  f'오늘의집 특가 기한은 동기화 당시 기준으로 종료 전 {active:,}건, 종료 {ended:,}건, 미확인 {unknown:,}건입니다.',
+                 f'토스쇼핑 특가 기한은 동기화 당시 기준으로 종료 전 {t_active:,}건, 종료 {t_ended:,}건, 기한 없음 {t_unknown:,}건입니다.',
                  '', '운영 배포 결과는 GitHub Actions의 Pages 실행 내역에 표시됩니다.', '',
                  f'[GitHub Actions]({base}/actions) · [쇼츠 상품](https://cheojeogadang.kr/#shorts) · '
                  f'[기록 이력]({base}/commits/{BRANCH}/STATUS.md)', ''])

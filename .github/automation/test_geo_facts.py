@@ -84,6 +84,11 @@ class GeoFactsTests(unittest.TestCase):
                          sum(1 for r in p['items'] if r.get('is_record_low')))
         self.assertEqual(f['coupang_summary']['high_ticket'],
                          sum(1 for r in p['items'] if r.get('is_high_ticket')))
+        for store in ('toss', 'ohou'):
+            stats = f['platform_stats'][store]
+            self.assertEqual(stats['active_deals'] + stats['expired_deals'] + stats['no_deadline_deals'],
+                             stats['count'], store)
+            self.assertEqual(stats['expired_deals'], stats['deal_ends_at_passed'], store)
         dated = sum(v for k, v in f['checked_at'].items()
                     if len(k) == 10 and k[4] == '-' and isinstance(v, int))
         self.assertEqual(dated, sum(1 for r in p['items'] if r.get('checked_at')))
