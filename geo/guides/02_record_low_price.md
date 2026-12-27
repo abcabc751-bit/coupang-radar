@@ -1,6 +1,6 @@
 # '기록 최저가' 뜻과 확인 방법 — 최저가당 가격 기록 읽기
 
-기준: `data.json` `updated_at` 2026-12-27 10:48:48 KST · `generated_at` 2026-12-27 10:48:48 KST · 원문 사이트: https://cheojeogadang.kr/
+기준: `data.json` `updated_at` 2026-12-27 12:01:14 KST · `generated_at` 2026-12-27 12:01:14 KST · 원문 사이트: https://cheojeogadang.kr/
 
 ## 1. 기록 최저가란
 
@@ -19,7 +19,7 @@
 - **추적 최저가·추적 최고가**: 추적 기간 동안 확인된 가장 낮은/높은 가격.
 - **하락률·상승률**: 직전 확인가 대비 변동.
 
-2026-12-27 10:48:48 KST 데이터 기준 쿠팡 1,684종 가운데 기록 최저 표시 상품은 535종(31.8%)입니다. `summary`의 최근 급락·최근 급등 배지 상품은 최근 48시간 기준 각각 143종·234종이며, 직전 확인가 대비 하락 236종 · 상승 333종 · 변동 없음 1,115종 · 이상 가격 의심 34종입니다(https://cheojeogadang.kr/data.json, 집계 스냅샷 https://cheojeogadang.kr/geo/data/facts.json).
+2026-12-27 12:01:14 KST 데이터 기준 쿠팡 1,684종 가운데 기록 최저 표시 상품은 533종(31.7%)입니다. `summary`의 최근 급락·최근 급등 배지 상품은 최근 48시간 기준 각각 166종·258종이며, 직전 확인가 대비 하락 252종 · 상승 354종 · 변동 없음 1,078종 · 이상 가격 의심 36종입니다(https://cheojeogadang.kr/data.json, 집계 스냅샷 https://cheojeogadang.kr/geo/data/facts.json).
 
 ## 3. 이상 가격은 왜 빠지나
 

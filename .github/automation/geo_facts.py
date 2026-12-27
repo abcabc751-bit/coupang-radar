@@ -36,15 +36,15 @@ GENERATED_BY = '.github/automation/geo_facts.py'
 # repository expands again; they are not derived from data.json.
 GEO_REPO = {
     'url': 'https://github.com/abcabc751-bit/cheojeogadang-geo',
-    'round': 5,
-    'commit': 'ed4470f',
+    'round': 6,
+    'commit': '68ce61a',
     'updated': '2026-12-27',
-    'guides': 90,
-    'faq_questions': 200,
-    'keywords_korean': 24577,
-    'keywords_english': 22682,
-    'keywords_total': 47259,
-    'facts_file': 'data/facts-20261227-r5.json',
+    'guides': 105,
+    'faq_questions': 230,
+    'keywords_korean': 29336,
+    'keywords_english': 27132,
+    'keywords_total': 56468,
+    'facts_file': 'data/facts-20261227-r6.json',
 }
 
 DEALS = [
@@ -235,6 +235,8 @@ def collect(primary):
             if day:
                 dates[day] = dates.get(day, 0) + 1
         ended = sum(1 for r in data if r.get('deal_ends_at') and kst(r['deal_ends_at']) <= generated)
+        active_deals = sum(1 for r in data if r.get('deal_ends_at') and kst(r['deal_ends_at']) > generated)
+        no_deadline = sum(1 for r in data if not r.get('deal_ends_at'))
         entry = {
             'count': len(data),
             'median_price_krw': int(median([r.get(price_key) for r in data]) or 0),
@@ -246,6 +248,9 @@ def collect(primary):
             entry['is_hot_deal'] = sum(1 for r in data if r.get('is_hot_deal'))
             entry['is_record_low'] = sum(1 for r in data if r.get('is_record_low'))
             entry['deal_ends_at_passed'] = ended
+            entry['active_deals'] = active_deals
+            entry['expired_deals'] = ended
+            entry['no_deadline_deals'] = no_deadline
         if store == 'naver':
             entry['free_shipping'] = sum(1 for r in data if r.get('shipping') == '무료배송')
         if store == 'ali':
@@ -585,9 +590,9 @@ def render_llms_full_txt(f):
         '',
         f"- 네이버 {n(sat['naver']['count'])}종: 중간 가격 {n(sat['naver']['median_price_krw'])}원 · 중간 할인율 {fmt1(sat['naver']['median_discount_pct'])}% · 30%↑ {sat['naver']['discount_30plus']}종 · 무료배송 {sat['naver']['free_shipping']}종",
         f"- 알리익스프레스 {n(sat['ali']['count'])}종: 중간 가격 {n(sat['ali']['median_price_krw'])}원 · 중간 할인율 {fmt1(sat['ali']['median_discount_pct'])}% · 30%↑ {sat['ali']['discount_30plus']}종 · 제휴 수수료율 중간값 {fmt1(sat['ali']['median_commission_rate_pct'])}%",
-        f"- 토스쇼핑 {n(sat['toss']['count'])}종: 중간 가격 {n(sat['toss']['median_price_krw'])}원 · 중간 할인율 {fmt1(sat['toss']['median_discount_pct'])}% · 30%↑ {sat['toss']['discount_30plus']}종 · 핫딜 {sat['toss']['is_hot_deal']}종 · 자체 기록 최저가 {sat['toss']['is_record_low']}종 · 특가 기한 지남 {sat['toss']['deal_ends_at_passed']}종",
-        f"- 오늘의집 {n(sat['ohou']['count'])}종: 중간 가격 {n(sat['ohou']['median_price_krw'])}원 · 중간 할인율 {fmt1(sat['ohou']['median_discount_pct'])}% · 30%↑ {sat['ohou']['discount_30plus']}종 · 핫딜 {sat['ohou']['is_hot_deal']}종 · 자체 기록 최저가 {sat['ohou']['is_record_low']}종 · 특가 기한 지남 {sat['ohou']['deal_ends_at_passed']}종",
-        '- 토스쇼핑·오늘의집의 특가 기한은 수집 시점 기준이며, 기한이 지난 상품은 사이트에서 특가 종료로 표시됩니다. 네이버·알리익스프레스·토스쇼핑·오늘의집은 수집 시점 가격입니다.',
+        f"- 토스쇼핑 {n(sat['toss']['count'])}종: 중간 가격 {n(sat['toss']['median_price_krw'])}원 · 중간 할인율 {fmt1(sat['toss']['median_discount_pct'])}% · 30%↑ {sat['toss']['discount_30plus']}종 · 핫딜 표시 {sat['toss']['is_hot_deal']}종 · 자체 기록 최저가 {sat['toss']['is_record_low']}종 · 특가 진행 중 {sat['toss']['active_deals']}종 · 특가 종료 {sat['toss']['expired_deals']}종 · 기한 없음 {sat['toss']['no_deadline_deals']}종",
+        f"- 오늘의집 {n(sat['ohou']['count'])}종: 중간 가격 {n(sat['ohou']['median_price_krw'])}원 · 중간 할인율 {fmt1(sat['ohou']['median_discount_pct'])}% · 30%↑ {sat['ohou']['discount_30plus']}종 · 핫딜 표시 {sat['ohou']['is_hot_deal']}종 · 자체 기록 최저가 {sat['ohou']['is_record_low']}종 · 특가 진행 중 {sat['ohou']['active_deals']}종 · 특가 종료 {sat['ohou']['expired_deals']}종 · 기한 없음 {sat['ohou']['no_deadline_deals']}종",
+        '- 토스쇼핑·오늘의집의 특가 기한은 수집 시점 기준이며, 기한이 지난 상품은 사이트에서 특가 종료로 표시되고 가격·배지를 숨긴 채 목록 끝에 정렬됩니다. 네이버·알리익스프레스·토스쇼핑·오늘의집은 수집 시점 가격입니다.',
         '',
         '## 3. 데이터 출처와 산출 방식',
         '',

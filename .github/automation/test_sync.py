@@ -86,6 +86,7 @@ class StatusTests(unittest.TestCase):
 
         first = report('2026-12-21T00:00:00+09:00')
         self.assertIn('종료 전 1건, 종료 1건, 미확인 2건', first)
+        self.assertIn('토스쇼핑 특가 기한은 동기화 당시 기준으로 종료 전 0건, 종료 0건, 기한 없음 1건입니다.', first)
         self.assertIn('2026-12-21 00:00:00 KST', first)
         self.assertIn('보완 목록 1건 · 백업 2건 · 검증 경고 1건', first)
         self.assertIn('| **합계** | **8** |', first)
@@ -95,6 +96,12 @@ class StatusTests(unittest.TestCase):
         self.assertIn('종료 전 0건, 종료 2건, 미확인 2건', report('2026-12-21T23:59:59+09:00'))
         with self.assertRaises(ValueError):
             render_status(primary, overlay, [], 'untrusted', datetime.now())
+
+    def test_toss_deadline_counts(self):
+        primary = dict(PRIMARY, toss=[{'deal_ends_at': '2026-12-21T00:00:00+09:00'}, {'deal_ends_at': None}, {}])
+        status = render_status(primary, {'offers': [], 'backup': []}, [], self.revision,
+                               datetime.fromisoformat('2026-12-21T00:00:00+09:00')).decode()
+        self.assertIn('토스쇼핑 특가 기한은 동기화 당시 기준으로 종료 전 0건, 종료 1건, 기한 없음 2건입니다.', status)
 
     @patch('sync.api')
     def test_publish_verifies_content_and_limits_paths(self, remote):

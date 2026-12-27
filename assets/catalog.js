@@ -515,10 +515,16 @@
     if (!hasFeed) throw new Error('상품 목록이 비어 있습니다.');
     cachedFeed = feed;
     mergePartners(products, feed, now);
+    const dealItems = [...products.values()].filter(p => p.expiresAt !== null);
     return {
       updatedAt: feed.updated_at,
       items: [...products.values()],
-      flashIds: featuredIds(feed.flash_deals, products)
+      flashIds: featuredIds(feed.flash_deals, products),
+      // 기한 있는 특가(토스·오늘의집)만 센다. 종료된 특가는 가격·배지를 숨기고 목록 끝에 둔다.
+      dealCounts: {
+        active_deals: dealItems.filter(p => !p.expired).length,
+        expired_deals: dealItems.filter(p => p.expired).length
+      }
     };
   };
 })();
