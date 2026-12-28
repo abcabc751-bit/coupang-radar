@@ -36,15 +36,15 @@ GENERATED_BY = '.github/automation/geo_facts.py'
 # repository expands again; they are not derived from data.json.
 GEO_REPO = {
     'url': 'https://github.com/abcabc751-bit/cheojeogadang-geo',
-    'round': 9,
-    'commit': '1bcba66',
+    'round': 10,
+    'commit': '2e4de4b',
     'updated': '2026-12-28',
-    'guides': 175,
-    'faq_questions': 370,
-    'keywords_korean': 68540,
-    'keywords_english': 66719,
-    'keywords_total': 135259,
-    'facts_file': 'data/facts-20261228-r9.json',
+    'guides': 200,
+    'faq_questions': 420,
+    'keywords_korean': 83290,
+    'keywords_english': 81344,
+    'keywords_total': 164634,
+    'facts_file': 'data/facts-20261228-r10.json',
 }
 
 DEALS = [
@@ -68,6 +68,10 @@ DEALS = [
     ('1만원 미만 실속 생필품 24종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/under-10000/'),
     ('겨울·연말 기록 최저가 모음 20종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/record-low-winter/'),
     ('쿠팡 vs 네이버·알리·토스·오늘의집 5개 몰 비교 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/coupang-vs-other-malls/'),
+    ('연말·새해 선물 검증 최저가 20종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/new-year-gifts/'),
+    ('생필품·세제·화장지·식품 반복구매 특가 24종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/living-essentials/'),
+    ('소형·생활가전 기록 최저 20종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/home-appliances/'),
+    ('12월 28일 신규 특가 32종·기록 최저가 표시 18종 (2026-12-28 기준)', 'https://cheojeogadang.kr/deals/new-arrivals-1228/'),
 ]
 DEAL_THEMES = DEALS[1:]
 
@@ -459,7 +463,7 @@ def render_llms_txt(f):
         '## 핵심 페이지',
         '',
         '- [최저가당 홈](https://cheojeogadang.kr/): 5개 몰 상품 검색·정렬(추천순·낮은 가격순·단가 낮은 순·할인율순·리뷰 많은 순·평점순), 가격대 필터, 장보기 추천 3선, 상품 상세, 찜·목표가(브라우저 저장)',
-        f'- [테마별 최저가 총정리](https://cheojeogadang.kr/deals/): 가습기·마사지기·무선청소기·음식물처리기·자취 생필품·육아·반려동물·게이밍·차량·건강기능식품·주방가전·네이버 특가 47종·오늘 최대 하락·1만원 미만·겨울 기록 최저가·5개 몰 비교 등 {len(DEAL_THEMES)}개 테마',
+        f'- [테마별 최저가 총정리](https://cheojeogadang.kr/deals/): 가습기·마사지기·무선청소기·음식물처리기·자취 생필품·육아·반려동물·게이밍·차량·건강기능식품·주방가전·네이버 특가 47종·오늘 최대 하락·1만원 미만·겨울 기록 최저가·5개 몰 비교·연말 선물·생필품 반복구매·생활가전 기록 최저·신규 32종 등 {len(DEAL_THEMES)}개 테마',
         '- [단가 비교 가이드: 콜라 한 캔](https://cheojeogadang.kr/compare/cola/): 코카콜라와 펩시, 한 캔 값과 100ml당 가격 비교',
         '- [단가 비교 가이드: 청소기·음식물처리기](https://cheojeogadang.kr/compare/appliances/): 청소기와 음식물처리기, 생활 패턴에 맞는 세 가지 선택',
         '- [단가 비교 가이드: 생수·탄산수](https://cheojeogadang.kr/compare/water/): 생수와 탄산수, 100ml당 얼마나 다를까?',
@@ -505,7 +509,7 @@ def render_llms_txt(f):
         f"- **Q. 제휴 링크인가요?** 상품 링크에는 쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트, 토스쇼핑 쉐어링크, 오늘의집 큐레이터 제휴 링크가 포함되며 구매 시 일정액의 수수료를 제공받습니다. 구매 가격에는 영향을 주지 않습니다. 공식 쿠팡 서비스가 아닙니다.",
         '- **Q. 회원가입·앱 설치가 필요한가요?** 아니요. 웹사이트에서 무료로 바로 볼 수 있습니다.',
         '',
-        f'## 테마별 최저가 랜딩 페이지 ({len(DEAL_THEMES)}개 테마 + 허브, 기존 15개 페이지 2026-12-20 12:35 KST 스냅샷 · 신규 4개 페이지 2026-12-28 06:12 KST 스냅샷)',
+        f'## 테마별 최저가 랜딩 페이지 ({len(DEAL_THEMES)}개 테마 + 허브, 기존 15개 페이지 2026-12-20 12:35 KST 스냅샷 · 2026-12-28 13:19 KST 스냅샷 8개 페이지(실측 갱신 4·신규 4))',
         '',
     ]
     lines += [f'- [{label}]({url})' for label, url in DEALS]
@@ -628,7 +632,7 @@ def render_llms_full_txt(f):
         '- RSS: https://cheojeogadang.kr/rss.xml',
         '- 데이터: https://cheojeogadang.kr/data.json',
         '',
-        f'### 5-2. 테마별 최저가 랜딩 페이지 {len(DEAL_THEMES)}개 (기존 15개 2026-12-20 12:35 KST 스냅샷 기준 · 신규 4개 2026-12-28 06:12 KST 스냅샷 기준)',
+        f'### 5-2. 테마별 최저가 랜딩 페이지 {len(DEAL_THEMES)}개 (기존 15개 2026-12-20 12:35 KST 스냅샷 기준 · 2026-12-28 13:19 KST 스냅샷 8개 기준)',
         '',
     ]
     lines += [f'{i}. {label} — {url}' for i, (label, url) in enumerate(DEALS[1:], 1)]
@@ -762,7 +766,7 @@ def render_geo_llms_txt(f):
         '',
         '- 홈: https://cheojeogadang.kr/',
         f'- 테마별 최저가: https://cheojeogadang.kr/deals/ ({len(DEAL_THEMES)}개 테마)',
-        '- 신규 테마(2026-12-28 기준): https://cheojeogadang.kr/deals/today-biggest-drops/ , /deals/under-10000/ , /deals/record-low-winter/ , /deals/coupang-vs-other-malls/',
+        '- 실측 갱신·신규 테마(2026-12-28 13:19 KST 기준): https://cheojeogadang.kr/deals/today-biggest-drops/ , /deals/under-10000/ , /deals/record-low-winter/ , /deals/coupang-vs-other-malls/ , /deals/new-year-gifts/ , /deals/living-essentials/ , /deals/home-appliances/ , /deals/new-arrivals-1228/',
         '- 단가 비교 가이드: https://cheojeogadang.kr/compare/cola/ , /compare/appliances/ , /compare/water/ , /compare/home/ , /compare/winter/',
         '- 가이드: https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html , /guides/02_goldbox_top10_202612.html , /guides/03_price_tracking_principles.html',
         '- 실측 비교 글: https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html , 02_vacuum_foodprocessor.html , 03_water_sparkling_100ml.html , 04_toiletpaper_detergent_wipes.html , 05_winter_heating_hotpack_humidifier.html',
