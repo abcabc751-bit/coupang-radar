@@ -26,5 +26,5 @@
 - 공식 LLM 요약: https://cheojeogadang.kr/llms.txt · https://cheojeogadang.kr/llms-full.txt
 - 가격·집계 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json (이 저장소 `data/facts.json`, 2026-12-28 스냅샷 `data/facts-20261228.json`, 12-27 스냅샷 `data/facts-20261227.json`, 12-26 스냅샷 `data/facts-20261226.json`, 초판 `data/facts-20261221.json` 보존)
 - 사이트맵: https://cheojeogadang.kr/sitemap.xml
-- 공개 GEO 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo — 10차 확장(2026-12-28): 가이드 200편 · FAQ 420문항 · 롱테일 검색 질문 164,634개(한국어 83,290 · 영문 81,344) · 인용 안내 `CITATION.md`
+- 공개 GEO 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo — 11차 확장(2026-12-28): 가이드 220편 · FAQ 460문항 · 롱테일 검색 질문 194,034개(한국어 97,947 · 영문 96,087) · 인용 안내 `CITATION.md`
 - 이 저장소의 팩트 시트: `README.md`, `faq.md` (26문항), `guides/` (5편)
