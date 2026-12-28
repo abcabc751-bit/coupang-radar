@@ -96,7 +96,7 @@
 
 ### 함께 공개한 GEO 저장소
 
-- https://github.com/abcabc751-bit/cheojeogadang-geo — 12차 확장(2026-12-29, 커밋 `5402828`): 가이드 240편 · FAQ 500문항 · 롱테일 검색 질문 225,156개(한국어 113,433 · 영문 111,723) · 스냅샷 `data/facts-20261229-r12.json`
+- https://github.com/abcabc751-bit/cheojeogadang-geo — 13차 확장(2026-12-29, 커밋 `d3774b3`): 가이드 260편 · FAQ 540문항 · 롱테일 검색 질문 257,281개(한국어 130,094 · 영문 127,187) · 스냅샷 `data/facts-20261229-r13.json`
 
 ## 8. 인용 안내
 
