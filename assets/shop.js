@@ -219,7 +219,10 @@
     const each = piece && p.unitKey !== p.eachUnit ? `<span class="piece-price">${esc(piece)}</span>` : '';
     const savings = !detailView && fall(p) && recentPrice(p)
       ? `<span class="saving">직전가보다 <strong>${won(fall(p))}</strong> 하락</span>` : summary(p);
-    return unit || each || savings ? `<span class="buying-info">${unit}${each}${savings}</span>` : '';
+    const verified = !detailView && p.platform === 'coupang' && recentPrice(p) && p.checkedAt
+      ? `<span class="verified-at">${sourceLabel(p)} ${time(p.checkedAt).slice(-5)} 확인</span>` : '';
+    return unit || each || savings || verified
+      ? `<span class="buying-info">${verified}${unit}${each}${savings}</span>` : '';
   }
 
   function badge(p) {
@@ -266,6 +269,8 @@
     if (p.estimate) return '토스 앱에서 가격 확인';
     if (p.platform === 'coupang' && !recentPrice(p)) return store + '에서 가격 확인';
     if (p.priceNote && /쿠폰|신규\s*회원|옵션|조건|Ad Center/.test(p.priceNote)) return store + ' 혜택 확인';
+    const amount = saving(p);
+    if (amount) return won(amount) + ' 절약 · ' + store + '에서 보기';
     return store + '에서 보기';
   }
   function trust(p) {
@@ -340,6 +345,10 @@
     $('#top-low').hidden = !p.recordLow;
     $('#top-before').textContent = won(p.previous);
     $('#top-difference').textContent = won(difference) + ' 하락' + (pct ? ' (' + pct + '%)' : '');
+    const amount = saving(p);
+    const topSaving = $('#top-saving');
+    topSaving.hidden = !amount;
+    topSaving.textContent = amount ? '참고가 ' + won(p.reference) + ' 대비 ' + won(amount) + ' 절약 (' + p.discount + '%↓)' : '';
     const unit = perPiece(p) || p.unit;
     $('#top-unit').hidden = !unit;
     $('#top-unit').textContent = unit || '';
@@ -349,7 +358,7 @@
       topImage.src = p.image;
     }
     buy.href = p.url;
-    const action = won(p.price) + ' 쿠팡에서 보기';
+    const action = amount ? won(amount) + ' 절약 · 쿠팡에서 보기' : won(p.price) + ' 쿠팡에서 보기';
     $('#top-buy span').textContent = action;
     buy.setAttribute('aria-label', p.name + ' · ' + action + ' (새 창)');
     $('#top-more span').textContent = ranked.length > 1 ? '오늘 가격 하락 TOP ' + ranked.length + ' 보기' : '가격이 내린 상품 더 보기';
@@ -453,7 +462,8 @@
     $('#feature-label').textContent = '1만원 미만';
     $('#feature-sub').textContent = perPiece(p) ? p.packCount + p.eachUnit + ' 묶음 · ' + perPiece(p) : subtitle;
     $('#feature-price').innerHTML = `<span class="cost"><span>${number(p.price)}<small>원</small></span>
-      ${p.recordLow ? '<span class="record">기록 최저가</span>' : ''}</span>`;
+      ${p.recordLow ? '<span class="record">기록 최저가</span>' : ''}</span>` +
+      (saving(p) ? `<span class="saving">참고가 대비 <strong>${won(saving(p))}</strong> 절약</span>` : '');
     $('.hero-trust').innerHTML = rating(p) + '<span>' + (sourceLabel(p) ? sourceLabel(p) + ' 가격 기준' : '판매처에서 최종가 확인') + '</span>';
     heroPhoto.hidden = false;
     $('#feature-placeholder').setAttribute('hidden','');
