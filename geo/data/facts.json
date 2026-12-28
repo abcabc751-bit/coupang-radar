@@ -13,21 +13,21 @@
     "note": "쿠팡 데이터의 updated_at은 2026-12-29 06:05:58 KST, generated_at은 2026-12-29 06:05:58 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
   },
   "platform_counts": {
-    "coupang": 1716,
+    "coupang": 1734,
     "naver": 47,
     "aliexpress": 91,
     "tossshopping": 87,
     "ohou": 78
   },
-  "total": 2019,
+  "total": 2037,
   "coupang_summary": {
-    "total": 1716,
+    "total": 1734,
     "recent_drops": 210,
     "recent_rises": 303,
-    "record_lows": 550,
-    "record_lows_pct": "32.1",
+    "record_lows": 565,
+    "record_lows_pct": "32.6",
     "high_ticket": 59,
-    "regular": 1657,
+    "regular": 1675,
     "categories": 56,
     "subcategories": 168
   },
@@ -35,18 +35,18 @@
     "zero": 262,
     "1_9": 285,
     "10_19": 172,
-    "20_29": 272,
-    "30_39": 231,
-    "40_49": 222,
-    "50_plus": 272,
-    "median_all_pct": 25.0,
-    "median_positive_pct": 29.9,
-    "mean_all_pct": 26.2
+    "20_29": 276,
+    "30_39": 232,
+    "40_49": 229,
+    "50_plus": 278,
+    "median_all_pct": 25.1,
+    "median_positive_pct": 30.0,
+    "mean_all_pct": 26.4
   },
   "discount_thresholds": {
-    "20_plus": 997,
-    "30_plus": 725,
-    "50_plus": 272
+    "20_plus": 1015,
+    "30_plus": 739,
+    "50_plus": 278
   },
   "price_range_krw": {
     "min": 2990,
@@ -54,11 +54,11 @@
     "median": 14460
   },
   "price_tiers_krw": {
-    "under_10000": 502,
-    "10000_29999": 836,
-    "30000_49999": 149,
+    "under_10000": 507,
+    "10000_29999": 842,
+    "30000_49999": 155,
     "50000_99999": 80,
-    "100000_299999": 91,
+    "100000_299999": 92,
     "300000_plus": 58
   },
   "checked_at": {
@@ -66,43 +66,43 @@
     "2026-12-23": 1,
     "2026-12-27": 175,
     "2026-12-28": 45,
-    "2026-12-29": 1436,
+    "2026-12-29": 1454,
     "2026-12-22_09h": 59,
-    "max_checked_at": "2026-12-29T06:05:19+09:00",
+    "max_checked_at": "2026-12-29T07:57:10+09:00",
     "max_lowest_at": "2026-12-29T05:32:16+09:00",
     "lowest_at_present": 382,
-    "sub_badge_null": 1656,
+    "sub_badge_null": 1674,
     "badge_type": {
       "drop": 210,
       "new_low": 477,
-      "none": 726,
+      "none": 744,
       "rise": 303
     },
     "source": {
-      "4uprice": 1234,
-      "rankingbox": 482
+      "4uprice": 1242,
+      "rankingbox": 492
     },
     "source_as_of_stale": 405
   },
   "delta_stats": {
     "drops": 275,
     "rises": 372,
-    "unchanged": 1069,
+    "unchanged": 1087,
     "suspect_price_change": 41,
     "record_low_high_ticket": 20,
-    "record_lows_under_10000": 191,
-    "record_lows_over_100000": 40,
-    "over_100000": 149
+    "record_lows_under_10000": 196,
+    "record_lows_over_100000": 41,
+    "over_100000": 150
   },
   "rating": {
-    "with_rating": 799,
-    "with_review_count": 803,
-    "review_count_sum": 4467242
+    "with_rating": 807,
+    "with_review_count": 811,
+    "review_count_sum": 4499636
   },
   "categories_top": [
     {
       "name": "생활·청소·욕실",
-      "count": 186
+      "count": 191
     },
     {
       "name": "뷰티·스킨케어",
@@ -110,34 +110,34 @@
     },
     {
       "name": "디지털·가전",
-      "count": 172
+      "count": 173
     },
     {
       "name": "육아·출산",
       "count": 141
     },
     {
-      "name": "반려동물",
-      "count": 113
+      "name": "식품·음료 대용량",
+      "count": 115
     },
     {
-      "name": "식품·음료 대용량",
-      "count": 113
+      "name": "반려동물",
+      "count": 114
     },
     {
       "name": "주방·살림",
-      "count": 103
+      "count": 108
     },
     {
       "name": "패션·잡화",
-      "count": 97
-    },
-    {
-      "name": "차량용품",
-      "count": 83
+      "count": 98
     },
     {
       "name": "키즈패션",
+      "count": 83
+    },
+    {
+      "name": "차량용품",
       "count": 83
     },
     {
@@ -146,15 +146,15 @@
     },
     {
       "name": "완구·취미",
-      "count": 49
+      "count": 50
+    },
+    {
+      "name": "주방·대형가전·디지털",
+      "count": 46
     },
     {
       "name": "문구·오피스",
       "count": 46
-    },
-    {
-      "name": "주방·대형가전·디지털",
-      "count": 45
     },
     {
       "name": "겨울 시즌·생필품 대용량",
@@ -166,7 +166,7 @@
     },
     {
       "name": "리빙·건강",
-      "count": 30
+      "count": 31
     }
   ],
   "platform_stats": {
