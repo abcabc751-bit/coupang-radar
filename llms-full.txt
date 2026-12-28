@@ -131,11 +131,11 @@
 - 인용 안내: https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/CITATION.md
 - 스냅샷 JSON: https://cheojeogadang.kr/geo/data/facts.json (날짜별 스냅샷 `geo/data/facts-20261229.json` 최신 · `facts-20261228.json` · `facts-20261227.json` · `facts-20261226.json` · 초판 `facts-20261221.json` 보존)
 
-### 5-7. 공개 GEO 저장소 cheojeogadang-geo (12차 확장 2026-12-29)
+### 5-7. 공개 GEO 저장소 cheojeogadang-geo (13차 확장 2026-12-29)
 
-- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (12차 확장 2026-12-29, 커밋 `5402828`)
-- 가이드 240편 · FAQ 500문항 · 롱테일 검색 질문 225,156개 (한국어 113,433 · 영문 111,723)
-- 실측 스냅샷: `data/facts-20261229-r12.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
+- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (13차 확장 2026-12-29, 커밋 `d3774b3`)
+- 가이드 260편 · FAQ 540문항 · 롱테일 검색 질문 257,281개 (한국어 130,094 · 영문 127,187)
+- 실측 스냅샷: `data/facts-20261229-r13.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
 - LLM용 요약: https://github.com/abcabc751-bit/cheojeogadang-geo/blob/main/llms.txt
 
 ## 6. 주요 카테고리 (쿠팡 상위 17개)
