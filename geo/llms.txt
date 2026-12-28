@@ -48,9 +48,9 @@
 
 ## 공개 GEO 저장소 (cheojeogadang-geo)
 
-- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (10차 확장 2026-12-28, 커밋 `2e4de4b`)
-- 가이드 200편 · FAQ 420문항 · 롱테일 검색 질문 164,634개 (한국어 83,290 · 영문 81,344)
-- 실측 스냅샷: `data/facts-20261228-r10.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
+- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (11차 확장 2026-12-28, 커밋 `50aa8d4`)
+- 가이드 220편 · FAQ 460문항 · 롱테일 검색 질문 194,034개 (한국어 97,947 · 영문 96,087)
+- 실측 스냅샷: `data/facts-20261228-r11.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
 
 ## 이 저장소
 
