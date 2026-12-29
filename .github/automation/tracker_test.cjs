@@ -20,6 +20,7 @@ const domains = {
 
 function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAgent = 'Mock', pendingIp = false } = {}) {
   const calls = [];
+  const events = [];
   const listeners = {};
   let now = 1_800_000_000_000;
   let resolveIp;
@@ -36,6 +37,7 @@ function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAge
     navigator: { webdriver, userAgent },
     document: { readyState: 'loading', addEventListener(type, handler) { listeners[type] = handler; } },
     addEventListener() {},
+    gtag(...args) { events.push(args); },
     setTimeout() { return 1; },
     clearTimeout() {},
     async fetch(url) {
@@ -47,10 +49,11 @@ function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAge
     }
   };
   source.runInNewContext({ window, document: window.document, Date: { now: () => now } });
-  function click(host, platform, placement) {
+  function click(host, platform, placement, itemId) {
     const attrs = { href: 'https://' + host + '/product' };
     if (platform) Object.assign(attrs, { 'data-cr-click': '1', 'data-cr-platform': platform });
     if (placement) attrs['data-cr-placement'] = placement;
+    if (itemId) attrs['data-cp-id'] = itemId;
     const anchor = { getAttribute: key => attrs[key] ?? null, hasAttribute: key => key in attrs };
     listeners.click?.({ target: { nodeType: 1, closest: () => anchor } });
   }
@@ -58,7 +61,7 @@ function session({ ip = '192.0.2.20', noself = false, webdriver = false, userAge
     resolveIp({ ok: true, json: async () => ({ ip }) });
     await new Promise(setImmediate);
   }
-  return { calls, tracker: window.CRVisitorTracker, click, finishIpCheck, advance(ms) { now += ms; } };
+  return { calls, events, tracker: window.CRVisitorTracker, click, finishIpCheck, advance(ms) { now += ms; } };
 }
 
 for (const [platform, hosts] of Object.entries(domains)) {
@@ -82,6 +85,21 @@ for (const [platform, hosts] of Object.entries(domains)) {
   const tagged = session();
   tagged.click('example.invalid', platform);
   assert.deepEqual(tagged.calls, expected, 'data-cr-platform=' + platform);
+}
+
+// GA4 partner_click event carries platform, placement and product id (only via the same exclusion rules).
+{
+  const ga = session();
+  ga.click('link.coupang.com', 'coupang', 'home_top1', '12345');
+  assert.equal(JSON.stringify(ga.events[0]), JSON.stringify(['event', 'partner_click',
+    { platform: 'coupang', placement: 'home_top1', item_id: '12345' }]));
+  ga.advance(800);
+  ga.click('naver.me', 'naver');
+  assert.equal(JSON.stringify(ga.events[1]), JSON.stringify(['event', 'partner_click',
+    { platform: 'naver', placement: 'other', item_id: '' }]));
+  const silent = session({ noself: true });
+  silent.click('link.coupang.com', 'coupang', 'home_top1', '12345');
+  assert.deepEqual(silent.events, [], 'excluded visitor must not send GA events');
 }
 
 function visitTwice(tracker) {

@@ -353,13 +353,27 @@
   function normalizePlatform(p) {
     return typeof p === 'string' && Object.prototype.hasOwnProperty.call(CFG.CLICK_KEYS, p) ? p : 'coupang';
   }
+  /* GA4(설치된 페이지에서만) — 어떤 위치의 어떤 판매처 버튼이 눌렸는지 이벤트로 남긴다. */
+  function gaEvent(name, params) {
+    try {
+      if (typeof window.gtag === 'function') { window.gtag('event', name, params); return; }
+      if (window.dataLayer && typeof window.dataLayer.push === 'function') {
+        window.dataLayer.push(Object.assign({ event: name }, params));
+      }
+    } catch (e) {}
+  }
   function sendClick(click) {
     fire('hit', CFG.CLICK_KEY);                 /* 기존 메인 클릭 카운터 유지 */
     var aux = CFG.CLICK_KEYS[click.platform];
     if (aux) fire('hit', aux);
     if (click.homeTop1) fire('hit', CFG.HOME_TOP1_KEY);
+    gaEvent('partner_click', {
+      platform: click.platform,
+      placement: click.placement || (click.homeTop1 ? 'home_top1' : 'other'),
+      item_id: click.itemId || ''
+    });
   }
-  function trackClick(platform, placement) {
+  function trackClick(platform, placement, itemId) {
     try {
       if (isBot() || isNoSelf()) return false;
       if (ipState.checked && ipState.excluded) return false;
@@ -369,6 +383,8 @@
       /* 유입 ref와 분리하고, IP 확인 중에도 클릭별 위치만 보관한다. */
       var click = {
         platform: normalizePlatform(platform),
+        placement: typeof placement === 'string' ? placement.slice(0, 48) : '',
+        itemId: typeof itemId === 'string' ? itemId.slice(0, 40) : '',
         homeTop1: platform === 'coupang' && placement === 'home_top1'
       };
       if (ipState.checked) {
@@ -413,7 +429,7 @@
       if (!a) return;
       var plat = platformOf(a);
       if (!plat) return;
-      trackClick(plat, a.getAttribute('data-cr-placement'));
+      trackClick(plat, a.getAttribute('data-cr-placement'), a.getAttribute('data-cp-id'));
     } catch (e) {}
   }
 

@@ -1000,3 +1000,16 @@ dialog #toast{position:absolute;bottom:105px}
 .buying-info .verified-at{color:#6b7280;font-size:12px;margin-right:4px}
 @media (max-width:900px){#top-saving{font-size:14px}}
 @media (max-width:520px){#compare-chips .chip-link{font-size:13px;padding:8px 4px}}
+
+/* 2026-12-29 conversion: detail dialog related-deals path and compact mobile top card */
+.detail-related{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.detail-related .dr-head{margin:0 0 8px;font-size:13px;font-weight:760;color:#1f2937}
+.detail-related ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.detail-related li a{display:block;font-size:13.5px;line-height:1.45;color:#111827;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-related li a:hover{color:#0056cd;text-decoration:underline}
+.detail-related .dr-links{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:660}
+.detail-related .dr-links a{color:#0056cd}
+@media (max-width:700px){
+  .top-photo{height:clamp(112px,21svh,205px)}
+  .detail-related li a{font-size:13px}
+}
