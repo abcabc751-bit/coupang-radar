@@ -1,0 +1,303 @@
+{
+  "about": "최저가당 (Choejeogadang)",
+  "source": "https://cheojeogadang.kr/data.json",
+  "updated_at": "2026-12-30T06:24:08+09:00",
+  "updated_at_kst": "2026-12-30 06:24:08 KST",
+  "generated_at": "2026-12-30T06:24:08+09:00",
+  "generated_at_kst": "2026-12-30 06:24:08 KST",
+  "freshness": {
+    "price_refresh_delayed": false,
+    "delay_threshold_hours": 4,
+    "updated_behind_generated_minutes": 0,
+    "updated_behind_generated": "0시간 0분",
+    "note": "쿠팡 데이터의 updated_at은 2026-12-30 06:24:08 KST, generated_at은 2026-12-30 06:24:08 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
+  },
+  "platform_counts": {
+    "coupang": 1734,
+    "naver": 47,
+    "aliexpress": 91,
+    "tossshopping": 87,
+    "ohou": 78
+  },
+  "total": 2037,
+  "coupang_summary": {
+    "total": 1734,
+    "recent_drops": 146,
+    "recent_rises": 188,
+    "record_lows": 563,
+    "record_lows_pct": "32.5",
+    "high_ticket": 59,
+    "regular": 1675,
+    "categories": 56,
+    "subcategories": 168
+  },
+  "discount_distribution": {
+    "zero": 262,
+    "1_9": 285,
+    "10_19": 172,
+    "20_29": 276,
+    "30_39": 232,
+    "40_49": 229,
+    "50_plus": 278,
+    "median_all_pct": 25.1,
+    "median_positive_pct": 30.0,
+    "mean_all_pct": 26.4
+  },
+  "discount_thresholds": {
+    "20_plus": 1015,
+    "30_plus": 739,
+    "50_plus": 278
+  },
+  "price_range_krw": {
+    "min": 2990,
+    "max": 2699000,
+    "median": 14790
+  },
+  "price_tiers_krw": {
+    "under_10000": 505,
+    "10000_29999": 842,
+    "30000_49999": 159,
+    "50000_99999": 78,
+    "100000_299999": 92,
+    "300000_plus": 58
+  },
+  "checked_at": {
+    "2026-12-22": 57,
+    "2026-12-23": 1,
+    "2026-12-27": 82,
+    "2026-12-28": 23,
+    "2026-12-29": 36,
+    "2026-12-30": 1535,
+    "2026-12-22_09h": 57,
+    "max_checked_at": "2026-12-30T06:23:46+09:00",
+    "max_lowest_at": "2026-12-30T05:49:19+09:00",
+    "lowest_at_present": 386,
+    "sub_badge_null": 1702,
+    "badge_type": {
+      "drop": 152,
+      "new_low": 520,
+      "none": 867,
+      "rise": 195
+    },
+    "source": {
+      "4uprice": 1242,
+      "rankingbox": 492
+    },
+    "source_as_of_stale": 464
+  },
+  "delta_stats": {
+    "drops": 288,
+    "rises": 386,
+    "unchanged": 1060,
+    "suspect_price_change": 38,
+    "record_low_high_ticket": 20,
+    "record_lows_under_10000": 195,
+    "record_lows_over_100000": 41,
+    "over_100000": 150
+  },
+  "rating": {
+    "with_rating": 807,
+    "with_review_count": 811,
+    "review_count_sum": 4499636
+  },
+  "categories_top": [
+    {
+      "name": "생활·청소·욕실",
+      "count": 191
+    },
+    {
+      "name": "뷰티·스킨케어",
+      "count": 174
+    },
+    {
+      "name": "디지털·가전",
+      "count": 173
+    },
+    {
+      "name": "육아·출산",
+      "count": 141
+    },
+    {
+      "name": "식품·음료 대용량",
+      "count": 115
+    },
+    {
+      "name": "반려동물",
+      "count": 114
+    },
+    {
+      "name": "주방·살림",
+      "count": 108
+    },
+    {
+      "name": "패션·잡화",
+      "count": 98
+    },
+    {
+      "name": "키즈패션",
+      "count": 83
+    },
+    {
+      "name": "차량용품",
+      "count": 83
+    },
+    {
+      "name": "캠핑·스포츠",
+      "count": 67
+    },
+    {
+      "name": "완구·취미",
+      "count": 50
+    },
+    {
+      "name": "주방·대형가전·디지털",
+      "count": 46
+    },
+    {
+      "name": "문구·오피스",
+      "count": 46
+    },
+    {
+      "name": "겨울 시즌·생필품 대용량",
+      "count": 39
+    },
+    {
+      "name": "건강기능식품",
+      "count": 36
+    },
+    {
+      "name": "리빙·건강",
+      "count": 31
+    }
+  ],
+  "platform_stats": {
+    "naver": {
+      "count": 47,
+      "median_price_krw": 37350,
+      "median_discount_pct": 30.0,
+      "discount_30plus": 22,
+      "collected_dates": {
+        "2026-12-20": 47
+      },
+      "free_shipping": 37
+    },
+    "ali": {
+      "count": 91,
+      "median_price_krw": 31049,
+      "median_discount_pct": 35.3,
+      "discount_30plus": 49,
+      "collected_dates": {
+        "2026-12-20": 70,
+        "2026-12-21": 21
+      },
+      "median_commission_rate_pct": 7.0
+    },
+    "toss": {
+      "count": 87,
+      "median_price_krw": 10900,
+      "median_discount_pct": 53.0,
+      "discount_30plus": 73,
+      "collected_dates": {
+        "2026-12-20": 51,
+        "2026-12-21": 21,
+        "2026-12-22": 15
+      },
+      "is_hot_deal": 79,
+      "is_record_low": 19,
+      "deal_ends_at_passed": 40,
+      "active_deals": 0,
+      "expired_deals": 40,
+      "no_deadline_deals": 47
+    },
+    "ohou": {
+      "count": 78,
+      "median_price_krw": 35658,
+      "median_discount_pct": 51.5,
+      "discount_30plus": 73,
+      "collected_dates": {
+        "2026-12-20": 35,
+        "2026-12-21": 43
+      },
+      "is_hot_deal": 78,
+      "is_record_low": 0,
+      "deal_ends_at_passed": 78,
+      "active_deals": 0,
+      "expired_deals": 78,
+      "no_deadline_deals": 0
+    }
+  },
+  "pages": {
+    "home": "https://cheojeogadang.kr/",
+    "deals_hub": "https://cheojeogadang.kr/deals/",
+    "deals": [
+      "https://cheojeogadang.kr/deals/winter-humidifier/",
+      "https://cheojeogadang.kr/deals/massage-leg-neck/",
+      "https://cheojeogadang.kr/deals/cordless-vacuum/",
+      "https://cheojeogadang.kr/deals/food-waste-disposer/",
+      "https://cheojeogadang.kr/deals/solo-living-essentials/",
+      "https://cheojeogadang.kr/deals/baby-essentials/",
+      "https://cheojeogadang.kr/deals/pet-supplies/",
+      "https://cheojeogadang.kr/deals/gaming-laptop-monitor/",
+      "https://cheojeogadang.kr/deals/car-winter-essentials/",
+      "https://cheojeogadang.kr/deals/naver-deals-47/",
+      "https://cheojeogadang.kr/deals/winter-heating/",
+      "https://cheojeogadang.kr/deals/health-supplements/",
+      "https://cheojeogadang.kr/deals/kitchen-appliances/",
+      "https://cheojeogadang.kr/deals/record-low-best/",
+      "https://cheojeogadang.kr/deals/toilet-paper-deals/",
+      "https://cheojeogadang.kr/deals/today-biggest-drops/",
+      "https://cheojeogadang.kr/deals/under-10000/",
+      "https://cheojeogadang.kr/deals/record-low-winter/",
+      "https://cheojeogadang.kr/deals/coupang-vs-other-malls/",
+      "https://cheojeogadang.kr/deals/new-year-gifts/",
+      "https://cheojeogadang.kr/deals/living-essentials/",
+      "https://cheojeogadang.kr/deals/home-appliances/",
+      "https://cheojeogadang.kr/deals/new-arrivals-1228/"
+    ],
+    "compare": [
+      "https://cheojeogadang.kr/compare/cola/",
+      "https://cheojeogadang.kr/compare/appliances/",
+      "https://cheojeogadang.kr/compare/water/",
+      "https://cheojeogadang.kr/compare/home/",
+      "https://cheojeogadang.kr/compare/winter/"
+    ],
+    "guides": [
+      "https://cheojeogadang.kr/guides/01_coupang_essentials_lowest_price.html",
+      "https://cheojeogadang.kr/guides/02_goldbox_top10_202612.html",
+      "https://cheojeogadang.kr/guides/03_price_tracking_principles.html"
+    ],
+    "articles": [
+      "https://cheojeogadang.kr/docs/marketing_20261221/01_cola_zero_pepsi.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/02_vacuum_foodprocessor.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/03_water_sparkling_100ml.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/04_toiletpaper_detergent_wipes.html",
+      "https://cheojeogadang.kr/docs/marketing_20261221/05_winter_heating_hotpack_humidifier.html"
+    ],
+    "geo": "https://cheojeogadang.kr/geo/",
+    "facts": "https://cheojeogadang.kr/geo/data/facts.json",
+    "llms": "https://cheojeogadang.kr/llms.txt",
+    "llms_full": "https://cheojeogadang.kr/llms-full.txt",
+    "sitemap": "https://cheojeogadang.kr/sitemap.xml",
+    "rss": "https://cheojeogadang.kr/rss.xml",
+    "data": "https://cheojeogadang.kr/data.json"
+  },
+  "external_geo_repo": {
+    "url": "https://github.com/abcabc751-bit/cheojeogadang-geo",
+    "round": 15,
+    "commit": "26eb242",
+    "updated": "2026-12-30",
+    "guides": 300,
+    "faq_questions": 620,
+    "keywords_korean": 166913,
+    "keywords_english": 163876,
+    "keywords_total": 330789,
+    "facts_file": "data/facts-20261230-r15.json"
+  },
+  "notes": [
+    "'기록 최저가'는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 표시하며, 추적 상품·기간 범위 안의 최저가로 절대적 역대 최저가가 아니다.",
+    "직전 정상가 대비 +100% 이상 급등·-80% 이상 폭락 값은 이상 가격으로 제외한다.",
+    "가격·할인율·평점·리뷰·재고는 수집 시점 기준이며 쿠폰·회원 혜택·옵션·배송비·재고에 따라 결제 금액이 달라질 수 있다.",
+    "최저가당은 쿠팡·네이버·알리익스프레스·토스쇼핑·오늘의집의 공식 서비스가 아니다.",
+    "이 파일은 .github/automation/geo_facts.py가 data.json에서 자동 생성한다."
+  ]
+}
