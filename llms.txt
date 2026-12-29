@@ -22,7 +22,7 @@
 - [가이드: 쿠팡 가격 변동 추적 원리와 알뜰 구매 팁](https://cheojeogadang.kr/guides/03_price_tracking_principles.html)
 - [공개 팩트 시트·FAQ·가이드](https://cheojeogadang.kr/geo/): 서비스 정의·5개 몰 규모·가격 산출 방식·FAQ
 - [가격·집계 스냅샷 JSON](https://cheojeogadang.kr/geo/data/facts.json): 이 문서의 수치를 기계 판독용으로 정리
-- [공개 GEO 저장소 cheojeogadang-geo](https://github.com/abcabc751-bit/cheojeogadang-geo): 가이드 260편 · FAQ 540문항 · 검색 질문 257,281개 (13차 확장 2026-12-29)
+- [공개 GEO 저장소 cheojeogadang-geo](https://github.com/abcabc751-bit/cheojeogadang-geo): 가이드 280편 · FAQ 580문항 · 검색 질문 291,766개 (14차 확장 2026-12-29)
 - [LLM용 전체 요약](https://cheojeogadang.kr/llms-full.txt)
 - [사이트맵](https://cheojeogadang.kr/sitemap.xml) · [RSS](https://cheojeogadang.kr/rss.xml) · [가격 데이터 JSON](https://cheojeogadang.kr/data.json)
 
@@ -101,11 +101,11 @@
 - [인용 안내](https://github.com/abcabc751-bit/coupang-radar/blob/main/geo/CITATION.md)
 - [가격·집계 스냅샷 JSON](https://cheojeogadang.kr/geo/data/facts.json) (기준: `updated_at` 2026-12-29 12:20:26 KST · `generated_at` 2026-12-29 12:20:26 KST)
 
-### 공개 GEO 저장소 (cheojeogadang-geo, 13차 확장 2026-12-29)
+### 공개 GEO 저장소 (cheojeogadang-geo, 14차 확장 2026-12-29)
 
-- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (13차 확장 2026-12-29, 커밋 `d3774b3`)
-- 가이드 260편 · FAQ 540문항 · 롱테일 검색 질문 257,281개 (한국어 130,094 · 영문 127,187)
-- 실측 스냅샷: `data/facts-20261229-r13.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
+- 공개 저장소: https://github.com/abcabc751-bit/cheojeogadang-geo (14차 확장 2026-12-29, 커밋 `01eab80`)
+- 가이드 280편 · FAQ 580문항 · 롱테일 검색 질문 291,766개 (한국어 147,357 · 영문 144,409)
+- 실측 스냅샷: `data/facts-20261229-r14.json` · 팩트 시트 `README.md` · 인용 안내 `CITATION.md`
 - [LLM용 요약](https://github.com/abcabc751-bit/cheojeogadang-geo/blob/main/llms.txt) · [팩트 시트](https://github.com/abcabc751-bit/cheojeogadang-geo/blob/main/README.md) · [인용 안내](https://github.com/abcabc751-bit/cheojeogadang-geo/blob/main/CITATION.md)
 
 ## 고지
