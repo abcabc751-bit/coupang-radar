@@ -281,9 +281,28 @@
   function purchaseLink(p, css) {
     if (!p.url) return '';
     const text = buyText(p);
+    const placement = css === 'primary' ? 'detail' : 'card';
     return `<a class="${css}" href="${esc(p.url)}" target="_blank" rel="noopener sponsored nofollow"
-      data-cr-click="1" data-cr-platform="${p.platform}" aria-label="${esc(title(p))} · ${text}">
+      data-cr-click="1" data-cr-platform="${p.platform}" data-cr-placement="${placement}" aria-label="${esc(title(p))} · ${text}">
       <span>${text}</span>${icon('external')}</a>`;
+  }
+
+  /* 상세 창에서 같은 분류의 검증 최저가와 테마 랜딩으로 이어지는 동선 (쇼츠 직결 랜딩 포함). */
+  function relatedDeals(p) {
+    if (!eligible(p) || p.platform !== 'coupang') return '';
+    const pool = all.filter(x => x.id !== p.id && eligible(x) && x.platform === 'coupang' &&
+      x.affiliateTarget === 'product' && !x.priceNote && recentPrice(x));
+    const sameCat = pool.filter(x => x.category && x.category === p.category);
+    const rank = (a, b) => Number(b.recordLow) - Number(a.recordLow) || (b.discount || 0) - (a.discount || 0) ||
+      a.price - b.price;
+    const same = sameCat.length >= 2;
+    const picks = (same ? sameCat : pool.filter(x => x.recordLow)).sort(rank).slice(0, 3);
+    if (!picks.length) return '';
+    return `<div class="detail-related" aria-label="함께 보면 좋은 최저가">
+      <p class="dr-head">${same ? '같은 분류 최저가' : '오늘 기록 최저가'} ${picks.length}종</p>
+      <ul>${picks.map(x => `<li><a href="?item=${esc(x.id)}&amp;ref=related">${esc(title(x))} · ${won(x.price)}${x.recordLow ? ' · 기록 최저가' : ''}</a></li>`).join('')}</ul>
+      <p class="dr-links"><a href="/deals/today-biggest-drops/">오늘 하락 TOP 20 보기 →</a><a href="/deals/">테마별 최저가 전체 →</a></p>
+    </div>`;
   }
 
   const staples = [
@@ -405,7 +424,7 @@
           </span>
         </button>
         <a class="rank-buy" href="${esc(p.url)}" target="_blank" rel="noopener sponsored nofollow"
-          data-cr-click="1" data-cr-platform="coupang" aria-label="${esc(p.name)} 쿠팡에서 보기">쿠팡 보기 ${icon('external')}</a>
+          data-cr-click="1" data-cr-platform="coupang" data-cr-placement="rank_top3" aria-label="${esc(p.name)} 쿠팡에서 보기">쿠팡 보기 ${icon('external')}</a>
       </article>`;
     }).join('');
     $('#top3').setAttribute('aria-busy','false');
@@ -470,6 +489,7 @@
     heroPhoto.src = p.image;
     $('#feature-btn').href = p.url;
     $('#feature-btn').dataset.crPlatform = p.platform;
+    $('#feature-btn').dataset.crPlacement = 'hero';
     $('#feature-btn').innerHTML = `${buyText(p)} ${icon('external')}`;
     $('#feature-btn').setAttribute('aria-label', p.name + ' · ' + buyText(p));
     $('#feature-info').disabled = false;
@@ -1102,6 +1122,7 @@
           ${warning ? '<p class="warning">' + esc(warning) + '</p>' : ''}
           ${scene || p.description ? `<p class="description">${esc(scene || p.description)}</p>` : ''}
           <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${relatedDeals(p)}
           <p class="notice">${esc(notice)}</p>
         </div>
       </div>
