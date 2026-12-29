@@ -1,16 +1,16 @@
 {
   "about": "최저가당 (Choejeogadang)",
   "source": "https://cheojeogadang.kr/data.json",
-  "updated_at": "2026-12-29T12:20:26+09:00",
-  "updated_at_kst": "2026-12-29 12:20:26 KST",
-  "generated_at": "2026-12-29T12:20:26+09:00",
-  "generated_at_kst": "2026-12-29 12:20:26 KST",
+  "updated_at": "2026-12-30T06:24:08+09:00",
+  "updated_at_kst": "2026-12-30 06:24:08 KST",
+  "generated_at": "2026-12-30T06:24:08+09:00",
+  "generated_at_kst": "2026-12-30 06:24:08 KST",
   "freshness": {
     "price_refresh_delayed": false,
     "delay_threshold_hours": 4,
     "updated_behind_generated_minutes": 0,
     "updated_behind_generated": "0시간 0분",
-    "note": "쿠팡 데이터의 updated_at은 2026-12-29 12:20:26 KST, generated_at은 2026-12-29 12:20:26 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
+    "note": "쿠팡 데이터의 updated_at은 2026-12-30 06:24:08 KST, generated_at은 2026-12-30 06:24:08 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
   },
   "platform_counts": {
     "coupang": 1734,
@@ -22,10 +22,10 @@
   "total": 2037,
   "coupang_summary": {
     "total": 1734,
-    "recent_drops": 148,
-    "recent_rises": 174,
-    "record_lows": 566,
-    "record_lows_pct": "32.6",
+    "recent_drops": 146,
+    "recent_rises": 188,
+    "record_lows": 563,
+    "record_lows_pct": "32.5",
     "high_ticket": 59,
     "regular": 1675,
     "categories": 56,
@@ -51,47 +51,48 @@
   "price_range_krw": {
     "min": 2990,
     "max": 2699000,
-    "median": 14735
+    "median": 14790
   },
   "price_tiers_krw": {
-    "under_10000": 507,
-    "10000_29999": 839,
-    "30000_49999": 160,
+    "under_10000": 505,
+    "10000_29999": 842,
+    "30000_49999": 159,
     "50000_99999": 78,
     "100000_299999": 92,
     "300000_plus": 58
   },
   "checked_at": {
-    "2026-12-22": 58,
+    "2026-12-22": 57,
     "2026-12-23": 1,
-    "2026-12-27": 89,
-    "2026-12-28": 24,
-    "2026-12-29": 1562,
-    "2026-12-22_09h": 58,
-    "max_checked_at": "2026-12-29T12:20:06+09:00",
-    "max_lowest_at": "2026-12-29T12:16:59+09:00",
-    "lowest_at_present": 383,
-    "sub_badge_null": 1696,
+    "2026-12-27": 82,
+    "2026-12-28": 23,
+    "2026-12-29": 36,
+    "2026-12-30": 1535,
+    "2026-12-22_09h": 57,
+    "max_checked_at": "2026-12-30T06:23:46+09:00",
+    "max_lowest_at": "2026-12-30T05:49:19+09:00",
+    "lowest_at_present": 386,
+    "sub_badge_null": 1702,
     "badge_type": {
-      "drop": 154,
-      "new_low": 515,
-      "none": 881,
-      "rise": 184
+      "drop": 152,
+      "new_low": 520,
+      "none": 867,
+      "rise": 195
     },
     "source": {
       "4uprice": 1242,
       "rankingbox": 492
     },
-    "source_as_of_stale": 426
+    "source_as_of_stale": 464
   },
   "delta_stats": {
-    "drops": 286,
-    "rises": 374,
-    "unchanged": 1074,
-    "suspect_price_change": 40,
+    "drops": 288,
+    "rises": 386,
+    "unchanged": 1060,
+    "suspect_price_change": 38,
     "record_low_high_ticket": 20,
-    "record_lows_under_10000": 197,
-    "record_lows_over_100000": 42,
+    "record_lows_under_10000": 195,
+    "record_lows_over_100000": 41,
     "over_100000": 150
   },
   "rating": {
@@ -282,15 +283,15 @@
   },
   "external_geo_repo": {
     "url": "https://github.com/abcabc751-bit/cheojeogadang-geo",
-    "round": 14,
-    "commit": "01eab80",
-    "updated": "2026-12-29",
-    "guides": 280,
-    "faq_questions": 580,
-    "keywords_korean": 147357,
-    "keywords_english": 144409,
-    "keywords_total": 291766,
-    "facts_file": "data/facts-20261229-r14.json"
+    "round": 15,
+    "commit": "26eb242",
+    "updated": "2026-12-30",
+    "guides": 300,
+    "faq_questions": 620,
+    "keywords_korean": 166913,
+    "keywords_english": 163876,
+    "keywords_total": 330789,
+    "facts_file": "data/facts-20261230-r15.json"
   },
   "notes": [
     "'기록 최저가'는 가격 변동 이력이 있는 상품의 현재가가 추적 기간 중 가장 낮은 가격과 일치할 때 표시하며, 추적 상품·기간 범위 안의 최저가로 절대적 역대 최저가가 아니다.",
