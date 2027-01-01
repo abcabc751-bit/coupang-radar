@@ -13,21 +13,21 @@
     "note": "쿠팡 데이터의 updated_at은 2026-12-30 06:24:08 KST, generated_at은 2026-12-30 06:24:08 KST이다. 전수 가격 재확인이 정상 주기(4시간 이내)로 갱신되고 있다. 상품별 확인 시점과 판매처 가격은 다를 수 있으므로 구매 전 판매처 페이지에서 가격·옵션·배송비를 다시 확인해야 한다."
   },
   "platform_counts": {
-    "coupang": 1829,
+    "coupang": 1850,
     "naver": 47,
     "aliexpress": 91,
     "tossshopping": 87,
     "ohou": 78
   },
-  "total": 2132,
+  "total": 2153,
   "coupang_summary": {
-    "total": 1829,
+    "total": 1850,
     "recent_drops": 146,
     "recent_rises": 188,
-    "record_lows": 608,
-    "record_lows_pct": "33.2",
+    "record_lows": 613,
+    "record_lows_pct": "33.1",
     "high_ticket": 59,
-    "regular": 1770,
+    "regular": 1791,
     "categories": 56,
     "subcategories": 168
   },
@@ -35,31 +35,31 @@
     "zero": 262,
     "1_9": 285,
     "10_19": 172,
-    "20_29": 304,
-    "30_39": 264,
-    "40_49": 242,
-    "50_plus": 300,
-    "median_all_pct": 26.3,
-    "median_positive_pct": 30.3,
-    "mean_all_pct": 27.0
+    "20_29": 308,
+    "30_39": 269,
+    "40_49": 251,
+    "50_plus": 303,
+    "median_all_pct": 26.8,
+    "median_positive_pct": 30.9,
+    "mean_all_pct": 27.1
   },
   "discount_thresholds": {
-    "20_plus": 1110,
-    "30_plus": 806,
-    "50_plus": 300
+    "20_plus": 1131,
+    "30_plus": 823,
+    "50_plus": 303
   },
   "price_range_krw": {
     "min": 2990,
     "max": 2699000,
-    "median": 14800
+    "median": 14880
   },
   "price_tiers_krw": {
-    "under_10000": 520,
-    "10000_29999": 894,
-    "30000_49999": 172,
-    "50000_99999": 88,
+    "under_10000": 523,
+    "10000_29999": 903,
+    "30000_49999": 177,
+    "50000_99999": 90,
     "100000_299999": 97,
-    "300000_plus": 58
+    "300000_plus": 60
   },
   "checked_at": {
     "2026-12-22": 57,
@@ -70,58 +70,59 @@
     "2026-12-30": 1574,
     "2026-12-31": 34,
     "2027-01-01": 22,
+    "2027-01-02": 21,
     "2026-12-22_09h": 57,
-    "max_checked_at": "2027-01-01T07:42:59+09:00",
+    "max_checked_at": "2027-01-02T07:46:27+09:00",
     "max_lowest_at": "2026-12-30T05:49:19+09:00",
     "lowest_at_present": 386,
-    "sub_badge_null": 1797,
+    "sub_badge_null": 1818,
     "badge_type": {
       "drop": 152,
       "new_low": 520,
-      "none": 962,
+      "none": 983,
       "rise": 195
     },
     "source": {
       "4uprice": 1242,
-      "rankingbox": 587
+      "rankingbox": 608
     },
     "source_as_of_stale": 464
   },
   "delta_stats": {
     "drops": 288,
     "rises": 386,
-    "unchanged": 1155,
+    "unchanged": 1176,
     "suspect_price_change": 38,
     "record_low_high_ticket": 20,
-    "record_lows_under_10000": 206,
+    "record_lows_under_10000": 208,
     "record_lows_over_100000": 43,
-    "over_100000": 155
+    "over_100000": 157
   },
   "rating": {
-    "with_rating": 889,
-    "with_review_count": 893,
-    "review_count_sum": 4848627
+    "with_rating": 907,
+    "with_review_count": 911,
+    "review_count_sum": 4905769
   },
   "categories_top": [
     {
       "name": "생활·청소·욕실",
-      "count": 203
+      "count": 204
     },
     {
       "name": "뷰티·스킨케어",
-      "count": 191
+      "count": 195
     },
     {
       "name": "디지털·가전",
-      "count": 187
+      "count": 188
     },
     {
       "name": "육아·출산",
-      "count": 143
+      "count": 144
     },
     {
       "name": "식품·음료 대용량",
-      "count": 124
+      "count": 129
     },
     {
       "name": "반려동물",
@@ -129,11 +130,11 @@
     },
     {
       "name": "주방·살림",
-      "count": 115
+      "count": 116
     },
     {
       "name": "패션·잡화",
-      "count": 110
+      "count": 112
     },
     {
       "name": "키즈패션",
@@ -157,15 +158,15 @@
     },
     {
       "name": "주방·대형가전·디지털",
-      "count": 47
+      "count": 48
     },
     {
       "name": "겨울 시즌·생필품 대용량",
-      "count": 41
+      "count": 42
     },
     {
       "name": "리빙·건강",
-      "count": 36
+      "count": 39
     },
     {
       "name": "건강기능식품",
